@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Samuel</title>
+    <meta name="description" content="Portfolio de Samuel - Développeur Web & Créatif">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header id="header">
+        <nav class="navbar container">
+            <a href="#" class="logo">Samuel<span>.</span></a>
+            <div class="controls-wrapper">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="he">עב</button>
+                </div>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link" data-i18n="nav.about">À Propos</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link" data-i18n="nav.experience">Expérience</a>
+                </li>
+                <li class="nav-item"><a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link btn btn-highlight" data-i18n="nav.contact">Me
+                        Contacter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="hero-subtitle" data-i18n="hero.subtitle">Hello, I am</span>
+                    <h1 class="hero-title" data-i18n="hero.title">System Administrator</h1>
+                    <h2 class="hero-description"><span data-i18n="hero.role">Infrastructure • Windows • Microsoft 365 •
+                            Security</span></h2>
+                    <p class="hero-bio" data-i18n="hero.bio">
+                        <br><br>
+                        <strong data-i18n="hero.impact"></strong>
+                        Apte à améliorer les systèmes existants et à mettre en œuvre des outils d'automatisation pour
+                        optimiser les processus.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-highlight" data-i18n="hero.cta_contact">Me contacter</a>
+                        <a href="assets/cv.pdf" class="btn btn-outline" download data-i18n="hero.cv">Télécharger CV</a>
+                        <a href="#experience" class="btn btn-outline" data-i18n="hero.cta_projects">Voir mon
+                            parcours</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Placeholder for user image or illustration -->
+                    <div class="image-wrapper">
+                        <div class="blob"></div>
+                        <!-- Using a generic placeholder image if needed, or CSS shape -->
+                        <img src="https://placehold.co/400x400/1a1a1a/FFF?text=S" alt="Samuel" class="profile-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="about.title">À Propos</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p data-i18n="about.p1">
+                            Je suis un Administrateur Système expérimenté...
+                        </p>
+                        <p class="impact-statement"
+                            style="font-size: 1.2rem; font-weight: 600; color: var(--accent-color); margin-bottom: 25px; border-left: 4px solid var(--primary-color); padding-left: 15px;"
+                            data-i18n="about.impact_stmt">
+                            I focus on stability, security, and availability, ensuring IT systems support business
+                            operations without disruption.
+                        </p>
+                        <div class="what-i-bring" style="text-align: left; margin-bottom: 30px;">
+                            <h3 data-i18n="about.bring_title" style="margin-bottom: 15px; color: white;">Ce que
+                                j'apporte :</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 10px; display: flex; gap: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color);"></i> <span
+                                        data-i18n="about.bring_1">Reliable system administration in production
+                                        environments</span></li>
+                                <li style="margin-bottom: 10px; display: flex; gap: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color);"></i> <span data-i18n="about.bring_2">Strong
+                                        troubleshooting and incident resolution (L2/L3)</span></li>
+                                <li style="margin-bottom: 10px; display: flex; gap: 10px;"><i class="fas fa-check"
+                                        style="color: var(--accent-color);"></i> <span data-i18n="about.bring_3">Clear
+                                        communication with security, network, and support teams</span></li>
+                            </ul>
+                        </div>
+                        <p data-i18n="about.p2">
+                            Je travaille quotidiennement sur la gestion des postes...
+                        </p>
+                        <p data-i18n="about.p3">
+                            Mon objectif est de contribuer...
+                        </p>
+
+                        <div class="core-skills"
+                            style="margin-top: 30px; text-align: left; background: rgba(255,255,255,0.05); padding: 25px; border-radius: 12px;">
+                            <h3 data-i18n="about.focus_title"
+                                style="color: var(--accent-color); margin-bottom: 15px; font-family: var(--font-heading);">
+                                Compétences Clés</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_1">Windows Server</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_2">Active Directory, GPO, DNS</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_3">Microsoft 365 & Exchange Online</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_4">Virtualisation & VDI</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_5">Backup & Recovery</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_6">Monitoring (L2/L3)</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary-color); margin-top: 5px;"></i>
+                                    <span data-i18n="about.focus_7">Automation (PowerShell, Bash)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="experience.title">Expérience Professionnelle</h2>
+                <div class="timeline">
+                    <!-- Job New -->
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 data-i18n="expr.onetech.title">Administrateur Système | Infrastructure & Sécurité
+                                </h3>
+                                <span class="timeline-date" data-i18n="expr.onetech.date">Avril 2025 - Présent</span>
+                            </div>
+                            <span class="company-location">ONE Technologies - <span
+                                    data-i18n="expr.onetech.loc">Israël</span></span>
+                            <ul class="job-description">
+                                <li data-i18n="expr.onetech.desc1">Administration et maintenance des environnements
+                                    Windows Server (AD, DNS, GPO) pour des infrastructures clients multi-sites.</li>
+                                <li data-i18n="expr.onetech.desc2">Gestion des environnements Microsoft 365 :
+                                    utilisateurs, licences, sécurité, Exchange Online.</li>
+                                <li data-i18n="expr.onetech.desc3">Opération et configuration des solutions de sécurité
+                                    Fortinet (FortiGate) : Firewall, VPN, segmentation.</li>
+                                <li data-i18n="expr.onetech.desc4">Mise en œuvre et gestion des stratégies de sauvegarde
+                                    et de reprise après sinistre avec Veeam.</li>
+                                <li data-i18n="expr.onetech.desc5">Support technique avancé (N2/N3) et résolution
+                                    d'incidents critiques.</li>
+                                <li data-i18n="expr.onetech.desc6">Participation à des projets d'infrastructure et de
+                                    sécurité (optimisation, durcissement).</li>
+                                <li data-i18n="expr.onetech.desc7">Collaboration étroite avec les équipes cybersécurité,
+                                    réseau et support.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Job 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 data-i18n="expr.ness.title">Ingénieur Système - Ness Technologies</h3>
+                                <span class="timeline-date">2022 - 2024</span>
+                            </div>
+                            <span class="company-location" data-i18n="expr.ness.loc">Aéroport Ben Gourion</span>
+                            <ul class="job-description">
+                                <li data-i18n="expr.ness.desc1">Installation, mise à jour et gestion des postes de
+                                    travail via SCCM.</li>
+                                <li data-i18n="expr.ness.desc2">Support Helpdesk niveau 2/3, résolution de pannes
+                                    Windows.</li>
+                                <li data-i18n="expr.ness.desc3">Écriture de scripts d'automatisation en
+                                    <strong>PowerShell</strong> et <strong>Bash</strong>.
+                                </li>
+                                <li data-i18n="expr.ness.desc4">Gestion de l'environnement Windows : DNS, GPO, Active
+                                    Directory.</li>
+                                <li data-i18n="expr.ness.desc5">Collaboration avec les équipes de sécurité pour intégrer
+                                    des projets transverses.</li>
+                                <li data-i18n="expr.ness.desc6">Travail avec des outils de virtualisation avancés
+                                    (VMware Horizon/VDI).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Job 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 data-i18n="expr.mamram.title">Technicien Réseau - Unité Mamram</h3>
+                                <span class="timeline-date">2015 - 2022</span>
+                            </div>
+                            <span class="company-location" data-i18n="expr.mamram.loc">Armée de Défense d'Israël</span>
+                            <ul class="job-description">
+                                <li data-i18n="expr.mamram.desc1">Gestion des utilisateurs et groupes via Active
+                                    Directory.</li>
+                                <li data-i18n="expr.mamram.desc2">Installation et configuration de matériel informatique
+                                    et serveurs.</li>
+                                <li data-i18n="expr.mamram.desc3">Gestion de l'infrastructure réseau (switchs, routeurs)
+                                    et sécurité.</li>
+                                <li data-i18n="expr.mamram.desc4">Gestion de systèmes classifiés "Secret Défense",
+                                    respect des standards de haute sécurité.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Job 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3 data-i18n="expr.netissime.title">Stage & Technicien - Netissime</h3>
+                                <span class="timeline-date">2011 - 2014</span>
+                            </div>
+                            <span class="company-location" data-i18n="expr.netissime.loc">Villeurbanne, France</span>
+                            <ul class="job-description">
+                                <li data-i18n="expr.netissime.desc1">Réparation hardware et installation de systèmes
+                                    d'exploitation.</li>
+                                <li data-i18n="expr.netissime.desc2">Gestion de réseau, déploiement et maintenance de
+                                    l'infrastructure.</li>
+                                <li data-i18n="expr.netissime.desc3">Installation et configuration de serveurs pour
+                                    clients professionnels.</li>
+                                <li data-i18n="expr.netissime.desc4">Gestion quotidienne du site web (WordPress,
+                                    PrestaShop) et intégration de modules.</li>
+                                <li data-i18n="expr.netissime.desc5">Écriture de scripts PHP pour la gestion de bases de
+                                    données.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Education Section -->
+        <section id="education" class="education section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="education.title">Formation & Certifications</h2>
+                <div class="education-grid">
+                    <div class="education-card">
+                        <h3>DevOps Expert</h3>
+                        <span class="year">2022</span>
+                        <p data-i18n="edu.devops.desc">Formation avancée en méthodologies et outils DevOps.</p>
+                    </div>
+                    <div class="education-card">
+                        <h3 data-i18n="edu.network.title">Administrateur Réseaux</h3>
+                        <span class="school" data-i18n="edu.network.school">Collège de Petah Tikva</span>
+                        <p data-i18n="edu.network.desc">Administration de réseaux informatiques durant le service
+                            militaire.</p>
+                    </div>
+                    <div class="education-card">
+                        <h3>CCNA - Cisco</h3>
+                        <p data-i18n="edu.ccna.desc">Cours de gestion réseaux et technologies (Routing & Switching).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="skills.title">Compétences Techniques</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.os"><i class="fas fa-server"></i> Systèmes & OS</h3>
+                        <div class="skill-tags">
+                            <span>Windows Server</span>
+                            <span>Windows 7-11</span>
+                            <span>Linux (Debian, Ubuntu)</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.virt"><i class="fas fa-layer-group"></i> Virtualisation</h3>
+                        <div class="skill-tags">
+                            <span>VMware</span>
+                            <span>Oracle VM</span>
+                            <span>Hyper-V</span>
+                            <span>VDI Horizon</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.scripting"><i class="fas fa-code"></i> Scripting & Dév</h3>
+                        <div class="skill-tags">
+                            <span>PowerShell</span>
+                            <span>Bash</span>
+                            <span>Python</span>
+                            <span>PHP</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.devops"><i class="fas fa-infinity"></i> DevOps & Cloud</h3>
+                        <div class="skill-tags">
+                            <span>Docker</span>
+                            <span>Kubernetes</span>
+                            <span>Jenkins</span>
+                            <span>AWS</span>
+                            <span>Git/GitHub</span>
+                            <span>Prometheus</span>
+                            <span>Selenium</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.sysnet"><i class="fas fa-network-wired"></i> Administration des systèmes
+                            et des réseaux</h3>
+                        <div class="skill-tags">
+                            <span>Active Directory</span>
+                            <span>Windows Server</span>
+                            <span>Microsoft 365</span>
+                            <span>DNS / DHCP</span>
+                            <span>TCP/IP</span>
+                            <span>SCCM</span>
+                            <span>Veeam</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.cyber"><i class="fas fa-shield-alt"></i> Cybersécurité des services
+                            informatiques</h3>
+                        <div class="skill-tags">
+                            <span>Fortinet (FortiGate)</span>
+                            <span>VPN / IPsec</span>
+                            <span>Network Segmentation</span>
+                            <span>Access Control</span>
+                            <span>System Hardening</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="languages section" style="padding-top: 40px; padding-bottom: 40px;">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title" data-i18n="languages.title" style="margin-bottom: 30px; font-size: 2rem;">
+                    Langues</h2>
+                <p style="font-size: 1.2rem; color: var(--text-color);" data-i18n="languages.list">Hébreu, Anglais,
+                    Français (Maîtrise complète)</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="projects.title">Projets Personnels</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <!-- Placeholder image -->
+                            <img src="https://placehold.co/600x400/2A2A2A/FFF?text=Lab" alt="IT Lab">
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.proj1.title">Laboratoire Infrastructure IT</h3>
+                            <p data-i18n="projects.proj1.desc">Simulation complète d'un environnement d'entreprise : AD,
+                                DNS, DHCP, Serveur de fichiers et GPO sécurisées.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <!-- Placeholder image -->
+                            <img src="https://placehold.co/600x400/2A2A2A/FFF?text=Scripts" alt="Automation Scripts">
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.proj2.title">Automatisation PowerShell</h3>
+                            <p data-i18n="projects.proj2.desc">Collection de scripts pour l'automatisation des tâches
+                                administratives (création utilisateurs, nettoyage logs, rapports).</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <!-- Placeholder image -->
+                            <img src="https://placehold.co/600x400/2A2A2A/FFF?text=Portfolio" alt="Portfolio">
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.proj3.title">Portfolio Personnel</h3>
+                            <p data-i18n="projects.proj3.desc">Site web portfolio responsive et trilingue (FR/EN/HE)
+                                développé en HTML/CSS/JS.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contact.title">Me Contacter</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>shmouel6@gmail.com</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p data-i18n="contact.availability">Available for opportunities in Israel</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p data-i18n="contact.location">Tel Aviv, Israël</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/samuel-tuil-983196160/" target="_blank"
+                                style="width: auto; padding: 0 20px; border-radius: 50px; background: #0077b5; gap: 10px;">
+                                <i class="fab fa-linkedin"></i> <span>LinkedIn</span>
+                            </a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre Nom" data-i18n-placeholder="contact.name_ph" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre Email" data-i18n-placeholder="contact.email_ph"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Votre Message" rows="5" data-i18n-placeholder="contact.msg_ph"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Envoyer le
+                            message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Samuel. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
