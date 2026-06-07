@@ -600,7 +600,7 @@ header {
 }
 
 .skill-tags span {
-    background-color: var(--surface-color);
+    background-color: #0074e8;
     padding: 8px 16px;
     border-radius: 50px;
     font-size: 0.9rem;
