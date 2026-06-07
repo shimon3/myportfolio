@@ -560,7 +560,7 @@ header {
 }
 
 .skill-category {
-    background-color: var(--surface-color);
+    background-color: #e2e8f0;
     padding: 30px;
     border-radius: var(--border-radius);
     transition: var(--transition);
