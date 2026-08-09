@@ -184,6 +184,9 @@ body.light-mode #header { background: rgba(247, 249, 252, .88); }
 .project-card.hidden { display: none; }
 .project-visual { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font: 700 1.45rem var(--font-heading); color: white; }
 .project-visual i { font-size: 3rem; }
+.project-image-visual { min-height: 190px; height: 190px; overflow: hidden; background: #081425; }
+.project-image-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.project-card:hover .project-image-visual img { transform: scale(1.035); }
 .security-visual { background: linear-gradient(135deg, #062a3a, #0f5b78); }
 .lyrics-visual { background: linear-gradient(135deg, #30203f, #6b3657); }
 .sky-visual { background: linear-gradient(135deg, #0d3b66, #38bdf8); }
