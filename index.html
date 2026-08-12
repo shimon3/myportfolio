@@ -5,14 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f172a">
     <meta name="description" content="Portfolio de Samuel, administrateur système spécialisé en infrastructure Windows, Microsoft 365, automatisation et cybersécurité.">
+    <link rel="canonical" href="https://myportfolio-147.pages.dev/">
     <meta property="og:title" content="Samuel | Administrateur Système">
     <meta property="og:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://myportfolio-147.pages.dev/">
+    <meta property="og:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Samuel | Administrateur Système">
+    <meta name="twitter:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
+    <meta name="twitter:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
     <title>Samuel | Administrateur Système</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,6 +43,11 @@
                 <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
                 <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a></li>
                 <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contact</a></li>
+                <li class="lang-switcher nav-lang-switcher" aria-label="Choix de la langue">
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="he">עב</button>
+                </li>
             </ul>
 
             <div class="controls-wrapper">
@@ -194,7 +209,6 @@
                             <div class="project-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Supabase</span></div>
                             <div class="project-links">
                                 <a href="https://it-security-assistant-v2.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                               <!-- <a href="https://github.com/shimon3/it-security-assistant-v2" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a>-->
                             </div>
                         </div>
                     </article>
@@ -251,7 +265,6 @@
                             <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>RTL</span></div>
                             <div class="project-links">
                                 <a href="https://carnet-paroles.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                                <!-- <a href="https://github.com/shimon3/carnet-paroles" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span>GitHub</span></a>-->
                             </div>
                         </div>
                     </article>
@@ -274,7 +287,6 @@
                             <h3 data-i18n="projects.portfolio.title">Portfolio personnel</h3>
                             <p data-i18n="projects.portfolio.desc">Portfolio responsive et trilingue présentant mon parcours, mes compétences et mes projets techniques.</p>
                             <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>i18n</span></div>
-                           <!--  <div class="project-links"><a href="https://github.com/shimon3/myportfolio" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>-->
                         </div>
                     </article>
 
@@ -313,12 +325,14 @@
                         <a href="https://github.com/shimon3" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/myegjjlg" method="POST">
                     <label><span data-i18n="contact.name">Nom</span><input type="text" name="name" required autocomplete="name"></label>
                     <label><span data-i18n="contact.email">E-mail</span><input type="email" name="email" required autocomplete="email"></label>
                     <label><span data-i18n="contact.message">Message</span><textarea name="message" rows="5" required></textarea></label>
-                    <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Préparer l'e-mail</button>
-                    <p class="form-note" data-i18n="contact.note">Le bouton ouvrira votre application de messagerie.</p>
+                    <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                    <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Envoyer le message</button>
+                    <p class="form-note" id="form-note" data-i18n="contact.note">Je réponds généralement sous 48 heures.</p>
                 </form>
             </div>
         </section>
