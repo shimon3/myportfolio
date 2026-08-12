@@ -57,6 +57,23 @@ document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('cl
 }));
 document.querySelectorAll('.lang-btn').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 
+const langToggle = document.getElementById('lang-toggle');
+const langMenu = document.getElementById('lang-menu');
+function closeLangMenu() {
+  langMenu?.classList.remove('open');
+  langToggle?.setAttribute('aria-expanded', 'false');
+}
+langToggle?.addEventListener('click', event => {
+  event.stopPropagation();
+  const isOpen = langMenu.classList.toggle('open');
+  langToggle.setAttribute('aria-expanded', String(isOpen));
+});
+langMenu?.querySelectorAll('.lang-btn').forEach(button => button.addEventListener('click', closeLangMenu));
+document.addEventListener('click', event => {
+  if (langMenu?.classList.contains('open') && !langMenu.contains(event.target) && event.target !== langToggle) closeLangMenu();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLangMenu(); });
+
 const themeButton = document.getElementById('theme-toggle');
 const themeIcon = themeButton?.querySelector('i');
 function applyTheme(theme) {

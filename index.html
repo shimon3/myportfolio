@@ -43,11 +43,6 @@
                 <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
                 <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a></li>
                 <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contact</a></li>
-                <li class="lang-switcher nav-lang-switcher" aria-label="Choix de la langue">
-                    <button class="lang-btn" data-lang="fr">FR</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                    <button class="lang-btn" data-lang="he">עב</button>
-                </li>
             </ul>
 
             <div class="controls-wrapper">
@@ -55,6 +50,16 @@
                     <button class="lang-btn active" data-lang="fr">FR</button>
                     <button class="lang-btn" data-lang="en">EN</button>
                     <button class="lang-btn" data-lang="he">עב</button>
+                </div>
+                <div class="lang-dropdown">
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Choisir la langue" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                    </button>
+                    <div class="lang-menu" id="lang-menu">
+                        <button class="lang-btn active" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="he">עב</button>
+                    </div>
                 </div>
                 <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
                     <i class="fas fa-moon" aria-hidden="true"></i>
