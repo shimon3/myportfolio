@@ -142,8 +142,6 @@ body.light-mode #header { background: rgba(247, 249, 252, .88); }
 [dir="rtl"] .lang-menu { right: auto; left: 0; }
 .menu-toggle { display: none; border: 0; background: transparent; width: 36px; height: 36px; }
 .menu-toggle span { display: block; height: 2px; background: var(--text); margin: 6px 0; border-radius: 2px; }
-.menu-toggle { display: none; border: 0; background: transparent; width: 36px; height: 36px; }
-.menu-toggle span { display: block; height: 2px; background: var(--text); margin: 6px 0; border-radius: 2px; }
 
 .hero {
     min-height: 100vh;
@@ -225,6 +223,12 @@ body.light-mode #header { background: rgba(247, 249, 252, .88); }
 .security-visual { background: linear-gradient(135deg, #062a3a, #0f5b78); }
 .lyrics-visual { background: linear-gradient(135deg, #30203f, #6b3657); }
 .sky-visual { background: linear-gradient(135deg, #0d3b66, #38bdf8); }
+.kids-visual {
+    background: linear-gradient(135deg, #17233d 0%, #243b72 55%, #2563eb 100%);
+    color: #ffffff !important;
+}
+.kids-visual i, .kids-visual span { color: #ffffff !important; }
+body.light-mode .kids-visual { background: linear-gradient(135deg, #17233d 0%, #264a8a 60%, #1d4ed8 100%); }
 .portfolio-visual { background: linear-gradient(135deg, #312e81, #7c3aed); }
 .powershell-visual { background: linear-gradient(135deg, #0f172a, #2563eb); }
 .lab-visual { background: linear-gradient(135deg, #134e4a, #059669); }
