@@ -1,6 +1,6 @@
 const translations = {
   fr: {
-    ui: { skip: "Aller au contenu", mainNav: "Navigation principale", home: "Accueil", openMenu: "Ouvrir le menu", languageChoice: "Choix de la langue", chooseLanguage: "Choisir la langue", changeTheme: "Changer le thème", filterProjects: "Filtrer les projets" },
+    ui: { skip: "Aller au contenu", mainNav: "Navigation principale", home: "Accueil", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", languageChoice: "Choix de la langue", chooseLanguage: "Choisir la langue", changeTheme: "Changer le thème", lightTheme: "Activer le thème clair", darkTheme: "Activer le thème sombre", filterProjects: "Filtrer les projets" },
     seo: { title: "Samuel | Administrateur Système", description: "Portfolio de Samuel, administrateur système spécialisé en infrastructure Windows, Microsoft 365, automatisation et cybersécurité.", socialDescription: "Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web." },
     nav: { home: "Accueil", about: "À propos", experience: "Expérience", skills: "Compétences", projects: "Projets", contact: "Contact" },
     hero: { subtitle: "Bonjour, je suis Samuel", title: "Administrateur Système", role: "Infrastructure • Windows • Microsoft 365 • Sécurité", bio: "J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.", projects: "Voir mes projets", cv: "Télécharger mon CV", contact: "Me contacter", point1: "Support et administration N2/N3", point2: "Environnements multi-sites", point3: "Automatisation PowerShell et Bash" },
@@ -12,7 +12,7 @@ const translations = {
     footer: { rights: "Tous droits réservés.", top: "Retour en haut" }
   },
   en: {
-    ui: { skip: "Skip to content", mainNav: "Main navigation", home: "Home", openMenu: "Open menu", languageChoice: "Language selection", chooseLanguage: "Choose language", changeTheme: "Change theme", filterProjects: "Filter projects" },
+    ui: { skip: "Skip to content", mainNav: "Main navigation", home: "Home", openMenu: "Open menu", closeMenu: "Close menu", languageChoice: "Language selection", chooseLanguage: "Choose language", changeTheme: "Change theme", lightTheme: "Switch to light theme", darkTheme: "Switch to dark theme", filterProjects: "Filter projects" },
     seo: { title: "Samuel | System Administrator", description: "Samuel’s portfolio — System Administrator specializing in Windows infrastructure, Microsoft 365, automation and cybersecurity.", socialDescription: "Windows infrastructure, Microsoft 365, cybersecurity, automation and web projects." },
     nav: { home: "Home", about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" },
     hero: { subtitle: "Hello, I'm Samuel", title: "System Administrator", role: "Infrastructure • Windows • Microsoft 365 • Security", bio: "I administer, secure and improve production IT environments with a focus on stability, availability and automation.", projects: "View my projects", cv: "Download my resume", contact: "Contact me", point1: "L2/L3 support and administration", point2: "Multi-site environments", point3: "PowerShell and Bash automation" },
@@ -24,7 +24,7 @@ const translations = {
     footer: { rights: "All rights reserved.", top: "Back to top" }
   },
   he: {
-    ui: { skip: "דלג לתוכן", mainNav: "ניווט ראשי", home: "דף הבית", openMenu: "פתיחת התפריט", languageChoice: "בחירת שפה", chooseLanguage: "בחירת שפה", changeTheme: "החלפת ערכת נושא", filterProjects: "סינון פרויקטים" },
+    ui: { skip: "דלג לתוכן", mainNav: "ניווט ראשי", home: "דף הבית", openMenu: "פתיחת התפריט", closeMenu: "סגירת התפריט", languageChoice: "בחירת שפה", chooseLanguage: "בחירת שפה", changeTheme: "החלפת ערכת נושא", lightTheme: "מעבר לערכת נושא בהירה", darkTheme: "מעבר לערכת נושא כהה", filterProjects: "סינון פרויקטים" },
     seo: { title: "שמואל | מנהל מערכות", description: "תיק העבודות של שמואל, מנהל מערכות המתמחה בתשתיות Windows, ‏Microsoft 365, אוטומציה ואבטחת סייבר.", socialDescription: "תשתיות Windows, ‏Microsoft 365, אבטחת סייבר, אוטומציה ופרויקטי Web." },
     nav: { home: "בית", about: "אודות", experience: "ניסיון", skills: "כישורים", projects: "פרויקטים", contact: "יצירת קשר" },
     hero: { subtitle: "שלום, אני שמואל", title: "מנהל מערכות", role: "תשתיות • Windows • Microsoft 365 • אבטחה", bio: "אני מנהל, מאבטח ומשפר סביבות IT ייצור, עם דגש על יציבות, זמינות ואוטומציה.", projects: "לצפייה בפרויקטים", cv: "הורדת קורות חיים", contact: "יצירת קשר", point1: "תמיכה וניהול L2/L3", point2: "סביבות מרובות אתרים", point3: "אוטומציה עם PowerShell ו-Bash" },
@@ -66,14 +66,19 @@ function setLanguage(lang) {
 
 const menuButton = document.getElementById('mobile-menu');
 const navMenu = document.getElementById('nav-menu');
+function closeMobileMenu() {
+  navMenu?.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  const lang = document.documentElement.lang;
+  menuButton?.setAttribute('aria-label', getTranslation(lang, 'ui.openMenu'));
+}
 menuButton?.addEventListener('click', () => {
   const isOpen = navMenu.classList.toggle('open');
+  const lang = document.documentElement.lang;
   menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', getTranslation(lang, isOpen ? 'ui.closeMenu' : 'ui.openMenu'));
 });
-document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
-  navMenu.classList.remove('open');
-  menuButton?.setAttribute('aria-expanded', 'false');
-}));
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', closeMobileMenu));
 document.querySelectorAll('.lang-btn').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 
 const langToggle = document.getElementById('lang-toggle');
@@ -91,14 +96,22 @@ langMenu?.querySelectorAll('.lang-btn').forEach(button => button.addEventListene
 document.addEventListener('click', event => {
   if (langMenu?.classList.contains('open') && !langMenu.contains(event.target) && event.target !== langToggle) closeLangMenu();
 });
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLangMenu(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeLangMenu();
+    closeMobileMenu();
+  }
+});
 
 const themeButton = document.getElementById('theme-toggle');
 const themeIcon = themeButton?.querySelector('i');
 function applyTheme(theme) {
   const light = theme === 'light';
+  const lang = document.documentElement.lang;
   document.body.classList.toggle('light-mode', light);
   if (themeIcon) themeIcon.className = light ? 'fas fa-sun' : 'fas fa-moon';
+  themeButton?.setAttribute('aria-label', getTranslation(lang, light ? 'ui.darkTheme' : 'ui.lightTheme'));
+  themeButton?.setAttribute('aria-pressed', String(light));
   localStorage.setItem('portfolio-theme', theme);
 }
 themeButton?.addEventListener('click', () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
