@@ -1,6 +1,7 @@
 const translations = {
   fr: {
     ui: { skip: "Aller au contenu", mainNav: "Navigation principale", home: "Accueil", openMenu: "Ouvrir le menu", languageChoice: "Choix de la langue", chooseLanguage: "Choisir la langue", changeTheme: "Changer le thème", filterProjects: "Filtrer les projets" },
+    seo: { title: "Samuel | Administrateur Système", description: "Portfolio de Samuel, administrateur système spécialisé en infrastructure Windows, Microsoft 365, automatisation et cybersécurité.", socialDescription: "Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web." },
     nav: { home: "Accueil", about: "À propos", experience: "Expérience", skills: "Compétences", projects: "Projets", contact: "Contact" },
     hero: { subtitle: "Bonjour, je suis Samuel", title: "Administrateur Système", role: "Infrastructure • Windows • Microsoft 365 • Sécurité", bio: "J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.", projects: "Voir mes projets", cv: "Télécharger mon CV", contact: "Me contacter", point1: "Support et administration N2/N3", point2: "Environnements multi-sites", point3: "Automatisation PowerShell et Bash" },
     about: { kicker: "Profil", title: "À propos", lead: "Administrateur système expérimenté, spécialisé dans les infrastructures Windows, Microsoft 365 et les environnements de production.", p1: "Je travaille sur l'administration de Windows Server, Active Directory, GPO, DNS, la virtualisation, la sauvegarde, la supervision et la résolution d'incidents.", p2: "Mon objectif est de rendre les systèmes plus fiables, plus sûrs et plus simples à exploiter grâce aux bonnes pratiques et à l'automatisation.", valueTitle: "Ce que j'apporte", value1: "Stabilité et sécurité des services", value2: "Diagnostic méthodique et résolution d'incidents", value3: "Automatisation des tâches récurrentes", value4: "Collaboration avec les équipes réseau, sécurité et support" },
@@ -12,6 +13,7 @@ const translations = {
   },
   en: {
     ui: { skip: "Skip to content", mainNav: "Main navigation", home: "Home", openMenu: "Open menu", languageChoice: "Language selection", chooseLanguage: "Choose language", changeTheme: "Change theme", filterProjects: "Filter projects" },
+    seo: { title: "Samuel | System Administrator", description: "Samuel’s portfolio — System Administrator specializing in Windows infrastructure, Microsoft 365, automation and cybersecurity.", socialDescription: "Windows infrastructure, Microsoft 365, cybersecurity, automation and web projects." },
     nav: { home: "Home", about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" },
     hero: { subtitle: "Hello, I'm Samuel", title: "System Administrator", role: "Infrastructure • Windows • Microsoft 365 • Security", bio: "I administer, secure and improve production IT environments with a focus on stability, availability and automation.", projects: "View my projects", cv: "Download my resume", contact: "Contact me", point1: "L2/L3 support and administration", point2: "Multi-site environments", point3: "PowerShell and Bash automation" },
     about: { kicker: "Profile", title: "About", lead: "Experienced System Administrator specializing in Windows infrastructure, Microsoft 365 and production environments.", p1: "I work with Windows Server, Active Directory, Group Policy, DNS, virtualization, backup, monitoring and incident resolution.", p2: "My goal is to make systems more reliable, secure and easier to operate through best practices and automation.", valueTitle: "What I bring", value1: "Service stability and security", value2: "Methodical troubleshooting and incident resolution", value3: "Automation of recurring tasks", value4: "Collaboration with network, security and support teams" },
@@ -23,6 +25,7 @@ const translations = {
   },
   he: {
     ui: { skip: "דלג לתוכן", mainNav: "ניווט ראשי", home: "דף הבית", openMenu: "פתיחת התפריט", languageChoice: "בחירת שפה", chooseLanguage: "בחירת שפה", changeTheme: "החלפת ערכת נושא", filterProjects: "סינון פרויקטים" },
+    seo: { title: "שמואל | מנהל מערכות", description: "תיק העבודות של שמואל, מנהל מערכות המתמחה בתשתיות Windows, ‏Microsoft 365, אוטומציה ואבטחת סייבר.", socialDescription: "תשתיות Windows, ‏Microsoft 365, אבטחת סייבר, אוטומציה ופרויקטי Web." },
     nav: { home: "בית", about: "אודות", experience: "ניסיון", skills: "כישורים", projects: "פרויקטים", contact: "יצירת קשר" },
     hero: { subtitle: "שלום, אני שמואל", title: "מנהל מערכות", role: "תשתיות • Windows • Microsoft 365 • אבטחה", bio: "אני מנהל, מאבטח ומשפר סביבות IT ייצור, עם דגש על יציבות, זמינות ואוטומציה.", projects: "לצפייה בפרויקטים", cv: "הורדת קורות חיים", contact: "יצירת קשר", point1: "תמיכה וניהול L2/L3", point2: "סביבות מרובות אתרים", point3: "אוטומציה עם PowerShell ו-Bash" },
     about: { kicker: "פרופיל", title: "אודות", lead: "מנהל מערכות מנוסה המתמחה בתשתיות Windows, Microsoft 365 וסביבות ייצור.", p1: "אני עובד עם Windows Server, Active Directory, GPO, DNS, וירטואליזציה, גיבוי, ניטור ופתרון תקלות.", p2: "המטרה שלי היא להפוך מערכות לאמינות, מאובטחות ופשוטות יותר לתפעול באמצעות שיטות עבודה מומלצות ואוטומציה.", valueTitle: "מה אני מביא", value1: "יציבות ואבטחת שירותים", value2: "אבחון שיטתי ופתרון תקלות", value3: "אוטומציה של משימות חוזרות", value4: "שיתוף פעולה עם צוותי רשת, אבטחה ותמיכה" },
@@ -49,6 +52,15 @@ function setLanguage(lang) {
     const value = getTranslation(lang, element.dataset.i18nAriaLabel);
     if (typeof value === 'string') element.setAttribute('aria-label', value);
   });
+  const seo = translations[lang].seo;
+  if (seo) {
+    document.title = seo.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', seo.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', seo.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', seo.socialDescription);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', seo.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', seo.socialDescription);
+  }
   document.querySelectorAll('.lang-btn').forEach(button => button.classList.toggle('active', button.dataset.lang === lang));
 }
 
