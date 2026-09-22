@@ -41,6 +41,13 @@ button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 img { max-width: 100%; display: block; }
 
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+button:disabled { cursor: wait; }
+
 .skip-link {
     position: fixed;
     left: 16px;
