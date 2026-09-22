@@ -26,13 +26,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <a class="skip-link" href="#main-content" data-i18n="ui.skip">Aller au contenu</a>
 
     <header id="header">
-        <nav class="navbar container" aria-label="Navigation principale">
-            <a href="#hero" class="logo" aria-label="Accueil">Samuel<span>.</span></a>
+        <nav class="navbar container" aria-label="Navigation principale" data-i18n-aria-label="ui.mainNav">
+            <a href="#hero" class="logo" aria-label="Accueil" data-i18n-aria-label="ui.home">Samuel<span>.</span></a>
 
-            <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false">
+            <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" data-i18n-aria-label="ui.openMenu">
                 <span></span><span></span><span></span>
             </button>
 
@@ -46,13 +46,13 @@
             </ul>
 
             <div class="controls-wrapper">
-                <div class="lang-switcher" aria-label="Choix de la langue">
+                <div class="lang-switcher" aria-label="Choix de la langue" data-i18n-aria-label="ui.languageChoice">
                     <button class="lang-btn active" data-lang="fr">FR</button>
                     <button class="lang-btn" data-lang="en">EN</button>
                     <button class="lang-btn" data-lang="he">עב</button>
                 </div>
                 <div class="lang-dropdown">
-                    <button class="lang-toggle" id="lang-toggle" aria-label="Choisir la langue" aria-haspopup="true" aria-expanded="false">
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Choisir la langue" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="ui.chooseLanguage">
                         <i class="fas fa-globe" aria-hidden="true"></i>
                     </button>
                     <div class="lang-menu" id="lang-menu">
@@ -61,7 +61,7 @@
                         <button class="lang-btn" data-lang="he">עב</button>
                     </div>
                 </div>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" data-i18n-aria-label="ui.changeTheme">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
             </div>
@@ -197,7 +197,7 @@
                 <h2 class="section-title" data-i18n="projects.title">Projets & applications</h2>
                 <p class="section-intro" data-i18n="projects.intro">Une sélection de projets fonctionnels mêlant cybersécurité, administration système et développement web.</p>
 
-                <div class="project-filters" role="group" aria-label="Filtrer les projets">
+                <div class="project-filters" role="group" aria-label="Filtrer les projets" data-i18n-aria-label="ui.filterProjects">
                     <button class="filter-btn active" data-filter="all" data-i18n="projects.filters.all">Tous</button>
                     <button class="filter-btn" data-filter="security" data-i18n="projects.filters.security">Cybersécurité</button>
                     <button class="filter-btn" data-filter="web" data-i18n="projects.filters.web">Applications web</button>
