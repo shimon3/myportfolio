@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#eafaf6"/><stop offset="1" stop-color="#bceade"/></linearGradient></defs><rect width="1400" height="788" rx="44" fill="url(#g)"/><rect x="55" y="55" width="1290" height="678" rx="34" fill="white" stroke="#a8dacf" stroke-width="3"/><rect x="55" y="55" width="270" height="678" rx="34" fill="#f7fbfa"/><text x="95" y="115" font-family="Arial" font-size="31" font-weight="700" fill="#0b4e4b">IT Security</text><text x="95" y="151" font-family="Arial" font-size="31" font-weight="700" fill="#0b4e4b">Assistant V2</text><rect x="85" y="195" width="210" height="58" rx="15" fill="#d9f1ed"/><text x="105" y="232" font-family="Arial" font-size="19" font-weight="700" fill="#08645f">Domain email security</text><g font-family="Arial" font-size="19" fill="#536b69"><text x="105" y="305">Website headers</text><text x="105" y="350">Email analysis</text><text x="105" y="395">Header analyzer</text><text x="105" y="440">Breached passwords</text><text x="105" y="485">Password strength</text><text x="105" y="550">URL reputation</text><text x="105" y="595">IP reputation</text><text x="105" y="640">SSL/TLS grade</text></g><text x="380" y="130" font-family="Arial" font-size="46" font-weight="700" fill="#123d3b">Domain email security</text><text x="380" y="175" font-family="Arial" font-size="22" fill="#5d7674">SPF, DMARC, DKIM and more in public DNS</text><rect x="380" y="225" width="620" height="58" rx="16" fill="#f6faf9" stroke="#cbdad7"/><text x="405" y="262" font-family="Arial" font-size="20" fill="#405b59">example-shop.co.il</text><rect x="1020" y="225" width="135" height="58" rx="16" fill="#08635f"/><text x="1060" y="262" font-family="Arial" font-size="20" font-weight="700" fill="white">Audit</text><rect x="380" y="325" width="780" height="135" rx="22" fill="#fbfdfd" stroke="#d5e1df"/><rect x="410" y="355" width="85" height="75" rx="20" fill="#fff7ed" stroke="#f97316" stroke-width="4"/><text x="437" y="407" font-family="Arial" font-size="40" font-weight="700" fill="#c2410c">D</text><text x="535" y="365" font-family="Arial" font-size="18" fill="#7c8e8c">example-shop.co.il</text><text x="535" y="415" font-family="Arial" font-size="38" font-weight="700" fill="#163f3d">47 / 100</text><rect x="380" y="495" width="830" height="100" rx="22" fill="#fbfdfd" stroke="#d5e1df"/><text x="420" y="555" font-family="Arial" font-size="24" font-weight="700" fill="#163f3d">DMARC only monitors (p=none)</text><rect x="380" y="620" width="830" height="70" rx="20" fill="#eaf2f0"/><text x="420" y="664" font-family="monospace" font-size="20" fill="#4f6664">v=DMARC1; p=none</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7faf6"/><stop offset="1" stop-color="#bdece1"/></linearGradient>
+  <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-opacity=".16"/></filter>
+</defs>
+<rect width="1400" height="788" rx="46" fill="url(#bg)"/>
+<g font-family="Arial, sans-serif" filter="url(#shadow)">
+  <rect x="52" y="52" width="1296" height="684" rx="36" fill="#fff" stroke="#a9dacf" stroke-width="3"/>
+  <rect x="52" y="52" width="300" height="684" rx="36" fill="#f6fbfa"/>
+  <text x="92" y="108" font-size="28" font-weight="700" fill="#0b504d">IT Security</text><text x="92" y="142" font-size="28" font-weight="700" fill="#0b504d">Assistant V2</text>
+  <rect x="82" y="182" width="240" height="58" rx="16" fill="#d8f2ed"/><text x="108" y="218" font-size="18" font-weight="700" fill="#0d6965">Domain email security</text>
+  <g font-size="18" fill="#526d6b"><text x="108" y="286">Website headers</text><text x="108" y="332">Email analysis</text><text x="108" y="378">Header analyzer</text><text x="108" y="424">Breached passwords</text><text x="108" y="470">Password strength</text><text x="108" y="536">URL reputation</text><text x="108" y="582">IP reputation</text><text x="108" y="628">SSL/TLS grade</text></g>
+
+  <text x="402" y="116" font-size="44" font-weight="700" fill="#153d3b">Domain email security</text>
+  <text x="404" y="158" font-size="21" fill="#67807e">Checks SPF, DMARC, DKIM and more in public DNS</text>
+  <text x="404" y="218" font-size="17" font-weight="700" fill="#425d5b">Domain</text>
+  <rect x="402" y="236" width="620" height="58" rx="16" fill="#f7fbfa" stroke="#cfdfdc"/><text x="428" y="273" font-size="19" fill="#405a58">example-shop.co.il</text>
+  <rect x="1045" y="236" width="135" height="58" rx="16" fill="#0a6b66"/><text x="1086" y="273" font-size="19" font-weight="700" fill="#fff">Audit</text>
+
+  <rect x="402" y="330" width="790" height="130" rx="22" fill="#fbfdfd" stroke="#d7e3e0"/>
+  <rect x="430" y="360" width="82" height="72" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="3"/><text x="458" y="409" font-size="39" font-weight="700" fill="#c2410c">D</text>
+  <text x="548" y="365" font-size="16" fill="#80918f">example-shop.co.il</text><text x="548" y="410" font-size="36" font-weight="700" fill="#163e3c">47 / 100</text><text x="548" y="438" font-size="17" fill="#667c79">3 serious problems</text>
+
+  <g font-size="15" font-weight="700">
+    <text x="410" y="510" fill="#496360">SPF</text><text x="530" y="510" fill="#496360">DKIM</text><text x="650" y="510" fill="#496360">DMARC</text><text x="795" y="510" fill="#496360">BIMI</text><text x="910" y="510" fill="#496360">MTA-STS</text><text x="1080" y="510" fill="#496360">DANE</text>
+    <rect x="402" y="525" width="95" height="36" rx="10" fill="#dff7e9"/><text x="425" y="549" fill="#168b54">✓ Pass</text>
+    <rect x="520" y="525" width="95" height="36" rx="10" fill="#ffe7e7"/><text x="545" y="549" fill="#ce3535">✕ Fail</text>
+    <rect x="638" y="525" width="118" height="36" rx="10" fill="#fff1d6"/><text x="662" y="549" fill="#c47a10">● None</text>
+    <rect x="782" y="525" width="85" height="36" rx="10" fill="#edf2f1"/><text x="815" y="549" fill="#78908d">—</text>
+    <rect x="900" y="525" width="128" height="36" rx="10" fill="#ffe7e7"/><text x="925" y="549" fill="#ce3535">● Missing</text>
+    <rect x="1060" y="525" width="128" height="36" rx="10" fill="#ffe7e7"/><text x="1085" y="549" fill="#ce3535">● Missing</text>
+  </g>
+
+  <rect x="402" y="595" width="790" height="105" rx="22" fill="#fbfdfd" stroke="#d7e3e0"/>
+  <circle cx="440" cy="630" r="15" fill="#f59e0b"/><text x="470" y="637" font-size="22" font-weight="700" fill="#163e3c">DMARC only monitors (p=none)</text>
+  <text x="470" y="670" font-size="17" fill="#687e7b">Monitoring mode: messages are delivered normally instead of being blocked.</text>
+</g>
+</svg>
