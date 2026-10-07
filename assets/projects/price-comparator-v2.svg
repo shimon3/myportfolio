@@ -1,46 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#0b4fbd"/><stop offset=".55" stop-color="#1677e8"/><stop offset="1" stop-color="#57c5ff"/>
-  </linearGradient>
-  <filter id="sh"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-opacity=".25"/></filter>
-</defs>
-<rect width="1400" height="788" rx="46" fill="url(#bg)"/>
-<text x="72" y="102" font-family="Arial" font-size="60" font-weight="700" fill="#fff">Price Comparator</text>
-<text x="74" y="148" font-family="Arial" font-size="25" fill="#dff3ff">Comparez les prix d'une même marque dans plusieurs pays</text>
-<g font-family="Arial" font-size="22" font-weight="700">
-  <text x="1015" y="105" fill="#fff">🇫🇷  🇮🇱  🇬🇧  🇺🇸</text>
-</g>
-<g filter="url(#sh)">
-  <rect x="95" y="210" width="1195" height="510" rx="34" fill="#f9fcff"/>
-  <rect x="125" y="245" width="1125" height="62" rx="18" fill="#fff" stroke="#cfe2f5"/>
-  <text x="165" y="284" font-family="Arial" font-size="20" fill="#6b7f94">Rechercher une marque ou un produit...</text>
-  <rect x="1080" y="245" width="130" height="62" rx="18" fill="#1267d6"/>
-  <text x="1116" y="284" font-family="Arial" font-size="20" font-weight="700" fill="#fff">Chercher</text>
-  <g font-family="Arial" font-size="20" font-weight="700" fill="#274968">
-    <rect x="140" y="340" width="205" height="110" rx="22" fill="#e6f1ff"/><text x="206" y="405">Mode</text>
-    <rect x="365" y="340" width="205" height="110" rx="22" fill="#edf4fb"/><text x="420" y="405">Chaussures</text>
-    <rect x="590" y="340" width="205" height="110" rx="22" fill="#edf4fb"/><text x="665" y="405">Sacs</text>
-    <rect x="815" y="340" width="205" height="110" rx="22" fill="#edf4fb"/><text x="870" y="405">Montres</text>
-    <rect x="1040" y="340" width="205" height="110" rx="22" fill="#edf4fb"/><text x="1088" y="405">Accessoires</text>
-  </g>
-  <g font-family="Arial">
-    <rect x="140" y="495" width="245" height="175" rx="22" fill="#fff" stroke="#dbe7f2"/>
-    <rect x="405" y="495" width="245" height="175" rx="22" fill="#fff" stroke="#dbe7f2"/>
-    <rect x="670" y="495" width="245" height="175" rx="22" fill="#fff" stroke="#dbe7f2"/>
-    <rect x="935" y="495" width="245" height="175" rx="22" fill="#fff" stroke="#dbe7f2"/>
-    <text x="175" y="545" font-size="22" font-weight="700" fill="#1f3c5a">France</text>
-    <text x="440" y="545" font-size="22" font-weight="700" fill="#1f3c5a">Israël</text>
-    <text x="705" y="545" font-size="22" font-weight="700" fill="#1f3c5a">Royaume-Uni</text>
-    <text x="970" y="545" font-size="22" font-weight="700" fill="#1f3c5a">États-Unis</text>
-    <text x="175" y="605" font-size="32" font-weight="700" fill="#0b63ce">€ 45.90</text>
-    <text x="440" y="605" font-size="32" font-weight="700" fill="#0b63ce">₪ 179</text>
-    <text x="705" y="605" font-size="32" font-weight="700" fill="#0b63ce">£ 39.00</text>
-    <text x="970" y="605" font-size="32" font-weight="700" fill="#0b63ce">$ 49.00</text>
-    <text x="175" y="642" font-size="18" fill="#6f8294">Boutique locale</text>
-    <text x="440" y="642" font-size="18" fill="#6f8294">Boutique locale</text>
-    <text x="705" y="642" font-size="18" fill="#6f8294">Boutique locale</text>
-    <text x="970" y="642" font-size="18" fill="#6f8294">Boutique locale</text>
-  </g>
-</g>
-</svg>
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#052353"/><stop offset=".55" stop-color="#0869d5"/><stop offset="1" stop-color="#36b8ff"/></linearGradient><filter id="d"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".3"/></filter></defs>
+<rect width="1400" height="788" rx="42" fill="url(#b)"/>
+<g font-family="Arial,sans-serif"><text x="60" y="105" font-size="58" font-weight="700" fill="#fff">Price</text><text x="60" y="165" font-size="58" font-weight="700" fill="#40c7ff">Comparator</text><text x="62" y="205" font-size="21" fill="#d7efff">Compare local prices across countries</text>
+<g opacity=".85"><circle cx="210" cy="410" r="150" fill="#0c4f9b"/><path d="M80 410h260m-130-150q-70 150 0 300m0-300q70 150 0 300M110 325q100 55 200 0M110 495q100-55 200 0" fill="none" stroke="#45c5ff" stroke-width="3"/></g>
+<g filter="url(#d)"><rect x="390" y="90" width="930" height="620" rx="42" fill="#f9fcff"/><rect x="430" y="130" width="850" height="58" rx="17" fill="#fff" stroke="#d2e3f4"/><text x="468" y="167" font-size="18" fill="#7a8fa3">Search a brand or product...</text><rect x="1130" y="130" width="150" height="58" rx="17" fill="#116ee0"/><text x="1168" y="167" font-size="19" font-weight="700" fill="#fff">Compare</text>
+<g font-weight="700"><rect x="440" y="220" width="180" height="70" rx="18" fill="#eaf3ff"/><text x="474" y="264" font-size="21" fill="#194e92">France €</text><rect x="640" y="220" width="180" height="70" rx="18" fill="#eaf3ff"/><text x="682" y="264" font-size="21" fill="#194e92">Israel ₪</text><rect x="840" y="220" width="180" height="70" rx="18" fill="#eaf3ff"/><text x="883" y="264" font-size="21" fill="#194e92">UK £</text><rect x="1040" y="220" width="180" height="70" rx="18" fill="#eaf3ff"/><text x="1080" y="264" font-size="21" fill="#194e92">USA $</text></g>
+<g><rect x="440" y="325" width="180" height="300" rx="24" fill="#fff" stroke="#d9e6f3"/><rect x="640" y="325" width="180" height="300" rx="24" fill="#fff" stroke="#d9e6f3"/><rect x="840" y="325" width="180" height="300" rx="24" fill="#fff" stroke="#d9e6f3"/><rect x="1040" y="325" width="180" height="300" rx="24" fill="#fff" stroke="#d9e6f3"/>
+<path d="M486 410q45-85 90 0v45h-90z" fill="#75a7e8"/><path d="M686 410q45-85 90 0v45h-90z" fill="#e3b68f"/><path d="M886 410q45-85 90 0v45h-90z" fill="#123f7a"/><path d="M1086 410q45-85 90 0v45h-90z" fill="#d6e3ef"/>
+<text x="485" y="505" font-size="30" font-weight="700" fill="#174f95">€45.90</text><text x="685" y="505" font-size="30" font-weight="700" fill="#174f95">₪179</text><text x="885" y="505" font-size="30" font-weight="700" fill="#174f95">£39.00</text><text x="1085" y="505" font-size="30" font-weight="700" fill="#174f95">$49.00</text><rect x="480" y="555" width="100" height="42" rx="13" fill="#1885f2"/><rect x="680" y="555" width="100" height="42" rx="13" fill="#1885f2"/><rect x="880" y="555" width="100" height="42" rx="13" fill="#1885f2"/><rect x="1080" y="555" width="100" height="42" rx="13" fill="#1885f2"/><text x="507" y="582" font-size="17" font-weight="700" fill="#fff">Open</text><text x="707" y="582" font-size="17" font-weight="700" fill="#fff">Open</text><text x="907" y="582" font-size="17" font-weight="700" fill="#fff">Open</text><text x="1107" y="582" font-size="17" font-weight="700" fill="#fff">Open</text></g></g></g></svg>
