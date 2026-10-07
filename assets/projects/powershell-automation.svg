@@ -1,51 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#051528"/><stop offset=".55" stop-color="#0b2e5b"/><stop offset="1" stop-color="#0a62bd"/></linearGradient>
-  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#0c223d"/></linearGradient>
-  <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".35"/></filter>
-  <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="b" x2="1" y2="1"><stop stop-color="#020b1b"/><stop offset=".45" stop-color="#082e68"/><stop offset="1" stop-color="#0879e8"/></linearGradient>
+<linearGradient id="s" x2="0" y2="1"><stop stop-color="#0c2c55"/><stop offset="1" stop-color="#03101f"/></linearGradient>
+<filter id="d"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".42"/></filter>
+<filter id="g"><feGaussianBlur stdDeviation="10"/></filter>
 </defs>
-<rect width="1400" height="788" rx="46" fill="url(#bg)"/>
-<circle cx="1185" cy="80" r="220" fill="#1d8fff" opacity=".12"/><circle cx="1165" cy="690" r="260" fill="#00d4ff" opacity=".06"/>
-<g font-family="Arial, sans-serif">
-  <g transform="translate(62 46)" filter="url(#shadow)">
-    <rect width="130" height="130" rx="28" fill="#1675e8"/>
-    <path d="M37 36 L77 65 L37 94" fill="none" stroke="white" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M80 96 H105" stroke="white" stroke-width="14" stroke-linecap="round"/>
-  </g>
-  <text x="225" y="97" font-size="50" font-weight="700" fill="#fff">Automatisation</text>
-  <text x="225" y="155" font-size="60" font-weight="700" fill="#39b9ff">PowerShell</text>
-  <text x="227" y="198" font-size="24" fill="#cce9ff">Active Directory • Microsoft 365 • GPO • Rapports</text>
-
-  <g filter="url(#shadow)">
-    <rect x="62" y="248" width="810" height="470" rx="30" fill="url(#panel)" stroke="#2f80ed" stroke-width="3"/>
-    <rect x="62" y="248" width="810" height="58" rx="30" fill="#122a49"/>
-    <circle cx="102" cy="278" r="8" fill="#ef4444"/><circle cx="130" cy="278" r="8" fill="#f59e0b"/><circle cx="158" cy="278" r="8" fill="#22c55e"/>
-    <text x="205" y="287" font-size="21" font-weight="700" fill="#e8f3ff">Windows PowerShell</text>
-    <g font-family="Consolas, monospace" font-size="21">
-      <text x="110" y="350" fill="#47e39c"># Utilisateurs Active Directory</text>
-      <text x="110" y="392" fill="#4bb8ff">Import-Module</text><text x="300" y="392" fill="#e7f0f9"> ActiveDirectory</text>
-      <text x="110" y="434" fill="#4bb8ff">Get-ADUser</text><text x="262" y="434" fill="#e7f0f9"> -Filter * -Properties SamAccountName</text>
-      <text x="110" y="496" fill="#47e39c"># Rapports Microsoft 365</text>
-      <text x="110" y="538" fill="#4bb8ff">Connect-MgGraph</text>
-      <text x="110" y="580" fill="#4bb8ff">Get-MgUser</text><text x="270" y="580" fill="#e7f0f9"> -All | Export-Csv .\Rapport.csv</text>
-      <text x="110" y="642" fill="#47e39c"># GPO et maintenance</text>
-      <text x="110" y="684" fill="#4bb8ff">Get-GPO</text><text x="235" y="684" fill="#e7f0f9"> -All | Format-Table DisplayName, State</text>
-    </g>
-  </g>
-
-  <g filter="url(#shadow)" font-weight="700">
-    <rect x="925" y="245" width="185" height="130" rx="26" fill="#0d3863" stroke="#1b71c8"/>
-    <circle cx="1018" cy="292" r="24" fill="#34b6ff" opacity=".25"/><text x="973" y="348" font-size="23" fill="#fff">Active Directory</text>
-    <rect x="1135" y="245" width="205" height="130" rx="26" fill="#0d3863" stroke="#1b71c8"/>
-    <rect x="1210" y="276" width="54" height="54" rx="8" fill="#ff5b1f"/><text x="1173" y="348" font-size="23" fill="#fff">Microsoft 365</text>
-    <rect x="925" y="400" width="185" height="130" rx="26" fill="#0d3863" stroke="#1b71c8"/>
-    <circle cx="1018" cy="446" r="26" fill="#51c0ff" opacity=".32"/><text x="995" y="504" font-size="25" fill="#fff">GPO</text>
-    <rect x="1135" y="400" width="205" height="130" rx="26" fill="#0d3863" stroke="#1b71c8"/>
-    <rect x="1207" y="430" width="60" height="50" rx="8" fill="#2fa9ff" opacity=".8"/><text x="1180" y="504" font-size="24" fill="#fff">Rapports</text>
-    <rect x="925" y="555" width="415" height="120" rx="26" fill="#0a4e7a" stroke="#22c6ff"/>
-    <text x="1034" y="608" font-size="21" fill="#aee8ff">AUTOMATISATION IT</text>
-    <text x="997" y="647" font-size="27" fill="#fff">Logs • maintenance • tâches récurrentes</text>
-  </g>
+<rect width="1400" height="788" rx="42" fill="url(#b)"/>
+<g opacity=".2" fill="#36a8ff"><rect x="18" y="120" width="90" height="500" rx="12"/><rect x="118" y="80" width="78" height="560" rx="12"/><rect x="1220" y="60" width="70" height="580" rx="12"/><rect x="1300" y="105" width="72" height="510" rx="12"/></g>
+<path d="M0 650 Q320 500 590 650 T1400 600" fill="none" stroke="#27a9ff" stroke-width="4" opacity=".25"/>
+<g font-family="Arial,sans-serif">
+<g filter="url(#d)"><rect x="60" y="60" width="115" height="115" rx="26" fill="#1678ee"/><path d="M92 91l34 27-34 27" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 148h26" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>
+<text x="205" y="108" font-size="43" font-weight="700" fill="#fff">PowerShell</text><text x="205" y="153" font-size="39" font-weight="700" fill="#45c5ff">Automation</text>
+<text x="207" y="188" font-size="20" fill="#d5edff">Active Directory • Microsoft 365 • GPO • Reporting</text>
+<g filter="url(#d)">
+<rect x="65" y="235" width="800" height="475" rx="30" fill="url(#s)" stroke="#258dff" stroke-width="3"/>
+<rect x="65" y="235" width="800" height="56" rx="30" fill="#112e54"/><circle cx="101" cy="263" r="7" fill="#f04e4e"/><circle cx="126" cy="263" r="7" fill="#f6b53d"/><circle cx="151" cy="263" r="7" fill="#43cc72"/>
+<text x="192" y="271" font-size="20" font-weight="700" fill="#eef7ff">Windows PowerShell</text>
+<g font-family="Consolas,monospace" font-size="21"><text x="110" y="338" fill="#4ce59c"># Manage users and groups</text><text x="110" y="379" fill="#48b9ff">Get-ADUser</text><text x="260" y="379" fill="#e4effb"> -Filter * | Select Name,Enabled</text><text x="110" y="430" fill="#4ce59c"># Microsoft 365 report</text><text x="110" y="471" fill="#48b9ff">Get-MgUser</text><text x="250" y="471" fill="#e4effb"> -All | Export-Csv .\users.csv</text><text x="110" y="522" fill="#4ce59c"># Group Policy</text><text x="110" y="563" fill="#48b9ff">Get-GPO</text><text x="220" y="563" fill="#e4effb"> -All | Select DisplayName</text><text x="110" y="614" fill="#4ce59c"># Maintenance completed</text><text x="110" y="655" fill="#48b9ff">Write-Output</text><text x="278" y="655" fill="#ffd37b"> "Success"</text></g>
 </g>
-</svg>
+<g filter="url(#d)" font-weight="700">
+<rect x="915" y="235" width="190" height="145" rx="28" fill="#0d3768" stroke="#2d8fff"/><circle cx="1010" cy="285" r="28" fill="#3caeff"/><text x="952" y="350" font-size="22" fill="#fff">Active Directory</text>
+<rect x="1130" y="235" width="205" height="145" rx="28" fill="#0d3768" stroke="#2d8fff"/><rect x="1205" y="265" width="56" height="56" rx="11" fill="#ff6432"/><text x="1160" y="350" font-size="22" fill="#fff">Microsoft 365</text>
+<rect x="915" y="405" width="190" height="145" rx="28" fill="#0d3768" stroke="#2d8fff"/><circle cx="1010" cy="456" r="30" fill="#2e9ae8"/><text x="985" y="520" font-size="24" fill="#fff">GPO</text>
+<rect x="1130" y="405" width="205" height="145" rx="28" fill="#0d3768" stroke="#2d8fff"/><path d="M1180 505v-40h22v40zm34 0v-68h22v68zm34 0v-92h22v92z" fill="#48bfff"/><text x="1175" y="530" font-size="22" fill="#fff">Reports</text>
+<rect x="915" y="575" width="420" height="105" rx="28" fill="#07588c" stroke="#27d0ff"/><text x="1010" y="620" font-size="18" fill="#a8eaff">IT AUTOMATION</text><text x="975" y="655" font-size="24" fill="#fff">Logs • maintenance • workflows</text>
+</g></g></svg>
