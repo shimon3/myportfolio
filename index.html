@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=20261008-2">
+    <link rel="stylesheet" href="style.css?v=20261011-1">
 </head>
 <body>
     <a class="skip-link" href="#main-content" data-i18n="ui.skip">Aller au contenu</a>
@@ -79,6 +79,7 @@
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">Voir mes projets</a>
                         <a href="assets/shmuelbentouza.pdf" class="btn btn-secondary" download data-i18n="hero.cv">Télécharger mon CV</a>
+                        <a href="https://skytrace-83z.pages.dev/" class="text-link skytrace-hero-link" target="_blank" rel="noopener noreferrer" data-i18n="hero.skytraceLive">Voir SkyTrace en direct</a>
                         <a href="#contact" class="text-link" data-i18n="hero.contact">Me contacter <i class="fas fa-arrow-right"></i></a>
                     </div>
                     <ul class="hero-highlights" aria-label="Points clés" data-i18n-aria-label="ui.keyPoints">
@@ -245,6 +246,34 @@
                     </article>
                 </div>
 
+                <section class="skytrace-showcase" aria-labelledby="skytrace-showcase-title">
+                    <h3 class="section-kicker" id="skytrace-showcase-title" data-i18n="projects.skytrace.heading">SkyTrace - démo interactive</h3>
+                    <div class="skytrace-featured-grid">
+<article class="project-card skytrace-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <span class="skytrace-illustration" data-i18n="projects.skytrace.illustration">Illustration</span>
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
+                    <h3>SkyTrace</h3>
+                    <p data-i18n="projects.skytrace.desc">Suivi des vols en temps réel au-dessus d\'Israël et de la région, sur données ADS-B ouvertes. Carte interactive, recherche par vol, indicatif ou aéroport, filtres par phase de vol.</p>
+                    <p class="skytrace-value" data-i18n="projects.skytrace.value">Ce projet montre ma capacité à relier des données externes à une interface interactive, multilingue et utilisable sur mobile.</p>
+                    <p class="skytrace-guide" data-i18n="projects.skytrace.guide">Cherchez TLV, ajustez l'altitude, ouvrez la fiche d'un avion.</p>
+                    <div class="project-tags skytrace-features">
+                        <span data-i18n="projects.skytrace.adsb">Données ADS-B en direct</span>
+                        <span data-i18n="projects.skytrace.map">Carte interactive</span>
+                        <span data-i18n="projects.skytrace.languages">FR / EN / HE avec RTL</span>
+                        <span data-i18n="projects.skytrace.mobile">Affichage mobile</span>
+                        <span data-i18n="projects.skytrace.filters">Filtres</span>
+                    </div>
+                    <p class="skytrace-tech">Leaflet · Cloudflare Pages</p>
+                    <div class="project-links"><a href="https://skytrace-83z.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.skytrace.open">Ouvrir la démo en direct</span></a></div>
+                    </div>
+                    </article>
+                    </div>
+                </section>
+
                 <h3 class="section-kicker" id="personal-projects-title" data-i18n="projects.personalTitle">Projets personnels</h3>
                 <div class="projects-grid" id="personal-projects-grid">
                     <article class="project-card" data-category="web">
@@ -307,18 +336,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
-                    <h3>SkyTrace</h3>
-                    <p data-i18n="projects.skytrace.desc">Suivi des vols en temps réel au-dessus d\'Israël et de la région, sur données ADS-B ouvertes. Carte interactive, recherche par vol, indicatif ou aéroport, filtres par phase de vol.</p>
-                    <div class="project-tags"><span>Web App</span><span>Leaflet</span><span>ADS-B</span><span>Cloudflare Pages</span></div>
-                    <div class="project-links"><a href="https://skytrace-83z.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a></div>
-                    </div>
-                    </article>
+                    
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
