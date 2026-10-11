@@ -329,3 +329,23 @@ footer { border-top: 1px solid var(--border); padding: 26px 0; }
 }
 
 
+
+/* SkyTrace showcase: reuse existing cards and palette without altering other projects. */
+.skytrace-showcase { margin: 32px 0 40px; min-width: 0; }
+.skytrace-featured-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.skytrace-card { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.skytrace-card .project-visual { position: relative; min-width: 0; border-bottom: 0; }
+.skytrace-card .project-image-visual img { width: 100%; height: 100%; object-fit: contain; }
+.skytrace-card .project-info { min-width: 0; }
+.skytrace-illustration { position: absolute; bottom: 12px; inset-inline-start: 12px; padding: 4px 10px; border-radius: 999px; color: #fff; background: rgba(15,23,42,.88); font-size: .8rem; font-weight: 700; }
+.skytrace-value, .skytrace-guide { overflow-wrap: anywhere; }
+.skytrace-tech { font-size: .85rem; color: var(--muted); }
+.skytrace-hero-link { white-space: normal; }
+@media (max-width: 760px) {
+  .skytrace-card { grid-template-columns: minmax(0, 1fr); }
+  .skytrace-card .project-visual { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 360px) {
+  .skytrace-card, .skytrace-showcase, .skytrace-featured-grid { min-width: 0; max-width: 100%; }
+  .skytrace-card .project-tags { overflow-wrap: anywhere; }
+}
