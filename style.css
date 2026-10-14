@@ -349,3 +349,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0; }
   .skytrace-card, .skytrace-showcase, .skytrace-featured-grid { min-width: 0; max-width: 100%; }
   .skytrace-card .project-tags { overflow-wrap: anywhere; }
 }
+
+.dashboard-visual { background: var(--surface-2); color: var(--primary); }
+.project-image-visual.is-unavailable { display: none; }
