@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=20261011-1">
+    <link rel="stylesheet" href="style.css?v=20261014-1">
 </head>
 <body>
     <a class="skip-link" href="#main-content" data-i18n="ui.skip">Aller au contenu</a>
@@ -206,9 +206,24 @@
                 </div>
 
                 <div class="projects-grid">
+                    <article class="project-card" data-category="system web">
+                    <div class="project-visual dashboard-visual" aria-hidden="true">
+                        <i class="fas fa-terminal"></i><span>Agent Dashboard</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta"><span data-i18n="projects.dashboard.category">Orchestration IA locale</span><span>Node.js · Electron</span></div>
+                        <h3>Agent Dashboard</h3>
+                        <p data-i18n="projects.dashboard.desc">Tableau de bord local pour piloter Claude Code et Codex CLI sur un même projet, avec discussion, orchestration des tâches et suivi des tokens. Interface web et application de bureau Electron.</p>
+                        <div class="project-tags"><span>Node.js</span><span>Electron</span><span>Claude Code</span><span>Codex CLI</span></div>
+                        <div class="project-links">
+                            <a href="https://github.com/shimon3/agent-dashboard" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a>
+                        </div>
+                    </div>
+                    </article>
+                    
                     <article class="project-card" data-category="system">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/powershell-automation.webp?v=20261008-5" alt="Illustration du projet Automatisation PowerShell" width="558" height="320" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/powershell-automation.webp?v=20261008-5" alt="Illustration du projet Automatisation PowerShell" width="558" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Automation</span></div>
@@ -220,7 +235,7 @@
 
                     <article class="project-card" data-category="system security">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/infrastructure-lab.webp?v=20261008-5" alt="Illustration du laboratoire Infrastructure IT" width="554" height="326" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/infrastructure-lab.webp?v=20261008-5" alt="Illustration du laboratoire Infrastructure IT" width="554" height="326" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Lab</span></div>
@@ -232,7 +247,7 @@
 
                     <article class="project-card featured" data-category="security web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/it-security-assistant.webp?v=20261008-5" alt="Illustration de IT Security Assistant" width="551" height="333" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/it-security-assistant.webp?v=20261008-5" alt="Illustration de IT Security Assistant" width="551" height="333" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.security.category">Cybersécurité</span><span>React · TypeScript</span></div>
@@ -244,18 +259,7 @@
                     </div>
                     </div>
                     </article>
-                <article class="project-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                        <img src="https://raw.githubusercontent.com/shimon3/rapido/main/docs/main.png" alt="Rapido download manager" width="554" height="326" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Windows · Open Source</span></div>
-                        <h3>Rapido</h3>
-                        <p data-i18n="projects.rapido.desc">Accélérateur de téléchargements Windows open source : connexions multiples, reprise, planification et extension Chrome.</p>
-                        <div class="project-tags"><span>Python</span><span>FastAPI</span><span>Windows</span></div>
-                        <div class="project-links"><a href="https://github.com/shimon3/rapido-website" target="_blank" rel="noopener noreferrer" data-i18n="projects.rapido.site">Site Rapido</a> <a href="https://github.com/shimon3/rapido" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-                    </div>
-                </article>
+                
                 </div>
 
                 <section class="skytrace-showcase" aria-labelledby="skytrace-showcase-title">
@@ -263,7 +267,7 @@
                     <div class="skytrace-featured-grid">
 <article class="project-card skytrace-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async">
                     <span class="skytrace-illustration" data-i18n="projects.skytrace.illustration">Illustration</span>
                     </div>
                     <div class="project-info">
@@ -290,7 +294,7 @@
                 <div class="projects-grid" id="personal-projects-grid">
                     <article class="project-card" data-category="system web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/rapido.webp?v=20261012-1" alt="Aperçu de Rapido, gestionnaire de téléchargement" data-i18n-alt="projects.rapido.alt" width="1116" height="640" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/rapido.webp?v=20261012-1" alt="Aperçu de Rapido, gestionnaire de téléchargement" data-i18n-alt="projects.rapido.alt" width="1116" height="640" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.rapido.category">Outil Windows</span><span>Python</span></div>
@@ -306,7 +310,7 @@
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/kids-play-v2.webp?v=20261008-5" alt="Illustration de Kids Play V2" width="558" height="314" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/kids-play-v2.webp?v=20261008-5" alt="Illustration de Kids Play V2" width="558" height="314" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.kids.category">Jeux pour enfants</span></div>
@@ -321,7 +325,7 @@
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/carnet-paroles.webp?v=20261008-5" alt="Illustration de Carnet de Paroles" width="1024" height="684" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/carnet-paroles.webp?v=20261008-5" alt="Illustration de Carnet de Paroles" width="1024" height="684" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Supabase</span></div>
@@ -336,7 +340,7 @@
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/price-comparator.webp?v=20261008-5" alt="Illustration de Price Comparator" width="548" height="306" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/price-comparator.webp?v=20261008-5" alt="Illustration de Price Comparator" width="548" height="306" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.price.category">Comparaison internationale</span></div>
@@ -351,7 +355,7 @@
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/market-news.webp?v=20261008-5" alt="Illustration de Market & News" width="554" height="332" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/market-news.webp?v=20261008-5" alt="Illustration de Market & News" width="554" height="332" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.market.category">Actualité & marchés</span></div>
@@ -368,7 +372,7 @@
 
                     <article class="project-card" data-category="web">
                     <div class="project-visual project-image-visual">
-                    <img src="assets/projects/portfolio.webp?v=20261008-5" alt="Illustration du portfolio personnel" width="562" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <img src="assets/projects/portfolio.webp?v=20261008-5" alt="Illustration du portfolio personnel" width="562" height="334" loading="lazy" decoding="async">
                     </div>
                     <div class="project-info">
                     <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>FR · EN · HE</span></div>
@@ -413,6 +417,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261014-1"></script>
 </body>
 </html>
