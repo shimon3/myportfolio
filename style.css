@@ -242,6 +242,21 @@ body.light-mode #header { background: rgba(247, 249, 252, .88); }
     image-rendering: auto;
 }
 .project-card:hover .project-image-visual img { transform: none; }
+.agent-dashboard-visual, .servicepulse-visual {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: #fff;
+}
+.agent-dashboard-visual { background: linear-gradient(135deg, #112c43, #266b8d); }
+.servicepulse-visual { background: linear-gradient(135deg, #203452, #287889); }
+.agent-dashboard-visual span, .servicepulse-visual span {
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    direction: ltr;
+}
 .security-visual { background: linear-gradient(135deg, #062a3a, #0f5b78); }
 .lyrics-visual { background: linear-gradient(135deg, #30203f, #6b3657); }
 .sky-visual { background: linear-gradient(135deg, #0d3b66, #38bdf8); }
