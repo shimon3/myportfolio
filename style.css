@@ -374,3 +374,18 @@ footer { border-top: 1px solid var(--border); padding: 26px 0; }
 .stat strong { display: block; font: 800 2rem var(--font-heading); color: var(--primary); }
 .stat span { color: var(--muted); font-size: .9rem; }
 @media (max-width: 640px) { .stats-row { grid-template-columns: 1fr; } }
+
+/* ---- Effets visuels ---- */
+.hero { position: relative; }
+.hero > .container { position: relative; z-index: 1; }
+.fx-particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero h1 { background: linear-gradient(90deg, #38bdf8, #8b5cf6, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fxGradient 6s linear infinite; }
+@keyframes fxGradient { to { background-position: 200% center; } }
+body.fx-cursor, body.fx-cursor * { cursor: none !important; }
+body.fx-cursor input, body.fx-cursor textarea { cursor: text !important; }
+.fx-cursor-dot, .fx-cursor-halo { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; border-radius: 50%; display: none; transform: translate(-50%, -50%); }
+body.fx-cursor .fx-cursor-dot, body.fx-cursor .fx-cursor-halo { display: block; }
+.fx-cursor-dot { width: 8px; height: 8px; background: #38bdf8; }
+.fx-cursor-halo { width: 36px; height: 36px; border: 1.5px solid rgba(139, 92, 246, .7); transition: width .25s ease, height .25s ease, background .25s ease; }
+.fx-cursor-halo.is-hover { width: 60px; height: 60px; background: rgba(56, 189, 248, .12); }
+.fx-magnetic { transition: transform .35s cubic-bezier(.2, .8, .2, 1); will-change: transform; }

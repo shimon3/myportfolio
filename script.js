@@ -274,3 +274,92 @@ applyTheme(savedTheme);
     }, 38);
   }
 })();
+
+// ---- Effets visuels (désactivés si mouvement réduit) ----
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (fine) {
+    // Curseur personnalisé
+    document.body.classList.add('fx-cursor');
+    const dot = document.querySelector('.fx-cursor-dot');
+    const halo = document.querySelector('.fx-cursor-halo');
+    let mx = -100, my = -100, hx = -100, hy = -100;
+    window.addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    const follow = () => {
+      hx += (mx - hx) * 0.18; hy += (my - hy) * 0.18;
+      halo.style.left = hx + 'px'; halo.style.top = hy + 'px';
+      requestAnimationFrame(follow);
+    };
+    follow();
+    const target = 'a, button, .btn, .project-card, .skill-card';
+    document.addEventListener('pointerover', e => { if (e.target.closest(target)) halo.classList.add('is-hover'); });
+    document.addEventListener('pointerout', e => { if (e.target.closest(target)) halo.classList.remove('is-hover'); });
+
+    // Boutons magnétiques
+    document.querySelectorAll('.hero-actions .btn-primary, .nav-cta').forEach(el => {
+      el.classList.add('fx-magnetic');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.25}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // Particules du hero
+  const canvas = document.querySelector('.fx-particles');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const hero = canvas.parentElement;
+    const mouse = { x: -9999, y: -9999 };
+    let w = 0, h = 0, pts = [], visible = true;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(70, Math.floor(w * h / 16000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.6 + 0.6,
+        c: Math.random() < 0.5 ? '56,189,248' : '139,92,246'
+      }));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+    hero.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    const draw = () => {
+      if (visible) {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y;
+          const d2 = Math.max(dx * dx + dy * dy, 100);
+          if (d2 < 12000) { p.vx += dx / d2 * 30; p.vy += dy / d2 * 30; }
+          p.vx *= 0.98; p.vy *= 0.98;
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${p.c}, 0.75)`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+})();
