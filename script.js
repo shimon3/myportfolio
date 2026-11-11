@@ -6,6 +6,7 @@ const translations = {
     nav: { home: "Accueil", about: "À propos", experience: "Expérience", skills: "Compétences", projects: "Projets", contact: "Contact" },
     hero: { subtitle: "Bonjour, je suis Samuel Bentouza", title: "Administrateur Système", role: "Infrastructure • Windows • Microsoft 365 • Sécurité", bio: "J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.", skytraceLive: "Voir SkyTrace en direct", projects: "Voir mes projets", cv: "Télécharger mon CV", cvPdf: "CV en PDF", cvWord: "CV en Word", contact: "Me contacter", point1: "Support et administration N2/N3", point2: "Environnements multi-sites", point3: "Automatisation PowerShell et Bash" },
     about: { kicker: "Profil", title: "À propos", lead: "Administrateur système expérimenté, spécialisé dans les infrastructures Windows, Microsoft 365 et les environnements de production.", p1: "Je travaille sur l'administration de Windows Server, Active Directory, GPO, DNS, la virtualisation, la sauvegarde, la supervision et la résolution d'incidents.", p2: "Mon objectif est de rendre les systèmes plus fiables, plus sûrs et plus simples à exploiter grâce aux bonnes pratiques et à l'automatisation.", valueTitle: "Ce que j'apporte", value1: "Stabilité et sécurité des services", value2: "Diagnostic méthodique et résolution d'incidents", value3: "Automatisation des tâches récurrentes", value4: "Collaboration avec les équipes réseau, sécurité et support" },
+    stats: { label: "Chiffres clés", years: "Années d'expérience", workstations: "Postes remplacés", users: "Utilisateurs d'un site déployé" },
     experience: { kicker: "Parcours", title: "Expérience professionnelle", one: { title: "Administrateur Système | Infrastructure & Sécurité", company: "ONE Technologies · pour Alon Blue Square · Israël", date: "Avril 2025 — Présent", p1: "Administration de Windows Server, Active Directory, DNS et GPO pour des infrastructures clients multi-sites.", p2: "Gestion Microsoft 365, Exchange Online, utilisateurs, permissions et sécurité.", p3: "Support N2/N3, sauvegarde, virtualisation, supervision et participation aux projets d'infrastructure." }, ness: { title: "Ingénieur Système", company: "Ness Technologies · pour l’Israel Airports Authority (aéroport Ben Gourion)", p1: "Gestion et migration de postes Windows via SCCM dans un environnement à grande échelle.", p2: "Support N2/N3, Active Directory, DNS, GPO et VMware Horizon/VDI.", p3: "Création de scripts PowerShell et Bash pour automatiser les opérations." }, mamram: { title: "Technicien Réseau & Gestionnaire Réseau", company: "Unité MAMRAM · Armée de Défense d'Israël", p1: "Administration des utilisateurs, postes, serveurs et équipements réseau.", p2: "Maintenance d'environnements sensibles selon des procédures de sécurité strictes." } },
     skills: { kicker: "Expertise", title: "Compétences techniques", systems: "Systèmes", cloud: "Cloud & Microsoft 365", security: "Sécurité", virtualization: "Virtualisation & sauvegarde", automation: "Automatisation", devops: "DevOps & Web" },
     projects: { shkhenim: { desc: "Plateforme de quartier reliant habitants et prestataires locaux, avec annonces, messagerie privée et notifications." }, yombeyomo: { desc: "Site de consultation de contenus d'étude quotidienne, notamment Hayom Yom, en cours d'amélioration." }, kicker: "Réalisations", title: "Projets & applications", personalTitle: "Projets personnels", intro: "Une sélection de projets fonctionnels mêlant cybersécurité, administration système et développement web.", filters: { all: "Tous", security: "Cybersécurité", web: "Applications web", system: "Système" }, security: { category: "Cybersécurité", alt: "Aperçu de l'audit de sécurité de domaine dans IT Security Assistant", desc: "Suite d'outils pour analyser des URL, e-mails, domaines, adresses IP, certificats SSL, en-têtes HTTP, hash, mots de passe et QR codes." }, webapp: "Application web", source: "Code source", live: "Voir le site", system: "Administration système", lyrics: { desc: "Application multilingue pour enregistrer, rechercher, classer et consulter des paroles, avec favoris, prise en charge RTL et mode karaoké." }, rapido: { desc: "Accélérateur de téléchargements Windows open source : connexions multiples, reprise, planification et extension Chrome.", site: "Site Rapido" }, skytrace: { desc: "Suivi des vols en temps réel au-dessus d'Israël et de la région, sur données ADS-B ouvertes. Carte interactive, recherche par vol, indicatif ou aéroport, filtres.", heading: "SkyTrace - démo interactive", open: "Ouvrir la démo en direct", illustration: "Illustration", value: "Ce projet montre ma capacité à relier des données externes à une interface interactive, multilingue et utilisable sur mobile.", guide: "Cherchez TLV, ajustez l'altitude, ouvrez la fiche d'un avion.", adsb: "Données ADS-B en direct", map: "Carte interactive", languages: "FR / EN / HE avec RTL", mobile: "Affichage mobile", filters: "Filtres" }, kids: { category: "Jeux pour enfants", desc: "Plateforme de jeux éducatifs et ludiques pour enfants, conçue pour une utilisation simple sur ordinateur, tablette et mobile." }, price: { category: "Comparaison internationale", alt: "Aperçu illustré de l’application Price Comparator", desc: "Comparateur international de prix de mode permettant de choisir une marque et plusieurs pays, puis d'accéder rapidement aux boutiques locales correspondantes." }, market: { category: "Actualité & marchés", alt: "Aperçu illustré de l’application Market and News", desc: "Application combinant des flux RSS publics et des indicateurs de marché, avec des synthèses d'actualité et des analyses consacrées à Israël, à l'international et aux marchés financiers." }, portfolio: { title: "Portfolio personnel", desc: "Portfolio responsive et trilingue présentant mon parcours, mes compétences et mes projets techniques." }, rapido: { category: "Outil Windows", download: "Suivre le développement", alt: "Aperçu de Rapido, gestionnaire de téléchargement", desc: "Gestionnaire de téléchargement auto-hébergé : téléchargement multi-connexions avec reprise après coupure ou redémarrage, capture des vidéos, planificateur et extension Chrome qui intercepte les téléchargements." }, agentdashboard: { desc: "Tableau de bord local pour suivre et piloter des agents de développement, avec isolation des exécutions et validations de sécurité en cours." }, servicepulse: { desc: "Projet en développement : inventaire privé des dépôts, domaines et déploiements, avec accès administrateur unique." }, powershell: { title: "Automatisation PowerShell", desc: "Scripts d'automatisation pour la gestion des utilisateurs, les rapports, la maintenance et les opérations Microsoft 365." }, lab: { title: "Laboratoire Infrastructure IT", desc: "Environnement d'entreprise simulé avec Active Directory, DNS, DHCP, serveurs de fichiers, GPO et scénarios de sécurisation." } },
@@ -18,6 +19,7 @@ const translations = {
     seo: { title: "Samuel Bentouza | System Administrator", description: "Samuel Bentouza’s portfolio — System Administrator specializing in Windows infrastructure, Microsoft 365, automation and cybersecurity.", socialDescription: "Windows infrastructure, Microsoft 365, cybersecurity, automation and web projects." },
     nav: { home: "Home", about: "About", experience: "Experience", skills: "Skills", projects: "Projects", contact: "Contact" },
     hero: { subtitle: "Hello, I'm Samuel Bentouza", title: "System Administrator", role: "Infrastructure • Windows • Microsoft 365 • Security", bio: "I administer, secure and improve production IT environments with a focus on stability, availability and automation.", skytraceLive: "See SkyTrace live", projects: "View my projects", cv: "Download my resume", cvPdf: "CV in PDF", cvWord: "CV in Word", contact: "Contact me", point1: "L2/L3 support and administration", point2: "Multi-site environments", point3: "PowerShell and Bash automation" },
+    stats: { label: "Key figures", years: "Years of experience", workstations: "Workstations replaced", users: "Users on a deployed site" },
     about: { kicker: "Profile", title: "About", lead: "Experienced System Administrator specializing in Windows infrastructure, Microsoft 365 and production environments.", p1: "I work with Windows Server, Active Directory, Group Policy, DNS, virtualization, backup, monitoring and incident resolution.", p2: "My goal is to make systems more reliable, secure and easier to operate through best practices and automation.", valueTitle: "What I bring", value1: "Service stability and security", value2: "Methodical troubleshooting and incident resolution", value3: "Automation of recurring tasks", value4: "Collaboration with network, security and support teams" },
     experience: { kicker: "Career", title: "Professional experience", one: { title: "System Administrator | Infrastructure & Security", company: "ONE Technologies · for Alon Blue Square · Israel", date: "April 2025 — Present", p1: "Administration of Windows Server, Active Directory, DNS and GPO for multi-site client infrastructures.", p2: "Microsoft 365, Exchange Online, user, permission and security management.", p3: "L2/L3 support, backup, virtualization, monitoring and infrastructure projects." }, ness: { title: "System Engineer", company: "Ness Technologies · for the Israel Airports Authority (Ben Gurion Airport)", p1: "Management and migration of Windows endpoints with SCCM in a large-scale environment.", p2: "L2/L3 support, Active Directory, DNS, GPO and VMware Horizon/VDI.", p3: "PowerShell and Bash scripts to automate operations." }, mamram: { title: "Network Technician & Network Administrator", company: "MAMRAM Unit · Israel Defense Forces", p1: "Administration of users, endpoints, servers and network equipment.", p2: "Maintenance of sensitive environments under strict security procedures." } },
     skills: { kicker: "Expertise", title: "Technical skills", systems: "Systems", cloud: "Cloud & Microsoft 365", security: "Security", virtualization: "Virtualization & backup", automation: "Automation", devops: "DevOps & Web" },
@@ -30,6 +32,7 @@ const translations = {
     ui: { skip: "דלג לתוכן", mainNav: "ניווט ראשי", home: "דף הבית", openMenu: "פתיחת התפריט", closeMenu: "סגירת התפריט", languageChoice: "בחירת שפה", chooseLanguage: "בחירת שפה", changeTheme: "החלפת ערכת נושא", lightTheme: "מעבר לערכת נושא בהירה", darkTheme: "מעבר לערכת נושא כהה", filterProjects: "סינון פרויקטים", keyPoints: "נקודות מרכזיות" },
     seo: { title: "שמואל בנטוזה | מנהל מערכות", description: "תיק העבודות של שמואל בנטוזה, מנהל מערכות המתמחה בתשתיות Windows, ‏Microsoft 365, אוטומציה ואבטחת סייבר.", socialDescription: "תשתיות Windows, ‏Microsoft 365, אבטחת סייבר, אוטומציה ופרויקטי Web." },
     nav: { home: "בית", about: "אודות", experience: "ניסיון", skills: "כישורים", projects: "פרויקטים", contact: "יצירת קשר" },
+    stats: { label: "נתונים מרכזיים", years: "שנות ניסיון", workstations: "עמדות שהוחלפו", users: "משתמשים באתר שהוקם" },
     hero: { subtitle: "שלום, אני שמואל בנטוזה", title: "מנהל מערכות", role: "תשתיות • Windows • Microsoft 365 • אבטחה", bio: "אני מנהל, מאבטח ומשפר סביבות IT ייצור, עם דגש על יציבות, זמינות ואוטומציה.", skytraceLive: "צפייה חיה ב-SkyTrace", projects: "לצפייה בפרויקטים", cv: "הורדת קורות חיים", cvPdf: "קורות חיים ב-PDF", cvWord: "קורות חיים ב-Word", contact: "יצירת קשר", point1: "תמיכה וניהול L2/L3", point2: "סביבות מרובות אתרים", point3: "אוטומציה עם PowerShell ו-Bash" },
     about: { kicker: "פרופיל", title: "אודות", lead: "מנהל מערכות מנוסה המתמחה בתשתיות Windows, Microsoft 365 וסביבות ייצור.", p1: "אני עובד עם Windows Server, Active Directory, GPO, DNS, וירטואליזציה, גיבוי, ניטור ופתרון תקלות.", p2: "המטרה שלי היא להפוך מערכות לאמינות, מאובטחות ופשוטות יותר לתפעול באמצעות שיטות עבודה מומלצות ואוטומציה.", valueTitle: "מה אני מביא", value1: "יציבות ואבטחת שירותים", value2: "אבחון שיטתי ופתרון תקלות", value3: "אוטומציה של משימות חוזרות", value4: "שיתוף פעולה עם צוותי רשת, אבטחה ותמיכה" },
     experience: { kicker: "קריירה", title: "ניסיון מקצועי", one: { title: "מנהל מערכות | תשתיות ואבטחה", company: "ONE Technologies · עבור Alon Blue Square · ישראל", date: "אפריל 2025 — היום", p1: "ניהול Windows Server, Active Directory, DNS ו-GPO עבור תשתיות לקוח מרובות אתרים.", p2: "ניהול Microsoft 365, Exchange Online, משתמשים, הרשאות ואבטחה.", p3: "תמיכת L2/L3, גיבוי, וירטואליזציה, ניטור ופרויקטי תשתית." }, ness: { title: "מהנדס מערכות", company: "Ness Technologies · עבור רשות שדות התעופה בישראל (נמל התעופה בן גוריון)", p1: "ניהול והגירה של תחנות Windows באמצעות SCCM בסביבה רחבת היקף.", p2: "תמיכת L2/L3, Active Directory, DNS, GPO ו-VMware Horizon/VDI.", p3: "כתיבת סקריפטים ב-PowerShell וב-Bash לאוטומציה." }, mamram: { title: "טכנאי רשת ומנהל רשת", company: "יחידת ממר״ם · צה״ל", p1: "ניהול משתמשים, תחנות, שרתים וציוד רשת.", p2: "תחזוקת סביבות רגישות בהתאם לנהלי אבטחה מחמירים." } },
@@ -202,4 +205,72 @@ applyTheme(savedTheme);
   toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== toggle) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// ---- Animations d'entrée (désactivées si mouvement réduit) ----
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('anim-ready');
+
+  // Cascade : délai croissant par carte dans un même groupe
+  const counts = new Map();
+  document.querySelectorAll('.anim-card').forEach(card => {
+    const i = counts.get(card.parentElement) || 0;
+    counts.set(card.parentElement, i + 1);
+    card.style.setProperty('--d', `${i * 90}ms`);
+  });
+
+  // Cartes qui deviennent visibles via le filtre des projets
+  const mo = new MutationObserver(muts => muts.forEach(m => {
+    const card = m.target;
+    if (!card.classList.contains('hidden') && !card.classList.contains('is-in')) card.classList.add('is-in');
+  }));
+  document.querySelectorAll('.anim-card').forEach(card => mo.observe(card, { attributes: true, attributeFilter: ['class'] }));
+
+  // Compteurs : départ à zéro, puis décompte
+  const counters = document.querySelectorAll('.stat strong');
+  counters.forEach(el => { el.textContent = '0' + (el.dataset.suffix || ''); });
+  const countUp = el => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const lang = root.lang === 'he' ? 'he-IL' : (root.lang || 'fr');
+    const start = performance.now();
+    const step = now => {
+      const p = Math.min((now - start) / 1400, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString(lang) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('is-in');
+    if (el.classList.contains('stats-row')) counters.forEach(countUp);
+    io.unobserve(el);
+  }), { threshold: 0.2 });
+
+  document.querySelectorAll('.anim-card, .anim-timeline, .timeline-item, .stats-row').forEach(el => io.observe(el));
+
+  // Terminal : les lignes apparaissent une à une
+  document.querySelectorAll('.terminal-body p').forEach((p, i) => {
+    setTimeout(() => p.classList.add('line-in'), 400 + i * 450);
+  });
+
+  // Rôle du hero : effet de frappe au chargement
+  const role = document.querySelector('.hero-role');
+  if (role) {
+    const full = role.textContent;
+    role.textContent = '';
+    role.classList.add('typing');
+    let i = 0;
+    const timer = setInterval(() => {
+      i++;
+      role.textContent = full.slice(0, i);
+      if (i >= full.length) { clearInterval(timer); role.classList.remove('typing'); }
+    }, 38);
+  }
 })();

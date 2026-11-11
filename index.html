@@ -131,13 +131,18 @@
                     </div>
                 </div>
             </div>
+            <div class="stats-row" aria-label="Chiffres clés" data-i18n-aria-label="stats.label">
+                    <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stats.years">Années d'expérience</span></div>
+                    <div class="stat"><strong data-count="3000" data-suffix="+">3 000+</strong><span data-i18n="stats.workstations">Postes remplacés</span></div>
+                    <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span data-i18n="stats.users">Utilisateurs d'un site déployé</span></div>
+                </div>
         </section>
 
         <section id="experience" class="section">
             <div class="container">
                 <p class="section-kicker" data-i18n="experience.kicker">Parcours</p>
                 <h2 class="section-title" data-i18n="experience.title">Expérience professionnelle</h2>
-                <div class="timeline">
+                <div class="timeline anim-timeline">
                     <article class="timeline-item">
                         <div class="timeline-marker"></div>
                         <div class="timeline-card">
@@ -188,12 +193,12 @@
                 <p class="section-kicker" data-i18n="skills.kicker">Expertise</p>
                 <h2 class="section-title" data-i18n="skills.title">Compétences techniques</h2>
                 <div class="skills-grid">
-                    <article class="skill-card"><i class="fas fa-server"></i><h3 data-i18n="skills.systems">Systèmes</h3><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>DNS / DHCP</span><span>Linux</span></div></article>
-                    <article class="skill-card"><i class="fas fa-cloud"></i><h3 data-i18n="skills.cloud">Cloud & Microsoft 365</h3><div class="tags"><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Azure</span><span>Intune</span></div></article>
-                    <article class="skill-card"><i class="fas fa-shield-halved"></i><h3 data-i18n="skills.security">Sécurité</h3><div class="tags"><span>FortiGate</span><span>VPN / IPsec</span><span>Hardening</span><span>Segmentation</span><span>Sophos</span></div></article>
-                    <article class="skill-card"><i class="fas fa-layer-group"></i><h3 data-i18n="skills.virtualization">Virtualisation & sauvegarde</h3><div class="tags"><span>VMware</span><span>Hyper-V</span><span>Horizon VDI</span><span>Veeam</span><span>Acronis</span></div></article>
-                    <article class="skill-card"><i class="fas fa-code"></i><h3 data-i18n="skills.automation">Automatisation</h3><div class="tags"><span>PowerShell</span><span>Bash</span><span>Python</span><span>Git / GitHub</span><span>APIs</span></div></article>
-                    <article class="skill-card"><i class="fas fa-infinity"></i><h3 data-i18n="skills.devops">DevOps & Web</h3><div class="tags"><span>Docker</span><span>CI/CD</span><span>HTML / CSS / JS</span><span>React</span><span>Cloudflare Pages</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-server"></i><h3 data-i18n="skills.systems">Systèmes</h3><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>DNS / DHCP</span><span>Linux</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-cloud"></i><h3 data-i18n="skills.cloud">Cloud & Microsoft 365</h3><div class="tags"><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Azure</span><span>Intune</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-shield-halved"></i><h3 data-i18n="skills.security">Sécurité</h3><div class="tags"><span>FortiGate</span><span>VPN / IPsec</span><span>Hardening</span><span>Segmentation</span><span>Sophos</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-layer-group"></i><h3 data-i18n="skills.virtualization">Virtualisation & sauvegarde</h3><div class="tags"><span>VMware</span><span>Hyper-V</span><span>Horizon VDI</span><span>Veeam</span><span>Acronis</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-code"></i><h3 data-i18n="skills.automation">Automatisation</h3><div class="tags"><span>PowerShell</span><span>Bash</span><span>Python</span><span>Git / GitHub</span><span>APIs</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-infinity"></i><h3 data-i18n="skills.devops">DevOps & Web</h3><div class="tags"><span>Docker</span><span>CI/CD</span><span>HTML / CSS / JS</span><span>React</span><span>Cloudflare Pages</span></div></article>
                 </div>
             </div>
         </section>
@@ -212,7 +217,7 @@
                 </div>
 
                 <div class="projects-grid">
-                    <article class="project-card" data-category="system">
+                    <article class="project-card anim-card" data-category="system">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/powershell-automation.webp?v=20261008-5" alt="Illustration du projet Automatisation PowerShell" width="558" height="320" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -224,7 +229,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="system security">
+                    <article class="project-card anim-card" data-category="system security">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/infrastructure-lab.webp?v=20261008-5" alt="Illustration du laboratoire Infrastructure IT" width="554" height="326" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -236,7 +241,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card featured" data-category="security web">
+                    <article class="project-card anim-card featured" data-category="security web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/it-security-assistant.webp?v=20261008-5" alt="Illustration de IT Security Assistant" width="551" height="333" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -251,7 +256,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="system web">
+                    <article class="project-card anim-card" data-category="system web">
                       <div class="project-visual project-image-visual"><img src="assets/projects/agent.webp?v=20261018" alt="Capture de l’interface Agent Dashboard" width="1536" height="1024" loading="lazy" decoding="async"></div>
                       <div class="project-info">
                         <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Electron · Git</span></div>
@@ -261,7 +266,7 @@
                         <div class="project-links"><a href="https://github.com/shimon3/agent-dashboard" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.source">Code source</span></a></div>
                       </div>
                     </article>
-                    <article class="project-card" data-category="system security web">
+                    <article class="project-card anim-card" data-category="system security web">
                       <div class="project-visual project-image-visual"><img src="assets/projects/service.webp?v=20261018" alt="Illustration du projet ServicePulse" width="1672" height="941" loading="lazy" decoding="async"></div>
                       <div class="project-info">
                         <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>GitHub · Vercel</span></div>
@@ -277,7 +282,7 @@
                 <section class="skytrace-showcase" aria-labelledby="skytrace-showcase-title">
                     <h3 class="section-kicker" id="skytrace-showcase-title" data-i18n="projects.skytrace.heading">SkyTrace - démo interactive</h3>
                     <div class="skytrace-featured-grid">
-<article class="project-card skytrace-card" data-category="web">
+<article class="project-card anim-card skytrace-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     <span class="skytrace-illustration" data-i18n="projects.skytrace.illustration">Illustration</span>
@@ -304,7 +309,7 @@
 
                 <h3 class="section-kicker" id="personal-projects-title" data-i18n="projects.personalTitle">Projets personnels</h3>
                 <div class="projects-grid" id="personal-projects-grid">
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                       <div class="project-visual project-image-visual"><img src="assets/projects/shkhenim.webp?v=20261109" alt="Capture de la page d’accueil de Shkhenim" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
                       <div class="project-info">
                         <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages · D1</span></div>
@@ -314,7 +319,7 @@
                         <div class="project-links"><a href="https://shkhenim.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a><a href="https://github.com/shimon3/shkhenim" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>
                       </div>
                     </article>
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                       <div class="project-visual project-image-visual"><img src="assets/projects/yom-beyomo.webp?v=20261109" alt="Capture de la page d’accueil de Yom Beyomo" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
                       <div class="project-info">
                         <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
@@ -325,7 +330,7 @@
                       </div>
                     </article>
 
-                    <article class="project-card" data-category="system web">
+                    <article class="project-card anim-card" data-category="system web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/rapido.webp?v=20261012-1" alt="Aperçu de Rapido, gestionnaire de téléchargement" data-i18n-alt="projects.rapido.alt" width="1116" height="640" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -341,7 +346,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/kids-play-v2.webp?v=20261008-5" alt="Illustration de Kids Play V2" width="558" height="314" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -356,7 +361,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/carnet-paroles.webp?v=20261008-5" alt="Illustration de Carnet de Paroles" width="1024" height="684" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -371,7 +376,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/price-comparator.webp?v=20261008-5" alt="Illustration de Price Comparator" width="548" height="306" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -386,7 +391,7 @@
                     </div>
                     </article>
 
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/market-news.webp?v=20261008-5" alt="Illustration de Market & News" width="554" height="332" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
@@ -403,7 +408,7 @@
 
                     
 
-                    <article class="project-card" data-category="web">
+                    <article class="project-card anim-card" data-category="web">
                     <div class="project-visual project-image-visual">
                     <img src="assets/projects/portfolio.webp?v=20261008-5" alt="Illustration du portfolio personnel" width="562" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
                     </div>
