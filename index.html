@@ -78,7 +78,13 @@
                     <p class="hero-bio" data-i18n="hero.bio">J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.</p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">Voir mes projets</a>
-                        <a href="assets/shmuelbentouza.pdf" class="btn btn-secondary" download data-i18n="hero.cv">Télécharger mon CV</a>
+                        <div class="cv-dropdown">
+                            <button type="button" class="btn btn-secondary cv-toggle" id="cv-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="cv-menu" data-i18n="hero.cv">Télécharger mon CV</button>
+                            <div class="cv-menu" id="cv-menu" role="menu" hidden>
+                                <a href="assets/shmuelbentouza.pdf" download role="menuitem"><i class="fas fa-file-pdf"></i> CV en PDF</a>
+                                <a href="assets/shmuelbentouza.docx" download role="menuitem"><i class="fas fa-file-word"></i> CV en Word</a>
+                            </div>
+                        </div>
                         <a href="https://skytrace-83z.pages.dev/" class="text-link skytrace-hero-link" target="_blank" rel="noopener noreferrer" data-i18n="hero.skytraceLive">Voir SkyTrace en direct</a>
                         <a href="#contact" class="text-link" data-i18n="hero.contact">Me contacter <i class="fas fa-arrow-right"></i></a>
                     </div>

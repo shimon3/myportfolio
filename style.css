@@ -349,3 +349,11 @@ footer { border-top: 1px solid var(--border); padding: 26px 0; }
   .skytrace-card, .skytrace-showcase, .skytrace-featured-grid { min-width: 0; max-width: 100%; }
   .skytrace-card .project-tags { overflow-wrap: anywhere; }
 }
+
+/* Menu déroulant de téléchargement du CV */
+.cv-dropdown { position: relative; display: inline-flex; }
+.cv-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 200px; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); z-index: 50; }
+.cv-menu[hidden] { display: none; }
+.cv-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--text); font-weight: 600; }
+.cv-menu a:hover, .cv-menu a:focus-visible { background: var(--surface-2); }
+.cv-menu i { color: var(--primary); }

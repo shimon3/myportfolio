@@ -189,3 +189,17 @@ const savedLanguage = localStorage.getItem('portfolio-language') || 'fr';
 const savedTheme = localStorage.getItem('portfolio-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 setLanguage(savedLanguage);
 applyTheme(savedTheme);
+
+// Menu déroulant de téléchargement du CV (PDF / Word)
+(function () {
+  const toggle = document.getElementById('cv-toggle');
+  const menu = document.getElementById('cv-menu');
+  if (!toggle || !menu) return;
+  const setOpen = (open) => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== toggle) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
