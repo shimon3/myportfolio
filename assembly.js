@@ -154,13 +154,23 @@
       });
     }
   };
+  // Même zone que l'IntersectionObserver (haut de l'écran → 88 % de la hauteur),
+  // sinon le défilement attend un bloc qu'aucun agent ne viendra jamais chercher.
+  const seenAt = new Map();
   const pendingInView = () => {
-    for (const el of pending) {
+    const now = performance.now();
+    let any = false;
+    for (const el of Array.from(pending)) {
       const r = el.getBoundingClientRect();
-      if (r.width < 2 && r.height < 2) continue;
-      if (r.bottom > 60 && r.top < innerHeight - 70) return true;
+      if (r.width < 2 && r.height < 2) { reveal(el); continue; }
+      if (r.bottom > 0 && r.top < innerHeight * 0.88 - 4) {
+        // Filet de sécurité : un bloc visible depuis trop longtemps s'affiche directement
+        if (!seenAt.has(el)) seenAt.set(el, now);
+        else if (now - seenAt.get(el) > 3000 / speed) { reveal(el); continue; }
+        any = true;
+      }
     }
-    return false;
+    return any;
   };
   function tour(now) {
     const busy = agents.some(a => a.busy);
@@ -170,7 +180,15 @@
     if (!settledSince) { settledSince = now; return; }
     if (now - settledSince < 650 / speed) return;
     const max = document.documentElement.scrollHeight - innerHeight;
-    if (scrollY >= max - 4) return;
+    if (scrollY >= max - 4) {
+      // Bas de page : les derniers blocs (pied de page) sont confiés aux agents, le reste s'affiche
+      Array.from(pending).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0 && !queue.includes(el)) { queue.push(el); queuedAt.set(el, now); }
+        else if (!queue.includes(el)) reveal(el);
+      });
+      return;
+    }
     settledSince = 0;
     touring = true;
     window.scrollTo({ top: Math.min(max, scrollY + innerHeight * 0.7), behavior: 'smooth' });
@@ -190,7 +208,7 @@
     if (!pending.has(el)) return;
     queue.push(el);
     queuedAt.set(el, performance.now());
-  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 
   // Les blocs masqués par un filtre ou de taille nulle sont validés directement
   const observeAll = () => items.forEach(el => {
@@ -289,6 +307,7 @@
     io.disconnect();
     queue.length = 0;
     items.forEach(el => { el.classList.remove('asm-done'); pending.add(el); });
+    seenAt.clear();
     layer.querySelectorAll('.asm-box').forEach(b => b.remove());
     doneCount = 0;
     bar.classList.remove('mini');
