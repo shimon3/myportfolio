@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>srv-samuel-01 · Samuel Bentouza — Administrateur Système</title>
+<meta name="description" content="Samuel Bentouza, administrateur système : Windows Server, Active Directory, Microsoft 365, FortiGate, VMware. Portfolio interactif façon salle serveur.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070a10; --bg2: #0c111a; --panel: #111826; --panel2: #162032;
+  --line: rgba(160, 190, 230, .14); --text: #e8edf5; --muted: #8d9bb0;
+  --amber: #ffb547; --cyan: #4cc9f0; --coral: #ff6b4a; --violet: #9b8cff;
+  --ink: #120f0a;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --display: 'Big Shoulders Display', Impact, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+  overflow-x: hidden;
+}
+body::before { /* vignette */
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 50% 0%, transparent 30%, var(--bg) 85%);
+}
+a { color: inherit; }
+.wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; position: relative; z-index: 1; }
+.mono { font-family: var(--mono); }
+section { padding: 110px 0 40px; position: relative; }
+.kicker { font: 500 .78rem var(--mono); color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kicker::before { content: ''; width: 8px; height: 8px; background: var(--amber); }
+h2.title { font: 900 clamp(2.6rem, 6.5vw, 4.8rem)/.92 var(--display); text-transform: uppercase; margin-bottom: 14px; }
+.intro { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 6px; font: 700 .95rem var(--sans); text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; transition: .2s; }
+.btn:hover { border-color: var(--amber); }
+.btn.primary { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.btn.primary:hover { background: #fff; border-color: #fff; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* ---------- Écran de démarrage ---------- */
+#boot {
+  position: fixed; inset: 0; z-index: 100; background: #04060a; color: #c9d4e3;
+  font: 400 clamp(.72rem, 2.6vw, .9rem)/1.65 var(--mono); padding: 28px; overflow: hidden;
+  transition: opacity .5s ease;
+}
+#boot.out { opacity: 0; pointer-events: none; }
+#boot .ok { color: var(--cyan); } #boot .warn { color: var(--amber); }
+#boot .skip { position: absolute; bottom: 20px; right: 24px; color: var(--muted); font-size: .8rem; }
+
+/* ---------- Barre du haut ---------- */
+header {
+  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
+  background: rgba(7, 10, 16, .82); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; gap: 22px; height: 62px; }
+.host { font: 700 .95rem var(--mono); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.host .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.uptime { font: 400 .75rem var(--mono); color: var(--muted); }
+nav { margin-inline-start: auto; display: flex; gap: 4px; }
+nav a { font: 500 .82rem var(--mono); color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 5px; }
+nav a:hover, nav a.on { color: var(--text); background: var(--panel); }
+.classic { font: 600 .8rem var(--sans); color: var(--amber); text-decoration: none; white-space: nowrap; }
+@media (max-width: 980px) { nav { display: none; } .classic { margin-inline-start: auto; } .uptime { display: none; } }
+
+/* ---------- Hero + topologie ---------- */
+.hero { padding-top: 60px; min-height: calc(100vh - 62px); display: flex; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; }
+.hello { font: 500 .85rem var(--mono); color: var(--cyan); margin-bottom: 14px; }
+.hello b { color: var(--amber); font-weight: 500; }
+.name { font: 900 clamp(4rem, 10vw, 7.6rem)/.86 var(--display); text-transform: uppercase; }
+.name span { display: block; color: transparent; -webkit-text-stroke: 2px var(--amber); }
+.role { font: 700 1.15rem var(--sans); margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
+.role::before { content: ''; width: 10px; height: 10px; background: var(--amber); }
+.pitch { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin-bottom: 26px; }
+.pitch strong { color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.badges span { font: 500 .74rem var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 5px 9px; border-radius: 4px; background: rgba(17, 24, 38, .6); }
+
+.topo { position: relative; }
+.topo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.topo .link { stroke: rgba(160, 190, 230, .28); stroke-width: 1.4; fill: none; }
+.topo .link.vpn { stroke: var(--violet); stroke-dasharray: 5 6; animation: dash 1.2s linear infinite; opacity: .7; }
+@keyframes dash { to { stroke-dashoffset: -22; } }
+.topo .node { cursor: pointer; }
+.topo .node rect { fill: var(--panel); stroke: rgba(160, 190, 230, .3); stroke-width: 1.2; transition: .2s; }
+.topo .node:hover rect, .topo .node:focus rect { stroke: var(--amber); fill: var(--panel2); }
+.topo .node text { fill: var(--text); font: 700 13px var(--mono); }
+.topo .node .sub { fill: var(--muted); font: 400 10px var(--mono); }
+.topo .node .led { fill: var(--cyan); animation: pulse 1.6s infinite; }
+.topo .core rect { fill: var(--amber); stroke: var(--amber); }
+.topo .core text { fill: var(--ink); }
+.topo .core .sub { fill: rgba(18, 15, 10, .7); }
+.topo .site rect { fill: var(--bg2); }
+.topo .packet { filter: drop-shadow(0 0 4px currentColor); }
+.topo-legend { display: flex; gap: 16px; flex-wrap: wrap; font: 400 .72rem var(--mono); color: var(--muted); margin-top: 10px; justify-content: center; }
+.topo-legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-inline-end: 6px; background: rgba(160, 190, 230, .4); }
+.topo-legend i.v { background: var(--violet); }
+.topo-tip { position: absolute; top: 0; left: 0; pointer-events: none; font: 400 .72rem var(--mono); background: var(--bg); border: 1px solid var(--amber); padding: 5px 8px; border-radius: 4px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { min-height: 0; } }
+
+/* ---------- Supervision ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; position: relative; overflow: hidden; }
+.kpi .lab { font: 500 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi .val { font: 900 clamp(2.4rem, 5vw, 3.4rem)/1 var(--display); margin: 10px 0 6px; }
+.kpi .val small { font-size: .5em; color: var(--muted); }
+.kpi .det { font-size: .86rem; color: var(--muted); }
+.kpi .state { position: absolute; top: 16px; right: 16px; font: 700 .66rem var(--mono); color: var(--cyan); border: 1px solid rgba(76, 201, 240, .4); padding: 2px 7px; border-radius: 99px; }
+.kpi.alert .state { color: var(--amber); border-color: rgba(255, 181, 71, .45); }
+.kpi canvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46px; opacity: .55; }
+.noc-row { display: grid; grid-template-columns: 1.3fr .7fr; gap: 14px; margin-top: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.panel h3 { font: 700 .85rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.panel h3 em { font-style: normal; color: var(--cyan); text-transform: none; }
+.services { width: 100%; border-collapse: collapse; font: 400 .84rem var(--mono); }
+.services th { text-align: start; color: var(--muted); font-weight: 500; font-size: .72rem; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.services td { padding: 9px 8px; border-bottom: 1px solid rgba(160, 190, 230, .07); }
+.services tr:hover td { background: rgba(255, 181, 71, .05); }
+.services a { color: var(--text); text-decoration: none; font-weight: 700; }
+.services a:hover { color: var(--amber); }
+.st { font-weight: 700; font-size: .72rem; }
+.st.up { color: var(--cyan); } .st.dev { color: var(--amber); }
+.st::before { content: '●'; margin-inline-end: 6px; }
+.lat { color: var(--muted); }
+#traffic { width: 100%; height: 170px; display: block; }
+.events { list-style: none; font: 400 .8rem/1.5 var(--mono); max-height: 230px; overflow: hidden; }
+.events li { padding: 7px 0; border-bottom: 1px solid rgba(160, 190, 230, .07); display: grid; grid-template-columns: auto 1fr; gap: 10px; animation: fadein .5s ease; }
+.events time { color: var(--muted); }
+.events .i { color: var(--cyan); } .events .w { color: var(--amber); }
+@keyframes fadein { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, 1fr); } .noc-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } .services .hide-s { display: none; } }
+
+/* ---------- Baie (parcours) ---------- */
+.rack-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.rack-scene { perspective: 1400px; position: sticky; top: 90px; }
+.rack {
+  background: linear-gradient(#1a2333, #0d131e); border: 1px solid #2a364a; border-radius: 10px;
+  padding: 16px 22px; transform: rotateY(14deg) rotateX(4deg); transform-style: preserve-3d;
+  box-shadow: -30px 30px 60px rgba(0, 0, 0, .5), inset 0 0 0 6px #0a0f17;
+  transition: transform .6s ease;
+}
+.rack:hover { transform: rotateY(4deg) rotateX(2deg); }
+.rack-top { display: flex; justify-content: space-between; font: 500 .7rem var(--mono); color: var(--muted); margin-bottom: 10px; }
+.unit {
+  height: 46px; margin: 6px 0; border-radius: 4px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: linear-gradient(#202b3d, #172131); border: 1px solid #2d3a50; cursor: pointer;
+  font: 500 .78rem var(--mono); color: var(--muted); position: relative; transition: .35s ease;
+}
+.unit .ears { width: 6px; height: 26px; border-inline: 2px solid #33415a; }
+.unit .leds { display: flex; gap: 5px; }
+.unit .leds i { width: 6px; height: 6px; border-radius: 50%; background: #334058; }
+.unit .grill { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px); border-radius: 2px; opacity: .8; }
+.unit b { color: var(--text); white-space: nowrap; }
+.unit.small { height: 30px; }
+.unit.on { border-color: var(--amber); transform: translateZ(28px) translateX(-10px); color: var(--text); background: linear-gradient(#2a3850, #1d293d); }
+.unit.on .leds i:nth-child(1) { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse .8s infinite; }
+.unit.on .leds i:nth-child(2) { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: pulse 1.3s infinite; }
+.unit.lit .leds i:nth-child(1) { background: var(--cyan); }
+.unit.blank { cursor: default; opacity: .5; }
+.jobs { display: flex; flex-direction: column; gap: 22px; }
+.job { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; opacity: .45; transition: .4s ease; scroll-margin-top: 120px; }
+.job.on { opacity: 1; border-color: rgba(255, 181, 71, .5); box-shadow: 0 0 0 1px rgba(255, 181, 71, .15), 0 20px 40px rgba(0, 0, 0, .3); }
+.job .u { font: 500 .72rem var(--mono); color: var(--amber); }
+.job h3 { font: 800 1.9rem/1.05 var(--display); text-transform: uppercase; margin: 6px 0 4px; }
+.job .org { color: var(--cyan); font: 500 .85rem var(--mono); margin-bottom: 12px; }
+.job .scope { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.job .scope span { font: 700 .72rem var(--mono); background: rgba(255, 181, 71, .1); color: var(--amber); padding: 4px 8px; border-radius: 4px; }
+.job ul { list-style: none; display: grid; gap: 8px; }
+.job li { padding-inline-start: 18px; position: relative; color: #c5cfdd; font-size: .95rem; }
+.job li::before { content: '›'; position: absolute; inset-inline-start: 0; color: var(--amber); font-weight: 700; }
+.job .win { margin-top: 12px; padding: 10px 12px; border-inline-start: 3px solid var(--cyan); background: rgba(76, 201, 240, .07); font-size: .92rem; }
+@media (max-width: 900px) {
+  .rack-zone { grid-template-columns: 1fr; }
+  .rack-scene { display: none; }
+  /* Sur mobile, chaque carte devient la façade d'un serveur */
+  .job { border-top: 0; padding-top: 0; overflow: hidden; }
+  .job::before {
+    content: ''; display: block; height: 22px; margin: 0 -22px 16px;
+    background: radial-gradient(circle at 18px 50%, #334058 3px, transparent 4px), radial-gradient(circle at 30px 50%, #334058 3px, transparent 4px),
+      repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px) 46px 6px / calc(100% - 60px) 10px no-repeat, linear-gradient(#202b3d, #172131);
+    border-bottom: 1px solid #2d3a50;
+  }
+  .job.on::before {
+    background: radial-gradient(circle at 18px 50%, #4cc9f0 3px, transparent 4px), radial-gradient(circle at 30px 50%, #ffb547 3px, transparent 4px),
+      repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px) 46px 6px / calc(100% - 60px) 10px no-repeat, linear-gradient(#2a3850, #1d293d);
+  }
+}
+
+/* ---------- Rôles et fonctionnalités ---------- */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.role-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.role-box h3 { font: 700 1rem var(--sans); margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+.role-box h3 .ico { font: 700 .8rem var(--mono); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: rgba(255, 181, 71, .12); color: var(--amber); }
+.feat { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font: 400 .84rem var(--mono); }
+.feat .cb { width: 16px; height: 16px; border: 1px solid #3a4862; border-radius: 3px; display: grid; place-items: center; font-size: 11px; color: var(--ink); transition: .2s; }
+.feat .pg { width: 56px; height: 4px; background: #1f2a3c; border-radius: 2px; overflow: hidden; }
+.feat .pg b { display: block; height: 100%; width: 0; background: var(--cyan); transition: width .5s ease; }
+.feat.done .cb { background: var(--amber); border-color: var(--amber); }
+.feat.done .cb::after { content: '✓'; font-weight: 700; }
+.feat.done .pg b { width: 100%; }
+.feat.perso { color: var(--muted); }
+.certs { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.cert { border: 1px dashed #33415a; border-radius: 6px; padding: 12px 14px; font: 400 .82rem var(--mono); }
+.cert b { display: block; font: 700 .95rem var(--sans); margin-bottom: 2px; }
+.cert.prep { border-color: var(--amber); color: var(--amber); }
+.langs { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; font: 400 .82rem var(--mono); color: var(--muted); }
+.langs span { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; }
+.langs b { color: var(--text); }
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr; } }
+
+/* ---------- Terminal ---------- */
+.term { background: #05070b; border: 1px solid #263248; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.term-top { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #0e1420; border-bottom: 1px solid #1d2638; font: 500 .75rem var(--mono); color: var(--muted); }
+.term-top i { width: 11px; height: 11px; border-radius: 50%; background: var(--coral); }
+.term-top i:nth-child(2) { background: var(--amber); } .term-top i:nth-child(3) { background: var(--violet); }
+.term-top span { margin-inline-start: 8px; }
+#out { height: 380px; overflow-y: auto; padding: 16px 18px; font: 400 .86rem/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
+#out .ps { color: var(--amber); } #out .c { color: var(--cyan); } #out .m { color: var(--muted); } #out .e { color: var(--coral); }
+#out a { color: var(--cyan); }
+.prompt-line { display: flex; gap: 8px; align-items: center; padding: 10px 18px 14px; border-top: 1px solid #141c2a; font: 400 .9rem var(--mono); }
+.prompt-line label { color: var(--amber); white-space: nowrap; text-transform: none; font: inherit; display: inline; }
+#cmd { flex: 1; background: none; border: 0; color: var(--text); font: inherit; outline: none; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips button { font: 500 .78rem var(--mono); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.chips button:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ---------- Ticket ---------- */
+.ticket { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: start; }
+.ticket-info p { color: var(--muted); margin-bottom: 18px; }
+.ticket-info a.contact { display: flex; gap: 10px; align-items: center; font: 500 .9rem var(--mono); text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ticket-info a.contact:hover { color: var(--amber); }
+form.panel { display: grid; gap: 14px; }
+form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form label { display: grid; gap: 6px; font: 500 .75rem var(--mono); color: var(--muted); text-transform: uppercase; }
+form input, form textarea, form select { background: var(--bg2); border: 1px solid var(--line); border-radius: 5px; padding: 11px 12px; color: var(--text); font: 400 .95rem var(--sans); }
+form input:focus, form textarea:focus, form select:focus { border-color: var(--amber); outline: none; }
+.tid { font: 500 .8rem var(--mono); color: var(--amber); }
+#form-status { font: 500 .85rem var(--mono); min-height: 1.2em; }
+@media (max-width: 800px) { .ticket, form .row { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 26px 0 40px; font: 400 .78rem var(--mono); color: var(--muted); position: relative; z-index: 1; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  #boot { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Démarrage du serveur ===== -->
+<div id="boot" aria-hidden="true"><div id="boot-lines"></div><div class="skip">Cliquez ou appuyez sur une touche pour passer</div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="host" href="#top"><span class="dot"></span>srv-samuel-01</a>
+    <span class="uptime">uptime 10+ ans · 3 sites · 7 serveurs</span>
+    <nav aria-label="Sections">
+      <a href="#topologie">topologie</a><a href="#supervision">supervision</a><a href="#baie">baie</a>
+      <a href="#roles">rôles</a><a href="#terminal">terminal</a><a href="#ticket">ticket</a>
+    </nav>
+    <a class="classic" href="./">Version classique →</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== 1. Hero + carte réseau ===== -->
+  <section class="hero" id="topologie">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="hello">PS C:\&gt; <b>Get-ADUser</b> samuel.bentouza</p>
+        <h1 class="name">Samuel<span>Bentouza</span></h1>
+        <p class="role">Administrateur système · Infrastructure &amp; Sécurité</p>
+        <p class="pitch">Plus de <strong>10 ans</strong> en infrastructure IT, de l'unité <strong>Mamram</strong> à la gestion complète d'un environnement <strong>multi-sites</strong>. Windows Server, Active Directory, Microsoft 365, FortiGate, VMware et PowerShell.</p>
+        <div class="actions">
+          <a class="btn primary" href="#supervision">Voir la supervision</a>
+          <a class="btn" href="assets/shmuelbentouza.pdf" download>Télécharger le CV</a>
+          <a class="btn" href="#terminal">&gt;_ Terminal</a>
+        </div>
+        <div class="badges">
+          <span>Windows Server</span><span>Active Directory</span><span>Entra ID</span><span>FortiGate</span><span>VMware</span><span>Veeam</span><span>PowerShell</span>
+        </div>
+      </div>
+      <div class="topo reveal">
+        <svg id="topo-svg" viewBox="0 0 620 520" role="img" aria-label="Carte réseau interactive : chaque équipement mène à une section du portfolio">
+          <g id="links"></g><g id="packets"></g><g id="nodes"></g>
+        </svg>
+        <div class="topo-tip" id="topo-tip"></div>
+        <div class="topo-legend"><span><i></i>liaison LAN</span><span><i class="v"></i>tunnel VPN site-à-site</span><span>Cliquez un équipement pour l'ouvrir</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. Supervision (NOC) ===== -->
+  <section id="supervision">
+    <div class="wrap">
+      <p class="kicker">02 · Supervision</p>
+      <h2 class="title">Tableau de bord</h2>
+      <p class="intro">Mes indicateurs, comme sur un écran de supervision. Les chiffres viennent de mon parcours ; les courbes sont une animation.</p>
+      <div class="kpis">
+        <div class="kpi reveal"><span class="state">UP</span><div class="lab">Uptime carrière</div><div class="val"><span data-count="10">0</span>+ <small>ans</small></div><div class="det">en infrastructure IT, depuis 2015</div><canvas data-spark></canvas></div>
+        <div class="kpi reveal"><span class="state">0 incident</span><div class="lab">Postes remplacés</div><div class="val"><span data-count="3000">0</span>+</div><div class="det">aéroport Ben Gourion, sans interruption</div><canvas data-spark></canvas></div>
+        <div class="kpi reveal alert"><span class="state">15 → 0</span><div class="lab">Plaintes MFA / semaine</div><div class="val"><span data-count="0" data-from="15">15</span></div><div class="det">refonte Conditional Access et MFA</div><canvas data-spark data-down></canvas></div>
+        <div class="kpi reveal"><span class="state">−30 %</span><div class="lab">Travail manuel</div><div class="val">−<span data-count="30">0</span><small>%</small></div><div class="det">automatisation SCCM et PowerShell</div><canvas data-spark data-down></canvas></div>
+      </div>
+      <div class="noc-row">
+        <div class="panel reveal">
+          <h3>Services surveillés <em>mes projets</em></h3>
+          <table class="services">
+            <thead><tr><th>Service</th><th>Statut</th><th class="hide-s">Type</th><th class="hide-s">Latence</th></tr></thead>
+            <tbody id="svc"></tbody>
+          </table>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="panel reveal">
+            <h3>Tunnels VPN · 3 sites <em>trafic (démo)</em></h3>
+            <canvas id="traffic"></canvas>
+          </div>
+          <div class="panel reveal">
+            <h3>Journal d'événements</h3>
+            <ul class="events" id="events"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Baie de serveurs (parcours) ===== -->
+  <section id="baie">
+    <div class="wrap">
+      <p class="kicker">03 · Parcours</p>
+      <h2 class="title">La baie</h2>
+      <p class="intro">Chaque serveur de la baie est une étape de mon parcours. Faites défiler : le serveur correspondant s'allume et sort du rack.</p>
+      <div class="rack-zone">
+        <div class="rack-scene">
+          <div class="rack" id="rack">
+            <div class="rack-top"><span>RACK-01 · SALLE A</span><span>42U</span></div>
+            <div class="unit" data-job="j-one"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U42 · ONE-TECH</b><span class="grill"></span><span>2025→</span></div>
+            <div class="unit" data-job="j-ness"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U38 · NESS-BGA</b><span class="grill"></span><span>2022–24</span></div>
+            <div class="unit" data-job="j-mamram"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U34 · MAMRAM-K</b><span class="grill"></span><span>2017–22</span></div>
+            <div class="unit" data-job="j-mamram2"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U30 · MAMRAM-S</b><span class="grill"></span><span>2015–17</span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+            <div class="unit small" data-job="j-certs"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U24 · CERTS</b><span class="grill"></span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+          </div>
+        </div>
+        <div class="jobs">
+          <article class="job" id="j-one">
+            <div class="u">U42 · 04/2025 → aujourd'hui</div>
+            <h3>Administrateur systèmes &amp; infrastructure</h3>
+            <div class="org">ONE Technologies · projet Alon – Blue Square</div>
+            <div class="scope"><span>Seul responsable IT</span><span>3 sites</span><span>30 utilisateurs</span><span>7 serveurs</span></div>
+            <ul>
+              <li>7 serveurs virtuels sous VMware vCloud : snapshots avant mises à jour, allocation des ressources, supervision.</li>
+              <li>Windows Server, Active Directory (DNS, DHCP, GPO), Exchange Online, Entra ID ; postes gérés avec N-able RMM et Sophos.</li>
+              <li>FortiGate et VPN site-à-site entre les trois sites, mises à jour FortiOS, VLAN données et voix.</li>
+              <li>Sauvegarde Veeam et Acronis, avec test de restauration complet.</li>
+              <li>Scripts PowerShell d'arrivée et de départ des utilisateurs ; données pour l'audit ITGC ; runbook complet de l'environnement.</li>
+            </ul>
+            <div class="win">Refonte du Conditional Access et du MFA : les plaintes pour demandes MFA répétées passent de 15 par semaine à 0.</div>
+          </article>
+          <article class="job" id="j-ness">
+            <div class="u">U38 · 02/2022 → 08/2024</div>
+            <h3>Chef de projet · division IT</h3>
+            <div class="org">Ness Technologies · client : Autorité des aéroports d'Israël</div>
+            <div class="scope"><span>Équipe de 2</span><span>3 000+ postes</span><span>0 interruption</span></div>
+            <ul>
+              <li>Remplacement de plus de 3 000 postes à l'aéroport Ben Gourion, sans arrêt des systèmes opérationnels.</li>
+              <li>Automatisation SCCM et PowerShell : environ 30 % de travail manuel en moins.</li>
+              <li>Escalades Active Directory, DNS, GPO, Exchange/OWA et VMware Horizon/VDI.</li>
+            </ul>
+          </article>
+          <article class="job" id="j-mamram">
+            <div class="u">U34 · 2017 → 2022</div>
+            <h3>Technicien réseaux</h3>
+            <div class="org">Unité Mamram · Tsahal (militaire de carrière)</div>
+            <div class="scope"><span>Réseaux classifiés</span><span>Habilitation très secret</span></div>
+            <ul>
+              <li>Maintenance de réseaux classifiés.</li>
+              <li>Mise en place d'une infrastructure IT complète pour un nouveau site de plus de 500 utilisateurs.</li>
+            </ul>
+          </article>
+          <article class="job" id="j-mamram2">
+            <div class="u">U30 · 2015 → 2017</div>
+            <h3>Administrateur réseau</h3>
+            <div class="org">Unité Mamram · Tsahal (service obligatoire)</div>
+            <div class="scope"><span>1 000+ comptes</span></div>
+            <ul><li>Gestion de plus de 1 000 comptes et postes dans Active Directory.</li></ul>
+          </article>
+          <article class="job" id="j-certs">
+            <div class="u">U24 · Certifications</div>
+            <h3>Formation continue</h3>
+            <div class="org">Microsoft · Cisco · PowerShell</div>
+            <ul>
+              <li>Sécurité Microsoft Azure — en préparation (2026).</li>
+              <li>PowerShell Administration &amp; Scripting (2022) · DevOps Expert.</li>
+              <li>MCSE : Productivity (2017) · MCSA : Windows Server 2012 · CCNA (Tsahal).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Rôles et fonctionnalités (compétences) ===== -->
+  <section id="roles">
+    <div class="wrap">
+      <p class="kicker">04 · Gestionnaire de serveur</p>
+      <h2 class="title">Rôles installés</h2>
+      <p class="intro">Mes compétences, présentées comme les rôles et fonctionnalités d'un serveur Windows. L'installation se lance quand la section apparaît.</p>
+      <div class="roles" id="roles-grid"></div>
+      <div class="certs">
+        <div class="cert prep"><b>Sécurité Microsoft Azure</b>en préparation · 2026</div>
+        <div class="cert"><b>MCSE : Productivity</b>2017</div>
+        <div class="cert"><b>MCSA : Windows Server 2012</b>Microsoft</div>
+        <div class="cert"><b>CCNA</b>Tsahal</div>
+        <div class="cert"><b>PowerShell Administration</b>2022 · DevOps Expert</div>
+      </div>
+      <div class="langs"><span><b>Français</b> langue maternelle</span><span><b>Hébreu</b> courant</span><span><b>Anglais</b> intermédiaire</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Terminal ===== -->
+  <section id="terminal">
+    <div class="wrap">
+      <p class="kicker">05 · Accès console</p>
+      <h2 class="title">Terminal</h2>
+      <p class="intro">Explorez mon profil en ligne de commande. Tapez <span class="mono">help</span>, ou touchez une commande ci-dessous.</p>
+      <div class="term reveal">
+        <div class="term-top"><i></i><i></i><i></i><span>Administrator: Windows PowerShell — srv-samuel-01</span></div>
+        <div id="out" aria-live="polite"></div>
+        <form class="prompt-line" id="term-form" autocomplete="off">
+          <label for="cmd">PS C:\samuel&gt;</label>
+          <input id="cmd" spellcheck="false" autocapitalize="off" aria-label="Commande">
+        </form>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Ticket (contact) ===== -->
+  <section id="ticket">
+    <div class="wrap ticket">
+      <div class="ticket-info reveal">
+        <p class="kicker">06 · Support</p>
+        <h2 class="title">Ouvrir un ticket</h2>
+        <p>Un poste à pourvoir, une mission ou une question sur votre infrastructure ? Ouvrez un ticket, je réponds en général sous 48 heures.</p>
+        <a class="contact" href="mailto:shmouel6@gmail.com">✉ shmouel6@gmail.com</a>
+        <a class="contact" href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener">in · linkedin.com/in/samuel-bentouza</a>
+        <a class="contact" href="https://github.com/shimon3" target="_blank" rel="noopener">⌥ github.com/shimon3</a>
+      </div>
+      <form class="panel reveal" id="ticket-form" action="https://formspree.io/f/myegjjlg" method="POST">
+        <div class="tid" id="tid">INC-000000 · Nouveau</div>
+        <div class="row">
+          <label>Nom<input name="name" required autocomplete="name"></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Catégorie
+            <select name="category"><option>Offre d'emploi</option><option>Mission freelance</option><option>Question technique</option><option>Autre</option></select>
+          </label>
+          <label>Priorité
+            <select name="priority"><option>Normale</option><option>Haute</option><option>Critique (le serveur brûle)</option></select>
+          </label>
+        </div>
+        <label>Description<textarea name="message" rows="5" required></textarea></label>
+        <input type="hidden" name="_subject" id="subject" value="Nouveau ticket depuis le portfolio">
+        <button class="btn primary" type="submit">Soumettre le ticket</button>
+        <div id="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Samuel Bentouza · srv-samuel-01</span><span>Région de Kiryat Malachi, Israël</span><a href="./">Version classique</a></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  /* ---------- Démarrage ---------- */
+  const boot = $('#boot');
+  const bootLines = [
+    ['m', 'SRV-SAMUEL-01 BIOS v10.15 — POST'],
+    ['m', 'CPU : PowerShell Core x64 ........ OK'],
+    ['m', 'Mémoire : 10+ ans d\'expérience ... OK'],
+    ['ok', '[  OK  ] Active Directory Domain Services démarré'],
+    ['ok', '[  OK  ] Serveur DNS démarré'],
+    ['ok', '[  OK  ] Serveur DHCP démarré'],
+    ['ok', '[  OK  ] Stratégies de groupe appliquées'],
+    ['ok', '[  OK  ] Tunnels VPN site-à-site : 3/3 établis'],
+    ['ok', '[  OK  ] Sauvegarde Veeam vérifiée'],
+    ['warn', '[ INFO ] Nouveau visiteur détecté — bienvenue !'],
+    ['ok', '[  OK  ] Portfolio en ligne']
+  ];
+  let bootDone = false;
+  const endBoot = () => { if (bootDone) return; bootDone = true; boot.classList.add('out'); setTimeout(() => boot.remove(), 600); };
+  if (reduce || sessionStorage.getItem('srv-booted')) { boot.remove(); bootDone = true; }
+  else {
+    sessionStorage.setItem('srv-booted', '1');
+    const box = $('#boot-lines');
+    bootLines.forEach(([c, t], i) => setTimeout(() => {
+      const d = document.createElement('div'); d.className = c === 'm' ? '' : c; d.textContent = t; box.appendChild(d);
+      if (i === bootLines.length - 1) setTimeout(endBoot, 600);
+    }, 150 + i * 170));
+    boot.addEventListener('click', endBoot);
+    addEventListener('keydown', endBoot, { once: true });
+  }
+
+  /* ---------- Apparition au défilement ---------- */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+
+  /* ---------- Carte réseau ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent && parent.appendChild(el); return el; };
+  const nodes = [
+    { id: 'core', x: 310, y: 255, w: 150, h: 56, t: 'FW-CORE', s: 'Samuel · FortiGate', core: true, href: '#topologie', tip: 'Le cœur du réseau : moi' },
+    { id: 'sup', x: 120, y: 90, w: 140, h: 48, t: 'NOC', s: 'supervision', href: '#supervision', tip: 'Indicateurs et projets surveillés' },
+    { id: 'rack', x: 500, y: 90, w: 140, h: 48, t: 'RACK-01', s: 'parcours', href: '#baie', tip: 'Mon parcours, serveur par serveur' },
+    { id: 'roles', x: 545, y: 300, w: 130, h: 48, t: 'SRV-ROLES', s: 'compétences', href: '#roles', tip: 'Rôles et fonctionnalités installés' },
+    { id: 'term', x: 420, y: 450, w: 140, h: 48, t: 'CONSOLE', s: 'terminal', href: '#terminal', tip: 'Explorer en ligne de commande' },
+    { id: 'tick', x: 170, y: 450, w: 140, h: 48, t: 'HELPDESK', s: 'contact', href: '#ticket', tip: 'Ouvrir un ticket' },
+    { id: 'siteA', x: 60, y: 270, w: 92, h: 38, t: 'SITE-A', s: 'VPN', site: true, href: '#j-one', tip: 'Site A · tunnel VPN site-à-site' },
+    { id: 'siteB', x: 70, y: 345, w: 92, h: 38, t: 'SITE-B', s: 'VPN', site: true, href: '#j-one', tip: 'Site B · tunnel VPN site-à-site' },
+    { id: 'siteC', x: 165, y: 205, w: 92, h: 38, t: 'SITE-C', s: 'VPN', site: true, href: '#j-one', tip: 'Site C · tunnel VPN site-à-site' }
+  ];
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const links = [['core', 'sup'], ['core', 'rack'], ['core', 'roles'], ['core', 'term'], ['core', 'tick'], ['core', 'siteA', 1], ['core', 'siteB', 1], ['core', 'siteC', 1], ['sup', 'rack'], ['term', 'tick']];
+  const gL = $('#links'), gP = $('#packets'), gN = $('#nodes'), tip = $('#topo-tip'), svg = $('#topo-svg');
+  links.forEach(([a, b, v]) => mk('line', { x1: byId[a].x, y1: byId[a].y, x2: byId[b].x, y2: byId[b].y, class: 'link' + (v ? ' vpn' : '') }, gL));
+  nodes.forEach(n => {
+    const g = mk('g', { class: 'node' + (n.core ? ' core' : '') + (n.site ? ' site' : ''), tabindex: 0, role: 'link', 'aria-label': n.t + ' — ' + n.tip }, gN);
+    mk('rect', { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 7 }, g);
+    if (!n.core) mk('circle', { cx: n.x - n.w / 2 + 12, cy: n.y - n.h / 2 + 12, r: 3, class: 'led' }, g);
+    const t = mk('text', { x: n.x, y: n.y - (n.site ? 1 : 3), 'text-anchor': 'middle' }, g); t.textContent = n.t;
+    const s = mk('text', { x: n.x, y: n.y + (n.site ? 12 : 14), 'text-anchor': 'middle', class: 'sub' }, g); s.textContent = n.s;
+    const go = () => { const el = document.querySelector(n.href); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    g.addEventListener('mouseenter', () => {
+      const r = svg.getBoundingClientRect(), k = r.width / 620;
+      tip.textContent = n.tip; tip.style.opacity = 1;
+      tip.style.transform = `translate(${Math.min(n.x * k, r.width - 200)}px, ${(n.y - n.h / 2) * k - 34}px)`;
+    });
+    g.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  });
+  // Paquets qui circulent sur les liaisons
+  const colors = ['#ffb547', '#4cc9f0', '#9b8cff', '#ff6b4a'];
+  const packets = [];
+  const spawn = () => {
+    const [a, b, v] = links[Math.floor(Math.random() * links.length)];
+    const rev = Math.random() < .5;
+    const from = byId[rev ? b : a], to = byId[rev ? a : b];
+    const c = v ? '#9b8cff' : colors[Math.floor(Math.random() * colors.length)];
+    const el = mk('circle', { r: 3.4, fill: c, class: 'packet', style: 'color:' + c }, gP);
+    packets.push({ el, from, to, t: 0, sp: .006 + Math.random() * .008 });
+  };
+  if (!reduce) {
+    for (let i = 0; i < 10; i++) spawn();
+    const tick = () => {
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i]; p.t += p.sp;
+        if (p.t >= 1) { p.el.remove(); packets.splice(i, 1); spawn(); continue; }
+        p.el.setAttribute('cx', p.from.x + (p.to.x - p.from.x) * p.t);
+        p.el.setAttribute('cy', p.from.y + (p.to.y - p.from.y) * p.t);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Supervision ---------- */
+  const counted = new WeakSet();
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || counted.has(e.target)) return;
+    counted.add(e.target);
+    const el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
+    if (reduce) { el.textContent = to.toLocaleString('fr-FR'); return; }
+    const t0 = performance.now(), d = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString('fr-FR'); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .5 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // Petites courbes dans les tuiles
+  document.querySelectorAll('[data-spark]').forEach(cv => {
+    const ctx = cv.getContext('2d'), down = cv.hasAttribute('data-down');
+    const draw = () => {
+      const w = cv.width = cv.offsetWidth * 2, h = cv.height = 92;
+      const pts = Array.from({ length: 24 }, (_, i) => { const base = down ? 1 - i / 23 : i / 23; return h - 10 - (base * .65 + Math.random() * .18) * (h - 20); });
+      ctx.clearRect(0, 0, w, h);
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, down ? 'rgba(255,181,71,.5)' : 'rgba(76,201,240,.5)'); g.addColorStop(1, 'transparent');
+      ctx.beginPath(); pts.forEach((y, i) => { const x = i / 23 * w; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.strokeStyle = down ? '#ffb547' : '#4cc9f0'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+    };
+    draw(); addEventListener('resize', draw);
+  });
+
+  // Projets affichés comme des services
+  const services = [
+    ['SkyTrace', 'https://skytrace-83z.pages.dev/', 'up', 'Suivi de vols ADS-B'],
+    ['IT Security Assistant', 'https://it-security-assistant-v2.vercel.app/', 'up', 'Audit sécurité'],
+    ['Shkhenim', 'https://shkhenim.pages.dev/', 'up', 'Plateforme de quartier'],
+    ['Yom Beyomo', 'https://yom-beyomo.pages.dev/', 'up', 'Lecture quotidienne'],
+    ['ServicePulse', 'https://github.com/shimon3/servicepulse', 'dev', 'Inventaire dépôts/domaines'],
+    ['Agent Dashboard', 'https://github.com/shimon3/agent-dashboard', 'dev', 'Pilotage d\'agents'],
+    ['Rapido', 'https://github.com/shimon3/rapido', 'dev', 'Téléchargements auto-hébergés'],
+    ['Market & News', 'https://market-news-7q6.pages.dev/', 'up', 'Flux marchés'],
+    ['Price Comparator', 'https://pricecomparator.shmouel6.workers.dev/', 'up', 'Comparateur de prix']
+  ];
+  const tb = $('#svc');
+  services.forEach(([n, url, st, type]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><a href="${url}" target="_blank" rel="noopener">${n}</a></td><td><span class="st ${st}">${st === 'up' ? 'EN LIGNE' : 'EN DEV'}</span></td><td class="hide-s lat">${type}</td><td class="hide-s lat" data-lat>${st === 'up' ? (20 + Math.random() * 60 | 0) + ' ms' : '—'}</td>`;
+    tb.appendChild(tr);
+  });
+  if (!reduce) setInterval(() => tb.querySelectorAll('[data-lat]').forEach(td => { if (td.textContent !== '—') td.textContent = (18 + Math.random() * 60 | 0) + ' ms'; }), 2000);
+
+  // Graphe de trafic des tunnels (animation de démonstration)
+  const tc = $('#traffic'), tx = tc.getContext('2d');
+  const series = [[], [], []], scol = ['#ffb547', '#4cc9f0', '#9b8cff'];
+  for (let i = 0; i < 60; i++) series.forEach((s, j) => s.push(.3 + j * .12 + Math.random() * .2));
+  const drawTraffic = () => {
+    const w = tc.width = tc.offsetWidth * 2, h = tc.height = 340;
+    tx.clearRect(0, 0, w, h);
+    tx.strokeStyle = 'rgba(160,190,230,.1)'; tx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { tx.beginPath(); tx.moveTo(0, h * i / 4); tx.lineTo(w, h * i / 4); tx.stroke(); }
+    series.forEach((s, j) => {
+      tx.beginPath(); s.forEach((v, i) => { const x = i / 59 * w, y = h - v * h * .9; i ? tx.lineTo(x, y) : tx.moveTo(x, y); });
+      tx.strokeStyle = scol[j]; tx.lineWidth = 3; tx.stroke();
+    });
+    tx.font = '22px JetBrains Mono, monospace';
+    ['site-A', 'site-B', 'site-C'].forEach((l, j) => { tx.fillStyle = scol[j]; tx.fillText('● ' + l, 14 + j * 150, 30); });
+  };
+  drawTraffic(); addEventListener('resize', drawTraffic);
+  if (!reduce) setInterval(() => { series.forEach((s, j) => { s.shift(); const last = s[s.length - 1]; s.push(Math.max(.1, Math.min(.95, last + (Math.random() - .5) * .14))); }); drawTraffic(); }, 900);
+
+  // Journal d'événements
+  const evts = [
+    ['i', 'Sauvegarde Veeam terminée — restauration testée'],
+    ['i', 'Tunnel VPN SITE-A ↔ FW-CORE : actif'],
+    ['i', 'GPO « Sécurité postes » appliquée'],
+    ['w', 'Mise à jour FortiOS planifiée cette nuit'],
+    ['i', 'Snapshot VMware créé avant mise à jour'],
+    ['i', 'Script PowerShell : arrivée d\'un utilisateur traitée'],
+    ['i', 'Conditional Access : 0 alerte MFA cette semaine'],
+    ['w', 'Visiteur sur le portfolio — proposer un entretien ?'],
+    ['i', 'Runbook mis à jour']
+  ];
+  const ev = $('#events'); let ei = 0;
+  const pushEvt = () => {
+    const [k, t] = evts[ei++ % evts.length];
+    const li = document.createElement('li');
+    li.innerHTML = `<time>${new Date().toLocaleTimeString('fr-FR')}</time><span class="${k}">${k === 'w' ? '⚠' : 'ℹ'} ${t}</span>`;
+    ev.prepend(li); while (ev.children.length > 6) ev.lastChild.remove();
+  };
+  for (let i = 0; i < 4; i++) pushEvt();
+  if (!reduce) setInterval(pushEvt, 3200);
+
+  /* ---------- Baie : le serveur s'allume au défilement ---------- */
+  const units = document.querySelectorAll('.unit[data-job]');
+  const jobs = document.querySelectorAll('.job');
+  const setActive = id => {
+    units.forEach(u => { u.classList.toggle('on', u.dataset.job === id); });
+    jobs.forEach(j => j.classList.toggle('on', j.id === id));
+    units.forEach(u => { if (u.dataset.job === id) u.classList.add('lit'); });
+  };
+  const jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
+  jobs.forEach(j => jio.observe(j));
+  units.forEach(u => u.addEventListener('click', () => document.getElementById(u.dataset.job).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })));
+
+  /* ---------- Rôles ---------- */
+  const roles = [
+    ['AD', 'Systèmes & identités', ['Windows Server', 'Active Directory', 'DNS / DHCP / GPO', 'Microsoft 365', 'Entra ID', 'Conditional Access / MFA']],
+    ['VM', 'Virtualisation & sauvegarde', ['VMware vCloud / ESXi', 'Hyper-V', 'VMware Horizon / VDI', 'Veeam', 'Acronis']],
+    ['FW', 'Réseau & sécurité', ['FortiGate', 'FortiEdge Cloud', 'VPN site-à-site', 'VLAN', 'Sophos']],
+    ['PS', 'Gestion & automatisation', ['SCCM / MECM', 'N-able RMM', 'PowerShell', 'Bash', 'Python']],
+    ['LX', 'Labo personnel', ['Linux', 'Azure', 'Docker', 'Cloudflare Pages'], true],
+    ['WB', 'Web & outils', ['Git / GitHub', 'HTML / CSS / JS', 'React / TypeScript', 'APIs'], true]
+  ];
+  const rg = $('#roles-grid');
+  roles.forEach(([ico, title, feats, perso]) => {
+    const box = document.createElement('div'); box.className = 'role-box reveal';
+    box.innerHTML = `<h3><span class="ico">${ico}</span>${title}</h3>` + feats.map(f => `<div class="feat${perso ? ' perso' : ''}"><span class="cb"></span><span>${f}</span><span class="pg"><b></b></span></div>`).join('');
+    rg.appendChild(box); rio.observe(box);
+  });
+  const rio2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; rio2.disconnect();
+    const feats = rg.querySelectorAll('.feat');
+    feats.forEach((f, i) => setTimeout(() => f.classList.add('done'), reduce ? 0 : 200 + i * 110));
+  }), { threshold: .25 });
+  rio2.observe(rg);
+
+  /* ---------- Terminal ---------- */
+  const out = $('#out'), cmd = $('#cmd');
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const print = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+  const COMMANDS = {
+    help: () => print(
+`<span class="c">Commandes disponibles</span>
+  <span class="ps">whoami</span>               qui suis-je
+  <span class="ps">Get-Experience</span>       mon parcours
+  <span class="ps">Get-Skills</span>           mes compétences
+  <span class="ps">Get-Projects</span>         mes projets en ligne
+  <span class="ps">Get-Certifications</span>   certifications
+  <span class="ps">Test-Connection</span>      me joindre (alias : ping)
+  <span class="ps">Get-CV</span>               télécharger le CV
+  <span class="ps">goto</span> &lt;section&gt;       aller à : supervision, baie, roles, ticket
+  <span class="ps">clear</span>                effacer l'écran
+<span class="m">Astuce : flèches ↑ ↓ pour l'historique, Tab pour compléter.</span>`),
+    whoami: () => print(
+`<span class="c">CORP\\samuel.bentouza</span>
+Nom          : Samuel Bentouza
+Fonction     : Administrateur système · Infrastructure & Sécurité
+Expérience   : 10+ ans (Mamram → Ness → ONE Technologies)
+Localisation : région de Kiryat Malachi, Israël
+Langues      : français (maternelle), hébreu (courant), anglais (intermédiaire)
+Habilitation : très secret`),
+    'get-experience': () => print(
+`<span class="c">Période          Poste                                   Organisation</span>
+2025 → auj.      Admin systèmes & infrastructure         ONE Technologies (Alon – Blue Square)
+2022 → 2024      Chef de projet, division IT             Ness Technologies (Aéroports d'Israël)
+2017 → 2022      Technicien réseaux (carrière)           Unité Mamram
+2015 → 2017      Administrateur réseau                   Unité Mamram
+<span class="m">→ tapez « goto baie » pour le détail</span>`),
+    'get-skills': () => print(
+`<span class="c">Name                         InstallState</span>
+Windows Server / AD / GPO    Installed
+Microsoft 365 / Entra ID     Installed
+VMware vCloud / Hyper-V      Installed
+Veeam / Acronis              Installed
+FortiGate / VPN / VLAN       Installed
+SCCM / N-able RMM            Installed
+PowerShell / Bash / Python   Installed
+Linux / Azure                <span class="ps">Lab (usage personnel)</span>`),
+    'get-projects': () => print(services.map(([n, url, st]) => `${(st === 'up' ? '<span class="c">[EN LIGNE]</span>' : '<span class="ps">[EN DEV]  </span>')} <a href="${url}" target="_blank" rel="noopener">${n}</a>`).join('\n')),
+    'get-certifications': () => print(
+`Sécurité Microsoft Azure ........ <span class="ps">en préparation (2026)</span>
+PowerShell Administration ....... 2022
+MCSE : Productivity ............. 2017
+MCSA : Windows Server 2012 ...... OK
+CCNA ............................ Tsahal`),
+    'test-connection': () => {
+      print('Envoi d\'une requête ping vers samuel.bentouza [shmouel6@gmail.com] :', 'm');
+      [0, 1, 2].forEach(i => setTimeout(() => print(`Réponse de samuel.bentouza : octets=32 temps=${12 + i * 3}ms TTL=128`), 300 * (i + 1)));
+      setTimeout(() => print(`Statistiques : envoyés = 3, reçus = 3, perdus = 0 (0 % de perte)
+<span class="c">✉ <a href="mailto:shmouel6@gmail.com">shmouel6@gmail.com</a> · <a href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/shimon3" target="_blank" rel="noopener">GitHub</a></span>`), 1200);
+    },
+    'get-cv': () => { print('Téléchargement de shmuelbentouza.pdf…', 'c'); const a = document.createElement('a'); a.href = 'assets/shmuelbentouza.pdf'; a.download = ''; a.click(); },
+    clear: () => { out.innerHTML = ''; },
+    sudo: () => print('samuel n\'est pas dans le fichier sudoers. Cet incident sera signalé. 😄\nEssayez plutôt : <span class="ps">hire samuel</span>', 'e'),
+    hire: () => { print('Création du ticket « Proposition d\'entretien »… <span class="c">OK</span>'); setTimeout(() => $('#ticket').scrollIntoView({ behavior: 'smooth' }), 700); },
+    goto: arg => {
+      const map = { supervision: '#supervision', noc: '#supervision', baie: '#baie', rack: '#baie', parcours: '#baie', roles: '#roles', 'rôles': '#roles', competences: '#roles', ticket: '#ticket', contact: '#ticket', topologie: '#topologie' };
+      const t = map[(arg || '').toLowerCase()];
+      if (!t) return print('goto : section inconnue. Choix : supervision, baie, roles, ticket, topologie', 'e');
+      document.querySelector(t).scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+  const ALIAS = { ping: 'test-connection', ls: 'get-projects', dir: 'get-projects', cv: 'get-cv', cls: 'clear', skills: 'get-skills', experience: 'get-experience', projects: 'get-projects', certs: 'get-certifications', 'get-help': 'help', '?': 'help', contact: 'test-connection' };
+  const NAMES = ['help', 'whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'Get-Certifications', 'Test-Connection', 'Get-CV', 'goto', 'clear', 'hire samuel'];
+  const hist = []; let hi = 0;
+  const run = raw => {
+    const line = raw.trim(); if (!line) return;
+    print(`<span class="ps">PS C:\\samuel&gt;</span> ${esc(line)}`);
+    hist.push(line); hi = hist.length;
+    const [c0, ...rest] = line.split(/\s+/);
+    let c = c0.toLowerCase(); c = ALIAS[c] || c;
+    const fn = COMMANDS[c];
+    if (fn) fn(rest.join(' '));
+    else print(`${esc(c0)} : le terme « ${esc(c0)} » n'est pas reconnu comme nom d'applet de commande. Tapez <span class="ps">help</span>.`, 'e');
+  };
+  $('#term-form').addEventListener('submit', e => { e.preventDefault(); run(cmd.value); cmd.value = ''; });
+  cmd.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) cmd.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; }
+    else if (e.key === 'Tab') { e.preventDefault(); const v = cmd.value.toLowerCase(); const m = NAMES.find(n => n.toLowerCase().startsWith(v) && v); if (m) cmd.value = m; }
+  });
+  print('Windows PowerShell — srv-samuel-01\nCopyright (C) Samuel Bentouza. Tous droits réservés.\n', 'm');
+  print('Tapez <span class="ps">help</span> pour voir les commandes, ou <span class="ps">whoami</span> pour commencer.');
+  const chips = $('#chips');
+  ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel'].forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+    b.addEventListener('click', () => run(c)); chips.appendChild(b);
+  });
+
+  /* ---------- Ticket ---------- */
+  const tid = 'INC-' + String(Date.now()).slice(-6);
+  $('#tid').textContent = tid + ' · Nouveau';
+  $('#ticket-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, st = $('#form-status');
+    $('#subject').value = `[${tid}] ${f.category.value} · priorité ${f.priority.value}`;
+    st.textContent = 'Envoi du ticket…'; st.style.color = 'var(--muted)';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error();
+      f.reset(); $('#tid').textContent = tid + ' · Assigné à Samuel';
+      st.textContent = '✓ Ticket ' + tid + ' créé. Je vous réponds sous 48 heures.'; st.style.color = 'var(--cyan)';
+    } catch {
+      st.textContent = 'Échec de l\'envoi. Écrivez-moi directement à shmouel6@gmail.com'; st.style.color = 'var(--coral)';
+    }
+  });
+
+  /* ---------- Menu actif ---------- */
+  const links2 = document.querySelectorAll('nav a');
+  const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links2.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main > section').forEach(s => nio.observe(s));
+})();
+</script>
+</body>
+</html>
