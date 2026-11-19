@@ -313,7 +313,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 [dir="rtl"] #bsod { direction: rtl; }
 
 /* ===================== V2 ===================== */
-.recap-btn { color: var(--ink) !important; background: var(--amber); border-color: var(--amber) !important; padding: 0 9px; }
+.recap-btn { white-space: nowrap; color: var(--ink) !important; background: var(--amber); border-color: var(--amber) !important; padding: 0 9px; }
 .st.down { color: var(--coral); }
 .live-note { margin-top: 10px; font-size: .72rem; color: var(--muted); }
 
@@ -386,16 +386,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .d-ico span { font-size: 2rem; line-height: 1; font-family: var(--mono); font-weight: 700; }
 .d-ico:hover, .d-ico:focus { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); }
 #desk-wins { position: absolute; inset: 0 0 46px; pointer-events: none; }
-.win { position: absolute; pointer-events: auto; background: #f3f3f3; color: #1b1b1b; border: 1px solid #7a8ca8; border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); max-height: calc(100% - 60px); display: flex; flex-direction: column; overflow: hidden; }
+.dwin { position: absolute; pointer-events: auto; background: #f3f3f3; color: #1b1b1b; border: 1px solid #7a8ca8; border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); max-height: calc(100% - 60px); display: flex; flex-direction: column; overflow: hidden; }
 .win-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border-bottom: 1px solid #d6d6d6; padding: 6px 6px 6px 12px; font-size: .82rem; cursor: move; user-select: none; touch-action: none; }
-.win .win-x { position: static; width: 30px; height: 26px; background: transparent; border: 0; color: #333; }
-.win .win-x:hover { background: #e81123; color: #fff; }
+.dwin .win-x { position: static; width: 30px; height: 26px; background: transparent; border: 0; color: #333; }
+.dwin .win-x:hover { background: #e81123; color: #fff; }
 .win-body { overflow: auto; font-size: .86rem; }
-.win .services { font-size: .78rem; }
-.win .services th { color: #555; border-color: #ddd; }
-.win .services td { border-color: #e6e6e6; }
-.win .services .lat { color: #555; }
-.win .st.up { color: #0b6bbf; } .win .st.dev { color: #b45309; }
+.dwin .services { font-size: .78rem; }
+.dwin .services th { color: #555; border-color: #ddd; }
+.dwin .services td { border-color: #e6e6e6; }
+.dwin .services .lat { color: #555; }
+.dwin .st.up { color: #0b6bbf; } .dwin .st.dev { color: #b45309; }
 .w-pad { padding: 14px 16px; }
 .w-pad h4 { font-size: .9rem; margin: 6px 0 8px; }
 .ok-line { color: #0b6bbf; font-weight: 600; margin-bottom: 10px; }
@@ -426,7 +426,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .mine-grid .n1 { color: #0b6bbf; } .mine-grid .n2 { color: #7c3aed; } .mine-grid .n3 { color: #dc2626; } .mine-grid .n4 { color: #1e3a8a; } .mine-grid .n5 { color: #b45309; }
 .mine-msg { margin-top: 8px; font-weight: 700; font-size: .85rem; min-height: 1.2em; }
 @media (max-width: 700px) {
-  .win { left: 6px !important; right: 6px; width: auto !important; top: 10px !important; }
+  .dwin { left: 6px !important; right: 6px; width: auto !important; top: 10px !important; }
   #desk-icons { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); left: 8px; right: 8px; }
   .d-ico { width: auto; }
 }
@@ -478,7 +478,7 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
 #pal-list li { padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: .95rem; }
 #pal-list li.sel, #pal-list li:hover { background: rgba(255, 181, 71, .14); color: var(--amber); }
 #pal-list li.none { color: var(--muted); cursor: default; }
-@media (max-width: 520px) { .tools [data-desk] { display: none; } .lang button { min-width: 30px; padding: 0 5px; } .tools { gap: 4px; } }
+@media (max-width: 520px) { .bar .wrap, header .wrap { width: calc(100% - 20px); } .host { font-size: .82rem; gap: 7px; } .recap-btn { font-size: 0 !important; min-width: 32px !important; } .recap-btn::before { content: '⚡'; font-size: .9rem; } .tools [data-desk] { display: none; } .lang button { min-width: 30px; padding: 0 5px; } .tools { gap: 4px; } }
 </style>
 </head>
 <body>
@@ -1572,7 +1572,7 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
     let w = winLayer.querySelector(`[data-app="${id}"]`);
     if (w) { w.style.zIndex = ++zTop; w.hidden = false; return; }
     const app = APPS.find(a => a.id === id), n = winLayer.children.length;
-    w = document.createElement('section'); w.className = 'win'; w.dataset.app = id; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', L()[app.title]);
+    w = document.createElement('section'); w.className = 'dwin'; w.dataset.app = id; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', L()[app.title]);
     w.style.width = Math.min(app.w, innerWidth - 20) + 'px'; w.style.left = Math.min(130 + n * 34, Math.max(10, innerWidth - app.w - 10)) + 'px'; w.style.top = (40 + n * 30) + 'px'; w.style.zIndex = ++zTop;
     w.innerHTML = `<div class="win-bar"><span>${app.ico} <span data-wt>${L()[app.title]}</span></span><button type="button" class="win-x" aria-label="×">×</button></div><div class="win-body">${appBody(id)}</div>`;
     winLayer.appendChild(w);
@@ -1598,7 +1598,7 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
     $('#desk-icons').innerHTML = APPS.map(a => `<button type="button" class="d-ico" data-open="${a.id}"><span>${a.ico}</span>${L()[a.title]}</button>`).join('');
     $('#start-menu').innerHTML = APPS.map(a => `<button type="button" data-open="${a.id}">${a.ico} ${L()[a.title]}</button>`).join('') + `<hr><button type="button" data-quit>⏻ ${L()['desk.quit']}</button>`;
     $('#start-btn').textContent = '⊞ ' + L()['desk.start'];
-    winLayer.querySelectorAll('.win').forEach(w => { const id = w.dataset.app, app = APPS.find(a => a.id === id); w.querySelector('[data-wt]').textContent = L()[app.title]; const keepMine = id === 'mine'; if (!keepMine) w.querySelector('.win-body').innerHTML = appBody(id); });
+    winLayer.querySelectorAll('.dwin').forEach(w => { const id = w.dataset.app, app = APPS.find(a => a.id === id); w.querySelector('[data-wt]').textContent = L()[app.title]; const keepMine = id === 'mine'; if (!keepMine) w.querySelector('.win-body').innerHTML = appBody(id); });
     paintTasks();
   };
   desk.addEventListener('click', e => {
