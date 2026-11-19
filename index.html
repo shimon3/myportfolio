@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Heebo:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css?v=20261011-1">
-    <link rel="stylesheet" href="poster.css?v=20261119-2">
+    <link rel="stylesheet" href="poster.css?v=20261119-4">
     <script>
       /* Masque les blocs avant l'assemblage ; filet de sécurité si le script ne démarre pas */
       (function () {
@@ -108,6 +108,11 @@
                 </div>
                 <div class="hero-visual" aria-hidden="true">
                     <div class="hero-ring"></div>
+                    <div class="hero-photo">
+                        <span class="hero-monogram">SB</span>
+                        <!-- Ajoute ta photo sous assets/photo.jpg : elle remplace automatiquement le monogramme -->
+                        <img src="assets/photo.jpg" alt="" onerror="this.remove()">
+                    </div>
                     <span class="hero-sticker"><i></i><span data-i18n="hero.sticker">En production</span></span>
                     <div class="terminal-card">
                         <div class="terminal-top"><span></span><span></span><span></span></div>
@@ -121,10 +126,24 @@
                         </div>
                     </div>
                 </div>
+                <aside class="hero-bench" aria-labelledby="bench-title">
+                    <p class="hero-bench-title" id="bench-title" data-i18n="hero.benchTitle">En ce moment sur l'établi</p>
+                    <div class="bench-item"><h3>ServicePulse</h3><p data-i18n="hero.bench1">Inventaire privé de mes dépôts, domaines et déploiements.</p></div>
+                    <div class="bench-item"><h3>Rapido</h3><p data-i18n="hero.bench2">Gestionnaire de téléchargements auto-hébergé qui reprend après une coupure.</p></div>
+                    <div class="bench-item"><h3>Agent Dashboard</h3><p data-i18n="hero.bench3">Pilotage local d'agents de développement, avec validations de sécurité.</p></div>
+                </aside>
+            </div>
+            <div class="container">
+                <div class="stats-row hero-stats" aria-label="Chiffres clés" data-i18n-aria-label="stats.label">
+                    <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stats.years">Années d'expérience</span></div>
+                    <div class="stat"><strong data-count="3000" data-suffix="+">3 000+</strong><span data-i18n="stats.workstations">Postes remplacés</span></div>
+                    <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span data-i18n="stats.users">Utilisateurs d'un site déployé</span></div>
+                </div>
             </div>
         </section>
 
         <section id="about" class="section section-alt">
+            <div class="section-word" aria-hidden="true">ABOUT</div>
             <div class="container narrow">
                 <p class="section-kicker" data-i18n="about.kicker">Profil</p>
                 <h2 class="section-title" data-i18n="about.title">À propos</h2>
@@ -145,14 +164,11 @@
                     </div>
                 </div>
             </div>
-            <div class="stats-row" aria-label="Chiffres clés" data-i18n-aria-label="stats.label">
-                    <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stats.years">Années d'expérience</span></div>
-                    <div class="stat"><strong data-count="3000" data-suffix="+">3 000+</strong><span data-i18n="stats.workstations">Postes remplacés</span></div>
-                    <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span data-i18n="stats.users">Utilisateurs d'un site déployé</span></div>
-                </div>
+
         </section>
 
         <section id="experience" class="section">
+            <div class="section-word" aria-hidden="true">CAREER</div>
             <div class="container">
                 <p class="section-kicker" data-i18n="experience.kicker">Parcours</p>
                 <h2 class="section-title" data-i18n="experience.title">Expérience professionnelle</h2>
@@ -203,6 +219,7 @@
         </section>
 
         <section id="skills" class="section section-alt">
+            <div class="section-word" aria-hidden="true">STACK</div>
             <div class="container">
                 <p class="section-kicker" data-i18n="skills.kicker">Expertise</p>
                 <h2 class="section-title" data-i18n="skills.title">Compétences techniques</h2>
@@ -218,6 +235,7 @@
         </section>
 
         <section id="projects" class="section">
+            <div class="section-word" aria-hidden="true">WORK</div>
             <div class="container">
                 <p class="section-kicker" data-i18n="projects.kicker">Réalisations</p>
                 <h2 class="section-title" data-i18n="projects.title">Projets & applications</h2>
@@ -438,6 +456,7 @@
         </section>
 
         <section id="contact" class="section section-alt">
+            <div class="section-word" aria-hidden="true">CONTACT</div>
             <div class="container contact-grid">
                 <div>
                     <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
@@ -471,7 +490,7 @@
 
     <div class="fx-cursor-halo" aria-hidden="true"></div>
     <div class="fx-cursor-dot" aria-hidden="true"></div>
-    <script src="script.js?v=20261119-1"></script>
-    <script src="assembly.js?v=20261119-3"></script>
+    <script src="script.js?v=20261119-4"></script>
+    <script src="assembly.js?v=20261119-4"></script>
 </body>
 </html>

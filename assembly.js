@@ -11,7 +11,8 @@
   const SELECTOR = [
     '.logo', '.nav-menu > li', '.controls-wrapper',
     '.hero-poster-word', '.eyebrow', '.hero-name', '.hero h1', '.hero-role', '.hero-bio',
-    '.hero-actions > *', '.hero-highlights > li', '.hero-ring', '.terminal-card', '.hero-sticker',
+    '.hero-actions > *', '.hero-highlights > li', '.hero-ring', '.hero-photo', '.terminal-card', '.hero-sticker',
+    '.hero-bench-title', '.bench-item', '.section-word',
     '.section-kicker', '.section-title', '.section-intro', '.lead', '.about-grid p:not(.lead)', '.value-card', '.stat',
     '.timeline-card', '.skill-card', '.project-filters', '.project-card', '.contact-copy', '.contact-links > a',
     '.contact-form > label', '.contact-form > .btn', '.footer-inner > *'
