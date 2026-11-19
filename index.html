@@ -67,7 +67,7 @@ header {
   background: rgba(7, 10, 16, .82); border-bottom: 1px solid var(--line);
 }
 .bar { display: flex; align-items: center; gap: 22px; height: 62px; }
-.host { font: 700 .95rem var(--mono); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.host { font: 700 .95rem var(--mono); white-space: nowrap; display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .host .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 .uptime { font: 400 .75rem var(--mono); color: var(--muted); }
@@ -75,7 +75,8 @@ nav { margin-inline-start: auto; display: flex; gap: 4px; }
 nav a { font: 500 .82rem var(--mono); color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 5px; }
 nav a:hover, nav a.on { color: var(--text); background: var(--panel); }
 .classic { font: 600 .8rem var(--sans); color: var(--amber); text-decoration: none; white-space: nowrap; }
-@media (max-width: 980px) { nav { display: none; } .classic { margin-inline-start: auto; } .uptime { display: none; } }
+@media (max-width: 1440px) { .uptime { display: none; } }
+@media (max-width: 980px) { nav { display: none; } .classic { margin-inline-start: auto; } }
 
 /* ---------- Hero + topologie ---------- */
 .hero { padding-top: 60px; min-height: calc(100vh - 62px); display: flex; align-items: center; }
