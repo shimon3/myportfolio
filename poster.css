@@ -178,6 +178,9 @@ body.light-mode .hero-poster-word { -webkit-text-stroke-color: rgba(21, 18, 28, 
     color: var(--muted); letter-spacing: .22em;
 }
 .section-kicker::before { content: ''; width: 8px; height: 8px; background: var(--primary); }
+/* L'hébreu ne supporte pas l'espacement des lettres */
+[dir="rtl"] .section-kicker, [dir="rtl"] .hero-role { letter-spacing: 0; }
+[dir="rtl"] .asm-tag { margin-top: 16px; }
 .section-title {
     font: 900 clamp(2.8rem, 7vw, 5.2rem)/.9 var(--font-heading);
     text-transform: uppercase;
@@ -379,6 +382,7 @@ html.asm-on .asm-done { animation: asmIn .45s cubic-bezier(.2, .8, .2, 1) backwa
 
 .asm-agent {
     position: absolute; top: 0; left: 0;
+    direction: ltr;
     display: flex; align-items: flex-start; gap: 4px;
     will-change: transform;
     transition: transform var(--t, .6s) cubic-bezier(.45, .05, .2, 1), opacity .4s ease;

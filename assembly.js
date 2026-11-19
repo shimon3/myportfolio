@@ -107,7 +107,9 @@
     ag.busy = true;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) { reveal(el); ag.busy = false; return; }
-    const x = r.left + scrollX, y = r.top + scrollY;
+    // En hébreu (RTL), les blocs commencent à droite : l'agent s'accroche au coin haut-droit
+    const rtl = root.dir === 'rtl';
+    const x = (rtl ? r.right - 22 : r.left) + scrollX, y = r.top + scrollY;
     const travel = Math.min(650, 180 + Math.hypot(x - ag.x, y - ag.y) * 0.35) / speed;
     ag.el.classList.remove('gone');
     place(ag, x - 6, y - 6, travel);
@@ -116,11 +118,11 @@
 
     const box = document.createElement('div');
     box.className = 'asm-box';
-    box.style.cssText = `left:${x}px;top:${y}px;width:${r.width}px;height:${r.height}px;border-color:${ag.el.style.getPropertyValue('--c')}`;
+    box.style.cssText = `left:${r.left + scrollX}px;top:${y}px;width:${r.width}px;height:${r.height}px;border-color:${ag.el.style.getPropertyValue('--c')}`;
     box.innerHTML = `<i></i><b>${Math.round(r.width)} × ${Math.round(r.height)}</b>`;
     layer.appendChild(box);
     // L'agent parcourt le gabarit en diagonale
-    place(ag, x + r.width - 10, y + r.height - 10, 260 / speed);
+    place(ag, rtl ? r.left + scrollX + 4 : x + r.width - 10, y + r.height - 10, 260 / speed);
     await wait(290);
 
     reveal(el);
@@ -350,7 +352,8 @@
   });
 
   // Changement de langue : mettre à jour les libellés
-  document.addEventListener('click', e => { if (e.target.closest('.lang-btn')) setTimeout(render, 0); });
+  // Les textes changent de longueur : on recalcule la hauteur du calque
+  document.addEventListener('click', e => { if (e.target.closest('.lang-btn')) setTimeout(() => { sizeLayer(); render(); }, 50); });
 
   render();
 })();
