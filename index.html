@@ -311,6 +311,174 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   repeating-linear-gradient(45deg, #fff 0 4px, transparent 4px 9px); border: 8px solid #fff; }
 #bsod code { font-family: inherit; font-weight: 600; }
 [dir="rtl"] #bsod { direction: rtl; }
+
+/* ===================== V2 ===================== */
+.recap-btn { color: var(--ink) !important; background: var(--amber); border-color: var(--amber) !important; padding: 0 9px; }
+.st.down { color: var(--coral); }
+.live-note { margin-top: 10px; font-size: .72rem; color: var(--muted); }
+
+/* Résumé 30 s */
+#recap { position: fixed; inset: 0; z-index: 120; background: rgba(4, 6, 10, .72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; opacity: 0; transition: opacity .25s ease; }
+#recap[hidden] { display: none; }
+#recap.show { opacity: 1; }
+.recap-card { position: relative; width: min(680px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--panel); border: 1px solid rgba(255, 181, 71, .45); border-radius: 12px; padding: 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); transform: translateY(10px); transition: transform .25s ease; }
+#recap.show .recap-card { transform: none; }
+.recap-card h2 { font: 900 clamp(2.4rem, 7vw, 3.6rem)/.95 var(--display); text-transform: uppercase; }
+.r-role { color: var(--cyan); font: 500 .95rem var(--mono); margin: 8px 0 18px; }
+.r-facts { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.r-facts li { background: var(--bg2); border-inline-start: 3px solid var(--amber); padding: 10px 12px; border-radius: 4px; font-weight: 600; font-size: .95rem; }
+.r-where { color: var(--muted); font-size: .9rem; margin: 14px 0 18px; }
+.recap-card .badges { margin-top: 0; }
+.win-x { position: absolute; top: 12px; inset-inline-end: 12px; width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.win-x:hover { border-color: var(--coral); color: var(--coral); }
+@media (max-width: 560px) { .r-facts { grid-template-columns: 1fr; } .recap-card { padding: 22px 18px; } }
+
+/* Rapports d'incident */
+.incidents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.inc { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; }
+.inc header { display: flex; gap: 8px; align-items: center; font: 700 .72rem var(--mono); margin-bottom: 10px; flex-wrap: wrap; }
+.inc-id { color: var(--muted); }
+.sev { padding: 2px 7px; border-radius: 4px; background: rgba(255, 181, 71, .14); color: var(--amber); }
+.sev.p1 { background: rgba(255, 107, 74, .16); color: var(--coral); }
+.closed { margin-inline-start: auto; color: var(--cyan); }
+.inc h3 { font: 800 1.6rem/1.05 var(--display); text-transform: uppercase; margin-bottom: 12px; }
+.inc dl { display: grid; gap: 4px; font-size: .9rem; }
+.inc dt { font: 700 .68rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; }
+[dir="rtl"] .inc dt { letter-spacing: 0; }
+.inc dd { color: #c5cfdd; }
+.inc dd ul { padding-inline-start: 18px; }
+.inc dd.res { color: var(--text); font-weight: 700; border-inline-start: 3px solid var(--cyan); padding-inline-start: 10px; }
+.inc .tools-list { font-size: .76rem; color: var(--muted); }
+@media (max-width: 980px) { .incidents { grid-template-columns: 1fr; } }
+
+/* Infra */
+.infra-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; margin-bottom: 14px; }
+.trace { padding: 16px 18px; font-size: .84rem; line-height: 1.9; }
+.trace > div { display: grid; grid-template-columns: 24px 60px 1fr; gap: 6px; }
+.trace > div.m { display: block; color: var(--amber); margin-bottom: 6px; }
+.trace .hop { color: var(--muted); } .trace .ms { color: var(--cyan); }
+.panel h3 { font-size: .8rem; }
+.pipe { list-style: none; counter-reset: s; display: grid; gap: 8px; }
+.pipe li { counter-increment: s; display: flex; gap: 10px; align-items: center; font: 500 .85rem var(--mono); }
+.pipe li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: rgba(255, 181, 71, .14); color: var(--amber); font-size: .72rem; }
+.hdrs { list-style: none; display: grid; gap: 6px; font-size: .76rem; color: #c5cfdd; }
+.hdrs li::before { content: '✓ '; color: var(--cyan); }
+.lab p { color: #c5cfdd; margin-bottom: 12px; }
+.lab .prep { color: var(--amber); font: 500 .82rem var(--mono); margin: 12px 0 0; }
+@media (max-width: 900px) { .infra-grid { grid-template-columns: 1fr; } }
+
+/* Thèmes du terminal */
+.term.t-ubuntu { background: #2c001e; border-color: #5e2750; }
+.term.t-ubuntu .term-top { background: #3c0a2c; border-color: #5e2750; }
+.term.t-ubuntu #out .ps, .term.t-ubuntu .prompt-line label { color: #e95420; }
+.term.t-amber { background: #120c02; border-color: #5a3b0a; }
+.term.t-amber #out, .term.t-amber #cmd { color: #ffb547; text-shadow: 0 0 6px rgba(255, 181, 71, .45); }
+.term.t-amber #out .c, .term.t-amber #out .m { color: #ffd38a; }
+
+/* Mode bureau */
+#desk { position: fixed; inset: 0; height: 100dvh; z-index: 110; background: #0a1a33; opacity: 0; transition: opacity .25s ease; overflow: hidden; direction: ltr; font-family: 'Segoe UI', var(--sans); }
+#desk.show { opacity: 1; }
+.desk-wall { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 60% 40%, #16407a, #071228 70%); }
+.desk-logo { font: 900 clamp(2.4rem, 7vw, 5rem)/1 var(--display); color: rgba(255, 255, 255, .12); text-align: center; text-transform: uppercase; }
+.desk-logo small { display: block; font: 500 .9rem var(--mono); letter-spacing: .1em; color: rgba(255, 255, 255, .25); margin-top: 8px; }
+#desk-icons { position: absolute; top: 16px; left: 16px; display: grid; grid-template-rows: repeat(auto-fill, 92px); grid-auto-flow: column; gap: 6px; max-height: calc(100% - 70px); }
+.d-ico { width: 88px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 1px solid transparent; border-radius: 4px; color: #fff; font: 500 .74rem 'Segoe UI', var(--sans); padding: 6px 4px; cursor: pointer; text-shadow: 0 1px 3px #000; }
+.d-ico span { font-size: 2rem; line-height: 1; font-family: var(--mono); font-weight: 700; }
+.d-ico:hover, .d-ico:focus { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); }
+#desk-wins { position: absolute; inset: 0 0 46px; pointer-events: none; }
+.win { position: absolute; pointer-events: auto; background: #f3f3f3; color: #1b1b1b; border: 1px solid #7a8ca8; border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); max-height: calc(100% - 60px); display: flex; flex-direction: column; overflow: hidden; }
+.win-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border-bottom: 1px solid #d6d6d6; padding: 6px 6px 6px 12px; font-size: .82rem; cursor: move; user-select: none; touch-action: none; }
+.win .win-x { position: static; width: 30px; height: 26px; background: transparent; border: 0; color: #333; }
+.win .win-x:hover { background: #e81123; color: #fff; }
+.win-body { overflow: auto; font-size: .86rem; }
+.win .services { font-size: .78rem; }
+.win .services th { color: #555; border-color: #ddd; }
+.win .services td { border-color: #e6e6e6; }
+.win .services .lat { color: #555; }
+.win .st.up { color: #0b6bbf; } .win .st.dev { color: #b45309; }
+.w-pad { padding: 14px 16px; }
+.w-pad h4 { font-size: .9rem; margin: 6px 0 8px; }
+.ok-line { color: #0b6bbf; font-weight: 600; margin-bottom: 10px; }
+.w-roles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.w-roles li { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 8px; display: flex; gap: 8px; align-items: center; }
+.w-roles .ico { font: 700 .7rem var(--mono); background: #fff3dc; color: #b45309; padding: 3px 5px; border-radius: 3px; }
+.ad-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ad-av { width: 38px; height: 38px; border-radius: 50%; background: #0b6bbf; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.w-center { text-align: center; font-size: 2.4rem; } .w-center p { font-size: .9rem; margin-top: 8px; }
+#start-menu { position: absolute; bottom: 46px; left: 0; width: 260px; background: rgba(28, 33, 45, .97); border: 1px solid #3a4558; border-radius: 0 8px 0 0; padding: 8px; display: grid; gap: 2px; z-index: 9999; }
+#start-menu[hidden] { display: none; }
+#start-menu button { text-align: left; background: none; border: 0; color: #fff; padding: 9px 10px; border-radius: 4px; font: 500 .86rem 'Segoe UI', var(--sans); cursor: pointer; }
+#start-menu button:hover { background: rgba(255, 255, 255, .1); }
+#start-menu hr { border: 0; border-top: 1px solid #3a4558; margin: 4px 0; }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: rgba(16, 20, 30, .96); border-top: 1px solid #2c3446; display: flex; align-items: center; gap: 6px; padding: 0 8px; z-index: 9998; }
+#start-btn { background: #1f4f8f; color: #fff; border: 0; border-radius: 4px; height: 34px; padding: 0 12px; font: 700 .82rem 'Segoe UI', var(--sans); cursor: pointer; white-space: nowrap; }
+#start-btn:hover { background: #2a64b0; }
+#task-apps { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
+#task-apps button { background: rgba(255, 255, 255, .08); color: #fff; border: 0; border-bottom: 2px solid #4cc9f0; height: 34px; padding: 0 10px; font: 500 .78rem 'Segoe UI', var(--sans); white-space: nowrap; cursor: pointer; }
+#task-clock { color: #fff; font-size: .8rem; padding: 0 6px; }
+.mine-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: .78rem; flex-wrap: wrap; }
+.mine-flag { display: flex; gap: 4px; align-items: center; }
+.btn.sm { padding: 5px 10px; font-size: .76rem; background: #fff; color: #1b1b1b; border-color: #bbb; }
+.mine-grid { display: grid; gap: 2px; background: #9aa6b8; padding: 2px; border-radius: 3px; }
+.mine-grid button { aspect-ratio: 1; border: 0; background: linear-gradient(#e9eef5, #c9d3e1); font: 800 .9rem var(--mono); cursor: pointer; padding: 0; color: #1b1b1b; }
+.mine-grid button.o { background: #f6f7f9; cursor: default; }
+.mine-grid button.boom { background: #ffd2c8; }
+.mine-grid .n1 { color: #0b6bbf; } .mine-grid .n2 { color: #7c3aed; } .mine-grid .n3 { color: #dc2626; } .mine-grid .n4 { color: #1e3a8a; } .mine-grid .n5 { color: #b45309; }
+.mine-msg { margin-top: 8px; font-weight: 700; font-size: .85rem; min-height: 1.2em; }
+@media (max-width: 700px) {
+  .win { left: 6px !important; right: 6px; width: auto !important; top: 10px !important; }
+  #desk-icons { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); left: 8px; right: 8px; }
+  .d-ico { width: auto; }
+}
+
+/* ===================== V3 fun ===================== */
+.fun-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.chip { font: 600 .76rem var(--mono); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--amber); color: var(--amber); }
+.chip[data-sim] { border-color: rgba(255, 107, 74, .5); color: var(--coral); }
+footer .chip { font-size: .72rem; padding: 5px 10px; }
+.topo .node.down rect { fill: rgba(255, 107, 74, .25); stroke: var(--coral); animation: blinkdown .5s step-end infinite; }
+.topo .node.down .led { fill: var(--coral); }
+.topo .link.down { stroke: var(--coral); stroke-dasharray: 2 6; opacity: 1; }
+@keyframes blinkdown { 50% { stroke-opacity: .2; } }
+.fun-row { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 14px; margin-top: 14px; }
+@media (max-width: 980px) { .fun-row { grid-template-columns: 1fr; } }
+.mini-btn { white-space: nowrap; flex: none; font: 600 .7rem var(--mono); background: var(--bg2); color: var(--amber); border: 1px solid rgba(255, 181, 71, .4); border-radius: 4px; padding: 3px 8px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.mini-btn:hover { background: var(--amber); color: var(--ink); }
+#sess .services td { padding: 6px 8px; }
+.excuse { font: 600 1.25rem/1.4 var(--sans); color: var(--text); padding: 8px 0 4px; }
+.cup { position: relative; height: 120px; width: 96px; margin: 6px auto 0; border: 3px solid #4a5874; border-top: 0; border-radius: 0 0 22px 22px; overflow: hidden; background: var(--bg2); }
+.cup::after { content: ''; position: absolute; right: -22px; top: 22px; width: 18px; height: 40px; border: 3px solid #4a5874; border-left: 0; border-radius: 0 14px 14px 0; }
+.cup .liquid { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#a0612b, #5c3315); transition: height .6s ease; }
+.cup span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 1.1rem var(--mono); color: #fff; text-shadow: 0 1px 3px #000; }
+.live-note.warn { color: var(--coral); font-weight: 700; }
+#toasts { position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 150; display: grid; gap: 8px; max-width: min(360px, calc(100vw - 36px)); }
+.toast { background: var(--panel2); border: 1px solid var(--line); border-inline-start: 4px solid var(--cyan); border-radius: 8px; padding: 10px 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); font-size: .86rem; transform: translateY(12px); opacity: 0; transition: .3s ease; display: grid; gap: 2px; }
+.toast.show { transform: none; opacity: 1; }
+.toast span { color: var(--muted); }
+.toast.gold { border-inline-start-color: var(--amber); }
+.toast.bad { border-inline-start-color: var(--coral); }
+.toast.good { border-inline-start-color: var(--cyan); }
+#modal { position: fixed; inset: 0; z-index: 125; background: rgba(4, 6, 10, .72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; opacity: 0; transition: opacity .25s ease; }
+#modal[hidden] { display: none; }
+#modal.show { opacity: 1; }
+#modal.show .recap-card { transform: none; }
+.ach-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ach-list li { display: flex; gap: 10px; align-items: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 10px; opacity: .55; }
+.ach-list li.on { opacity: 1; border-color: rgba(255, 181, 71, .5); }
+.ach-list li span { font-size: 1.4rem; }
+.ach-list small { display: block; color: var(--muted); font-size: .76rem; }
+@media (max-width: 560px) { .ach-list { grid-template-columns: 1fr; } }
+#palette { position: fixed; inset: 0; z-index: 130; background: rgba(4, 6, 10, .6); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; opacity: 0; transition: opacity .2s ease; }
+#palette[hidden] { display: none; }
+#palette.show { opacity: 1; }
+.pal-box { width: min(560px, 100%); background: var(--panel); border: 1px solid rgba(255, 181, 71, .45); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+#pal-in { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: 500 1.05rem var(--sans); padding: 16px 18px; outline: none; }
+#pal-list { list-style: none; max-height: 50vh; overflow: auto; padding: 6px; }
+#pal-list li { padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: .95rem; }
+#pal-list li.sel, #pal-list li:hover { background: rgba(255, 181, 71, .14); color: var(--amber); }
+#pal-list li.none { color: var(--muted); cursor: default; }
+@media (max-width: 520px) { .tools [data-desk] { display: none; } .lang button { min-width: 30px; padding: 0 5px; } .tools { gap: 4px; } }
 </style>
 </head>
 <body>
@@ -326,6 +494,28 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="foot"><div class="qr"></div><div><span data-i="bsod.more"></span><br><span data-i="bsod.code"></span> <code>PORTFOLIO_TOO_GOOD_TO_SHUTDOWN</code></div></div>
 </div>
 
+<!-- ===== Résumé 30 secondes ===== -->
+<div id="recap" hidden role="dialog" aria-modal="true" aria-labelledby="recap-title">
+  <div class="recap-card"><button type="button" id="recap-x" class="win-x">×</button><div id="recap-body"></div></div>
+</div>
+
+<div id="modal" hidden role="dialog" aria-modal="true">
+  <div class="recap-card"><button type="button" id="modal-x" class="win-x" aria-label="×">×</button><div id="modal-body"></div></div>
+</div>
+<div id="palette" hidden role="dialog" aria-modal="true" aria-label="Ctrl + K">
+  <div class="pal-box"><input id="pal-in" autocomplete="off" spellcheck="false"><ul id="pal-list"></ul></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ===== Mode bureau ===== -->
+<div id="desk" hidden>
+  <div class="desk-wall"><div class="desk-logo">srv-samuel-01<small>Windows Server · Datacenter</small></div></div>
+  <div id="desk-icons"></div>
+  <div id="desk-wins"></div>
+  <div id="start-menu" hidden></div>
+  <div class="taskbar"><button type="button" id="start-btn"></button><div id="task-apps"></div><span id="task-clock" class="mono"></span></div>
+</div>
+
 <header>
   <div class="wrap bar">
     <a class="host" href="#top"><span class="dot"></span>srv-samuel-01</a>
@@ -336,6 +526,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </nav>
     <a class="classic" href="classique" data-i="classic"></a>
     <div class="tools">
+      <button type="button" class="snd recap-btn" data-recap data-i="recap.btn"></button>
+      <button type="button" class="snd" data-desk title="Desktop" aria-label="Desktop">🖥</button>
       <div class="lang" role="group" aria-label="Langue">
         <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="he">עב</button>
       </div>
@@ -354,7 +546,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <p class="role" data-i="hero.role"></p>
         <p class="pitch" data-ih="hero.pitch"></p>
         <div class="actions">
-          <a class="btn primary" href="#supervision" data-i="hero.b1"></a>
+          <button type="button" class="btn primary" data-recap data-i="hero.b4"></button>
+          <a class="btn" href="#supervision" data-i="hero.b1"></a>
           <a class="btn" href="assets/shmuelbentouza.pdf" download data-i="hero.b2"></a>
           <a class="btn" href="#terminal">&gt;_ <span data-i="nav.term"></span></a>
         </div>
@@ -367,6 +560,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <g id="links"></g><g id="packets"></g><g id="nodes"></g>
         </svg>
         <div class="topo-tip" id="topo-tip"></div>
+        <div class="fun-bar"><button type="button" class="chip" data-sim data-i="fun.sim"></button><button type="button" class="chip" data-pal>⌘ Ctrl + K</button><button type="button" class="chip" data-desk>🖥 <span data-i="desk.btn"></span></button><button type="button" class="chip" data-ach data-ach-count></button></div>
         <div class="topo-legend"><span><i></i><span data-i="topo.lan"></span></span><span><i class="v"></i><span data-i="topo.vpn"></span></span><span data-i="topo.click"></span></div>
       </div>
     </div>
@@ -391,11 +585,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
             <thead><tr><th data-i="svc.h1"></th><th data-i="svc.h2"></th><th class="hide-s" data-i="svc.h3"></th><th class="hide-s" data-i="svc.h4"></th></tr></thead>
             <tbody id="svc"></tbody>
           </table>
+          <p class="live-note mono" id="live-note"></p>
         </div>
         <div style="display:grid;gap:14px">
           <div class="panel reveal"><h3><span data-i="vpn.t"></span> <em data-i="vpn.e"></em></h3><canvas id="traffic"></canvas></div>
           <div class="panel reveal"><h3 data-i="ev.t"></h3><ul class="events" id="events"></ul></div>
         </div>
+      </div>
+      <div class="fun-row">
+        <div class="panel" id="sess"></div>
+        <div class="panel" id="excuse"></div>
+        <div class="panel" id="coffee"></div>
       </div>
     </div>
   </section>
@@ -425,6 +625,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
   </section>
 
+  <!-- ===== Rapports d'incident ===== -->
+  <section id="incidents">
+    <div class="wrap">
+      <p class="kicker" data-i="inc.k"></p>
+      <h2 class="title" data-i="inc.t"></h2>
+      <p class="intro" data-i="inc.i"></p>
+      <div class="incidents" id="inc-list"></div>
+    </div>
+  </section>
+
   <!-- ===== 4. Rôles ===== -->
   <section id="roles">
     <div class="wrap">
@@ -434,6 +644,23 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="roles" id="roles-grid"></div>
       <div class="certs" id="certs"></div>
       <div class="langs" id="langs"></div>
+    </div>
+  </section>
+
+  <!-- ===== Infrastructure du site ===== -->
+  <section id="infra">
+    <div class="wrap">
+      <p class="kicker" data-i="infra.k"></p>
+      <h2 class="title" data-i="infra.t"></h2>
+      <p class="intro" data-i="infra.i"></p>
+      <div class="infra-grid">
+        <div class="term trace-box"><div class="term-top"><i></i><i></i><i></i><span>tracert</span></div><div class="trace mono" id="trace"></div></div>
+        <div class="panel" id="pipe"></div>
+      </div>
+      <div class="infra-grid">
+        <div class="panel" id="hosts"></div>
+        <div class="panel lab" id="lab"></div>
+      </div>
     </div>
   </section>
 
@@ -447,7 +674,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="term-top"><i></i><i></i><i></i><span>Administrator: Windows PowerShell — srv-samuel-01</span></div>
         <div id="out" aria-live="polite"></div>
         <form class="prompt-line" id="term-form" autocomplete="off">
-          <label for="cmd">PS C:\samuel&gt;</label>
+          <label for="cmd" id="prompt-label">PS C:\samuel&gt;</label>
           <input id="cmd" spellcheck="false" autocapitalize="off" aria-label="PowerShell">
         </form>
       </div>
@@ -485,7 +712,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Samuel Bentouza · srv-samuel-01</span><span data-i="foot.loc"></span><a href="classique" data-i="classic"></a></div></footer>
+<footer><div class="wrap"><span>© 2026 Samuel Bentouza · srv-samuel-01</span><button type="button" class="chip" data-ach data-ach-count></button><span data-i="foot.loc"></span><a href="classique" data-i="classic"></a></div></footer>
 
 <script>
 (() => {
@@ -517,10 +744,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       'vpn.t': 'Tunnels VPN · 3 sites', 'vpn.e': 'trafic (démo)', 'ev.t': 'Journal d\'événements',
       'rack.k': '03 · Parcours', 'rack.t': 'La baie', 'rack.room': 'SALLE A',
       'rack.i': 'Chaque serveur de la baie est une étape de mon parcours. Faites défiler : le serveur correspondant s\'allume et sort du rack.',
-      'roles.k': '04 · Gestionnaire de serveur', 'roles.t': 'Rôles installés',
+      'roles.k': '05 · Gestionnaire de serveur', 'roles.t': 'Rôles installés',
       'roles.i': 'Mes compétences, présentées comme les rôles et fonctionnalités d\'un serveur Windows. L\'installation se lance quand la section apparaît.',
-      'term.k': '05 · Accès console', 'term.i': 'Explorez mon profil en ligne de commande. Tapez <span class="mono">help</span>, ou touchez une commande ci-dessous.',
-      'tk.k': '06 · Support', 'tk.t': 'Ouvrir un ticket',
+      'term.k': '07 · Accès console', 'term.i': 'Explorez mon profil en ligne de commande. Tapez <span class="mono">help</span>, ou touchez une commande ci-dessous.',
+      'tk.k': '08 · Support', 'tk.t': 'Ouvrir un ticket',
       'tk.p': 'Un poste à pourvoir, une mission ou une question sur votre infrastructure ? Ouvrez un ticket, je réponds en général sous 48 heures.',
       'tk.name': 'Nom', 'tk.mail': 'E-mail', 'tk.cat': 'Catégorie', 'tk.pri': 'Priorité', 'tk.desc': 'Description', 'tk.send': 'Soumettre le ticket',
       'tk.cats': ['Offre d\'emploi', 'Mission freelance', 'Question technique', 'Autre'],
@@ -580,10 +807,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       'vpn.t': 'VPN tunnels · 3 sites', 'vpn.e': 'traffic (demo)', 'ev.t': 'Event log',
       'rack.k': '03 · Career', 'rack.t': 'The rack', 'rack.room': 'ROOM A',
       'rack.i': 'Each server in the rack is a step in my career. Scroll down: the matching server lights up and slides out.',
-      'roles.k': '04 · Server Manager', 'roles.t': 'Installed roles',
+      'roles.k': '05 · Server Manager', 'roles.t': 'Installed roles',
       'roles.i': 'My skills, shown as the roles and features of a Windows server. Installation starts when the section comes into view.',
-      'term.k': '05 · Console access', 'term.i': 'Explore my profile from the command line. Type <span class="mono">help</span>, or tap a command below.',
-      'tk.k': '06 · Support', 'tk.t': 'Open a ticket',
+      'term.k': '07 · Console access', 'term.i': 'Explore my profile from the command line. Type <span class="mono">help</span>, or tap a command below.',
+      'tk.k': '08 · Support', 'tk.t': 'Open a ticket',
       'tk.p': 'A job opening, a project or a question about your infrastructure? Open a ticket — I usually reply within 48 hours.',
       'tk.name': 'Name', 'tk.mail': 'Email', 'tk.cat': 'Category', 'tk.pri': 'Priority', 'tk.desc': 'Description', 'tk.send': 'Submit ticket',
       'tk.cats': ['Job offer', 'Freelance project', 'Technical question', 'Other'],
@@ -643,10 +870,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       'vpn.t': 'מנהרות VPN · 3 אתרים', 'vpn.e': 'תעבורה (הדגמה)', 'ev.t': 'יומן אירועים',
       'rack.k': '03 · קריירה', 'rack.t': 'ארון השרתים', 'rack.room': 'חדר A',
       'rack.i': 'כל שרת בארון הוא שלב בקריירה שלי. גללו למטה: השרת המתאים נדלק ויוצא מהארון.',
-      'roles.k': '04 · Server Manager', 'roles.t': 'תפקידים מותקנים',
+      'roles.k': '05 · Server Manager', 'roles.t': 'תפקידים מותקנים',
       'roles.i': 'הכישורים שלי, מוצגים כתפקידים ותכונות של שרת Windows. ההתקנה מתחילה כשהחלק מופיע על המסך.',
-      'term.k': '05 · גישת קונסולה', 'term.i': 'גלו את הפרופיל שלי משורת הפקודה. הקלידו <span class="mono">help</span> או געו באחת הפקודות למטה.',
-      'tk.k': '06 · תמיכה', 'tk.t': 'פתיחת קריאה',
+      'term.k': '07 · גישת קונסולה', 'term.i': 'גלו את הפרופיל שלי משורת הפקודה. הקלידו <span class="mono">help</span> או געו באחת הפקודות למטה.',
+      'tk.k': '08 · תמיכה', 'tk.t': 'פתיחת קריאה',
       'tk.p': 'משרה פתוחה, פרויקט או שאלה על התשתית שלכם? פתחו קריאה — בדרך כלל אני עונה תוך 48 שעות.',
       'tk.name': 'שם', 'tk.mail': 'אימייל', 'tk.cat': 'קטגוריה', 'tk.pri': 'עדיפות', 'tk.desc': 'תיאור', 'tk.send': 'שליחת הקריאה',
       'tk.cats': ['הצעת עבודה', 'פרויקט פרילנס', 'שאלה טכנית', 'אחר'],
@@ -867,11 +1094,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     tb.innerHTML = '';
     services.forEach(([n, url, st], i) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td><a href="${url}" target="_blank" rel="noopener">${n}</a></td><td><span class="st ${st}">${L()['svc.' + st]}</span></td><td class="hide-s lat">${L().types[i]}</td><td class="hide-s lat" data-lat>${st === 'up' ? (20 + Math.random() * 60 | 0) + ' ms' : '—'}</td>`;
+      tr.innerHTML = `<td><a href="${url}" target="_blank" rel="noopener">${n}</a></td><td><span class="st ${st}">${L()['svc.' + st]}</span></td><td class="hide-s lat">${L().types[i]}</td><td class="hide-s lat" data-lat>${st === 'up' ? L()['live.checking'] : '—'}</td>`;
       tb.appendChild(tr);
     });
   };
-  if (!reduce) setInterval(() => tb.querySelectorAll('[data-lat]').forEach(td => { if (td.textContent !== '—') td.textContent = (18 + Math.random() * 60 | 0) + ' ms'; }), 2000);
 
   const tc = $('#traffic'), tx = tc.getContext('2d');
   const series = [[], [], []], scol = ['#ffb547', '#4cc9f0', '#9b8cff'];
@@ -1030,7 +1256,7 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
   const run = raw => {
     const line = raw.trim(); if (!line) return;
     Sound.blip();
-    print(`<span class="ps">PS C:\\samuel&gt;</span> ${esc(line)}`);
+    print(`<span class="ps">PS ${esc(promptPath())}&gt;</span> ${esc(line)}`);
     hist.push(line); hi = hist.length;
     const low = line.toLowerCase();
     // Commandes destructrices : écran bleu
@@ -1080,6 +1306,531 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
   });
 
   /* =====================================================
+     V2 — textes supplémentaires (FR / EN / HE)
+     ===================================================== */
+  Object.assign(T.fr, {
+    'recap.btn': '⚡ 30 s', 'recap.title': 'Résumé en 30 secondes', 'recap.close': 'Fermer',
+    'recap.role': 'Administrateur système · Infrastructure & Sécurité',
+    'recap.facts': ['10+ ans en infrastructure IT', '3 000+ postes remplacés sans interruption', 'Plaintes MFA : 15 → 0 par semaine', 'Seul responsable IT : 3 sites, 30 utilisateurs, 7 serveurs'],
+    'recap.cv': 'Télécharger le CV', 'recap.full': 'Voir tout le portfolio', 'recap.where': 'Région de Kiryat Malachi · français, hébreu, anglais',
+    'desk.btn': 'Mode bureau', 'desk.quit': 'Quitter le mode bureau', 'desk.start': 'Démarrer',
+    'hero.b4': '⚡ Résumé en 30 s',
+    'live.checking': 'vérification…', 'live.down': 'HORS LIGNE', 'live.note': 'Statut réel, vérifié depuis le réseau Cloudflare il y a {s} s', 'live.off': 'Statut réel indisponible pour le moment',
+    'inc.k': '04 · Rapports d\'incident', 'inc.t': 'Études de cas', 'inc.i': 'Trois réalisations racontées comme des tickets clôturés : le contexte, le problème, ce que j\'ai fait et le résultat.',
+    'inc.f': ['Contexte', 'Problème', 'Actions', 'Résultat', 'Outils'], 'inc.closed': 'CLÔTURÉ',
+    incidents: [
+      { id: 'INC-MFA', sev: 'P2', t: 'Demandes MFA répétées', c: 'Environnement Microsoft 365 / Entra ID d\'un client : 3 sites, 30 utilisateurs, et moi seul responsable IT.', p: 'Les utilisateurs recevaient des demandes MFA à répétition : environ 15 plaintes par semaine.', a: ['Reprise des stratégies Conditional Access.', 'Refonte de la configuration MFA.'], r: '0 plainte par semaine.', k: 'Entra ID · Conditional Access · MFA · Microsoft 365' },
+      { id: 'CHG-3000', sev: 'P1', t: 'Remplacement de 3 000+ postes', c: 'Aéroport Ben Gourion, pour l\'Autorité des aéroports d\'Israël : des systèmes opérationnels qui ne peuvent pas s\'arrêter.', p: 'Remplacer plus de 3 000 postes sans interrompre l\'exploitation.', a: ['Direction d\'une équipe de 2 personnes.', 'Automatisation du déploiement avec SCCM et PowerShell : environ 30 % de travail manuel en moins.'], r: '3 000+ postes remplacés, sans arrêt des systèmes opérationnels.', k: 'SCCM / MECM · PowerShell · Active Directory · VMware Horizon/VDI' },
+      { id: 'BLD-500', sev: 'P2', t: 'Nouveau site de 500+ utilisateurs', c: 'Unité Mamram, Tsahal.', p: 'Un nouveau site à équiper entièrement.', a: ['Mise en place de l\'infrastructure IT complète du site.'], r: 'Site opérationnel pour plus de 500 utilisateurs.', k: 'Infrastructure IT · réseaux' }
+    ],
+    'infra.k': '06 · Sous le capot', 'infra.t': 'Comment ce serveur tourne', 'infra.i': 'Ce portfolio est lui-même un petit projet d\'infrastructure. Voici le chemin d\'une requête, le déploiement et l\'hébergement de mes autres projets.',
+    'infra.trace': 'tracert srv-samuel-01',
+    'infra.hops': ['votre navigateur', 'Cloudflare — CDN mondial, HTTPS, cache', 'Cloudflare Pages — ce site (fichiers statiques)', 'Pages Function /api/status — vérifie mes projets en direct', 'Formspree — reçoit les tickets du formulaire'],
+    'infra.deploy': 'Déploiement', 'infra.steps': ['git push', 'GitHub · shimon3/myportfolio', 'build Cloudflare Pages', 'en ligne en environ 1 min'],
+    'infra.headers': 'En-têtes de sécurité envoyés par ce site', 'infra.hosts': 'Où tournent mes autres projets', 'infra.hh': ['Projet', 'Hébergement'],
+    'lab.t': 'Labo personnel', 'lab.p': 'En dehors du travail, je pratique Linux et Azure, et j\'héberge mes projets sur Cloudflare (Pages et Workers), avec le code sur GitHub.', 'lab.prep': 'En cours : certification sécurité Microsoft Azure.',
+    fs: { readme: 'Bienvenue sur srv-samuel-01.\nTapez « ls » pour lister, « cd dossier » pour entrer, « cat fichier » pour lire.', secret: 'Bien joué. Essayez « desktop », ou le code Konami : ↑ ↑ ↓ ↓ ← → ← → B A.' },
+    'term.more': [['ls / cd / cat', 'parcourir les fichiers'], ['tree', 'arborescence'], ['theme ps|ubuntu|amber', 'changer le thème'], ['desktop', 'mode bureau'], ['uptime / date', 'infos système']],
+    'term.nofile': 'Chemin introuvable : {p}', 'term.theme': 'Thème appliqué : {t}', 'term.themes': 'Thèmes : ps, ubuntu, amber',
+    'win.srv': 'Gestionnaire de serveur', 'win.ev': 'Observateur d\'événements', 'win.ad': 'Utilisateurs et ordinateurs AD', 'win.mine': 'Démineur', 'win.cv': 'CV.pdf', 'win.trash': 'Corbeille', 'win.term': 'PowerShell',
+    'srv.local': 'Serveur local', 'srv.roles': 'Rôles et fonctionnalités', 'srv.status': 'Tous les services sont en ligne.',
+    'ad.cols': ['Attribut', 'Valeur'], 'ad.rows': [['Nom complet', 'Samuel Bentouza'], ['Fonction', 'Administrateur système'], ['Service', 'Infrastructure & Sécurité'], ['Membre de', 'Domain Admins (dans ses rêves), IT-Ops'], ['Compte', 'Actif · mot de passe jamais partagé'], ['Courriel', 'shmouel6@gmail.com']],
+    'ev.cols': ['Niveau', 'Date', 'Source', 'Événement'],
+    'trash.txt': 'La corbeille est vide. Comme ma file de tickets un vendredi après-midi.',
+    'mine.new': 'Nouvelle partie', 'mine.flag': 'Mode drapeau', 'mine.win': 'Gagné ! Aucun incident.', 'mine.lose': 'Boum. Restauration depuis Veeam…', 'mine.left': 'Mines : {n}'
+  });
+  Object.assign(T.en, {
+    'recap.btn': '⚡ 30 s', 'recap.title': '30-second summary', 'recap.close': 'Close',
+    'recap.role': 'System Administrator · Infrastructure & Security',
+    'recap.facts': ['10+ years in IT infrastructure', '3,000+ workstations replaced with zero downtime', 'MFA complaints: 15 → 0 a week', 'Sole IT owner: 3 sites, 30 users, 7 servers'],
+    'recap.cv': 'Download résumé', 'recap.full': 'See the full portfolio', 'recap.where': 'Kiryat Malachi area · French, Hebrew, English',
+    'desk.btn': 'Desktop mode', 'desk.quit': 'Exit desktop mode', 'desk.start': 'Start',
+    'hero.b4': '⚡ 30-second summary',
+    'live.checking': 'checking…', 'live.down': 'OFFLINE', 'live.note': 'Real status, checked from the Cloudflare network {s} s ago', 'live.off': 'Real status unavailable right now',
+    'inc.k': '04 · Incident reports', 'inc.t': 'Case studies', 'inc.i': 'Three achievements told as closed tickets: context, problem, what I did and the result.',
+    'inc.f': ['Context', 'Problem', 'Actions', 'Result', 'Tools'], 'inc.closed': 'CLOSED',
+    incidents: [
+      { id: 'INC-MFA', sev: 'P2', t: 'Repeated MFA prompts', c: 'A client\'s Microsoft 365 / Entra ID environment: 3 sites, 30 users, with me as the sole IT owner.', p: 'Users were getting repeated MFA prompts: about 15 complaints a week.', a: ['Reworked the Conditional Access policies.', 'Redesigned the MFA configuration.'], r: '0 complaints a week.', k: 'Entra ID · Conditional Access · MFA · Microsoft 365' },
+      { id: 'CHG-3000', sev: 'P1', t: 'Replacing 3,000+ workstations', c: 'Ben Gurion Airport, for the Israel Airports Authority: operational systems that cannot go down.', p: 'Replace more than 3,000 workstations without interrupting operations.', a: ['Led a team of 2.', 'Automated deployment with SCCM and PowerShell: about 30% less manual work.'], r: '3,000+ workstations replaced, with no downtime of operational systems.', k: 'SCCM / MECM · PowerShell · Active Directory · VMware Horizon/VDI' },
+      { id: 'BLD-500', sev: 'P2', t: 'New site for 500+ users', c: 'Mamram unit, IDF.', p: 'A brand-new site to equip from scratch.', a: ['Set up the site\'s complete IT infrastructure.'], r: 'Site up and running for 500+ users.', k: 'IT infrastructure · networking' }
+    ],
+    'infra.k': '06 · Under the hood', 'infra.t': 'How this server runs', 'infra.i': 'This portfolio is itself a small infrastructure project. Here is the path of a request, the deployment, and where my other projects are hosted.',
+    'infra.trace': 'tracert srv-samuel-01',
+    'infra.hops': ['your browser', 'Cloudflare — global CDN, HTTPS, cache', 'Cloudflare Pages — this site (static files)', 'Pages Function /api/status — checks my projects live', 'Formspree — receives tickets from the form'],
+    'infra.deploy': 'Deployment', 'infra.steps': ['git push', 'GitHub · shimon3/myportfolio', 'Cloudflare Pages build', 'live in about 1 min'],
+    'infra.headers': 'Security headers sent by this site', 'infra.hosts': 'Where my other projects run', 'infra.hh': ['Project', 'Hosting'],
+    'lab.t': 'Personal lab', 'lab.p': 'Outside work, I practice Linux and Azure, and host my projects on Cloudflare (Pages and Workers), with the code on GitHub.', 'lab.prep': 'In progress: Microsoft Azure security certification.',
+    fs: { readme: 'Welcome to srv-samuel-01.\nType "ls" to list, "cd folder" to enter, "cat file" to read.', secret: 'Nice find. Try "desktop", or the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A.' },
+    'term.more': [['ls / cd / cat', 'browse files'], ['tree', 'directory tree'], ['theme ps|ubuntu|amber', 'change theme'], ['desktop', 'desktop mode'], ['uptime / date', 'system info']],
+    'term.nofile': 'Cannot find path: {p}', 'term.theme': 'Theme applied: {t}', 'term.themes': 'Themes: ps, ubuntu, amber',
+    'win.srv': 'Server Manager', 'win.ev': 'Event Viewer', 'win.ad': 'AD Users and Computers', 'win.mine': 'Minesweeper', 'win.cv': 'Resume.pdf', 'win.trash': 'Recycle Bin', 'win.term': 'PowerShell',
+    'srv.local': 'Local Server', 'srv.roles': 'Roles and features', 'srv.status': 'All services are online.',
+    'ad.cols': ['Attribute', 'Value'], 'ad.rows': [['Full name', 'Samuel Bentouza'], ['Title', 'System Administrator'], ['Department', 'Infrastructure & Security'], ['Member of', 'Domain Admins (in his dreams), IT-Ops'], ['Account', 'Enabled · password never shared'], ['Email', 'shmouel6@gmail.com']],
+    'ev.cols': ['Level', 'Date', 'Source', 'Event'],
+    'trash.txt': 'The Recycle Bin is empty. Like my ticket queue on a Friday afternoon.',
+    'mine.new': 'New game', 'mine.flag': 'Flag mode', 'mine.win': 'You win! Zero incidents.', 'mine.lose': 'Boom. Restoring from Veeam…', 'mine.left': 'Mines: {n}'
+  });
+  Object.assign(T.he, {
+    'recap.btn': '⚡ 30 שנ׳', 'recap.title': 'סיכום ב-30 שניות', 'recap.close': 'סגירה',
+    'recap.role': 'מנהל מערכות · תשתיות ואבטחה',
+    'recap.facts': ['10+ שנות ניסיון בתשתיות IT', '3,000+ עמדות הוחלפו ללא השבתה', 'תלונות MFA: מ-15 ל-0 בשבוע', 'אחראי IT יחיד: 3 אתרים, 30 משתמשים, 7 שרתים'],
+    'recap.cv': 'הורדת קורות חיים', 'recap.full': 'לכל האתר', 'recap.where': 'אזור קריית מלאכי · צרפתית, עברית, אנגלית',
+    'desk.btn': 'מצב שולחן עבודה', 'desk.quit': 'יציאה ממצב שולחן עבודה', 'desk.start': 'התחל',
+    'hero.b4': '⚡ סיכום ב-30 שניות',
+    'live.checking': 'בודק…', 'live.down': 'לא זמין', 'live.note': 'סטטוס אמיתי, נבדק מרשת Cloudflare לפני {s} שניות', 'live.off': 'הסטטוס האמיתי לא זמין כרגע',
+    'inc.k': '04 · דוחות תקלה', 'inc.t': 'מקרי בוחן', 'inc.i': 'שלושה הישגים, מוצגים כקריאות סגורות: ההקשר, הבעיה, מה עשיתי והתוצאה.',
+    'inc.f': ['הקשר', 'בעיה', 'פעולות', 'תוצאה', 'כלים'], 'inc.closed': 'נסגר',
+    incidents: [
+      { id: 'INC-MFA', sev: 'P2', t: 'בקשות MFA חוזרות', c: 'סביבת Microsoft 365 / Entra ID של לקוח: 3 אתרים, 30 משתמשים, ואני אחראי ה-IT היחיד.', p: 'משתמשים קיבלו בקשות MFA שוב ושוב: כ-15 תלונות בשבוע.', a: ['עדכון מדיניות Conditional Access.', 'תכנון מחדש של הגדרות ה-MFA.'], r: '0 תלונות בשבוע.', k: 'Entra ID · Conditional Access · MFA · Microsoft 365' },
+      { id: 'CHG-3000', sev: 'P1', t: 'החלפה של 3,000+ עמדות', c: 'נמל התעופה בן גוריון, עבור רשות שדות התעופה: מערכות תפעול שאסור שיושבתו.', p: 'להחליף יותר מ-3,000 עמדות בלי לעצור את התפעול.', a: ['הובלת צוות של 2 אנשים.', 'אוטומציה של הפריסה ב-SCCM וב-PowerShell: כ-30% פחות עבודה ידנית.'], r: '3,000+ עמדות הוחלפו, ללא השבתה של מערכות התפעול.', k: 'SCCM / MECM · PowerShell · Active Directory · VMware Horizon/VDI' },
+      { id: 'BLD-500', sev: 'P2', t: 'אתר חדש ל-500+ משתמשים', c: 'יחידת ממר"ם, צה"ל.', p: 'אתר חדש שצריך לצייד מאפס.', a: ['הקמת תשתית IT מלאה לאתר.'], r: 'האתר פעיל עבור יותר מ-500 משתמשים.', k: 'תשתית IT · רשתות' }
+    ],
+    'infra.k': '06 · מתחת למכסה', 'infra.t': 'איך השרת הזה עובד', 'infra.i': 'הפורטפוליו הזה הוא בעצמו פרויקט תשתית קטן. זה המסלול של בקשה, תהליך הפריסה, ואיפה מתארחים שאר הפרויקטים שלי.',
+    'infra.trace': 'tracert srv-samuel-01',
+    'infra.hops': ['הדפדפן שלכם', 'Cloudflare — CDN עולמי, HTTPS, מטמון', 'Cloudflare Pages — האתר הזה (קבצים סטטיים)', 'Pages Function /api/status — בודקת את הפרויקטים שלי בזמן אמת', 'Formspree — מקבל את הקריאות מהטופס'],
+    'infra.deploy': 'פריסה', 'infra.steps': ['git push', 'GitHub · shimon3/myportfolio', 'בנייה ב-Cloudflare Pages', 'באוויר תוך כדקה'],
+    'infra.headers': 'כותרות אבטחה שהאתר שולח', 'infra.hosts': 'איפה רצים שאר הפרויקטים שלי', 'infra.hh': ['פרויקט', 'אירוח'],
+    'lab.t': 'מעבדה אישית', 'lab.p': 'מחוץ לעבודה אני מתרגל Linux ו-Azure, ומארח את הפרויקטים שלי ב-Cloudflare (Pages ו-Workers), עם הקוד ב-GitHub.', 'lab.prep': 'בתהליך: הסמכת אבטחה של Microsoft Azure.',
+    fs: { readme: 'ברוכים הבאים ל-srv-samuel-01.\nהקלידו ls לרשימה, cd לכניסה לתיקייה, cat לקריאת קובץ.', secret: 'כל הכבוד. נסו desktop, או את קוד קונמי: ↑ ↑ ↓ ↓ ← → ← → B A.' },
+    'term.more': [['ls / cd / cat', 'עיון בקבצים'], ['tree', 'עץ תיקיות'], ['theme ps|ubuntu|amber', 'החלפת ערכת צבעים'], ['desktop', 'מצב שולחן עבודה'], ['uptime / date', 'מידע מערכת']],
+    'term.nofile': 'הנתיב לא נמצא: {p}', 'term.theme': 'ערכת צבעים: {t}', 'term.themes': 'ערכות: ps, ubuntu, amber',
+    'win.srv': 'Server Manager', 'win.ev': 'Event Viewer', 'win.ad': 'משתמשים ומחשבי AD', 'win.mine': 'שולה המוקשים', 'win.cv': 'קורות חיים.pdf', 'win.trash': 'סל המחזור', 'win.term': 'PowerShell',
+    'srv.local': 'שרת מקומי', 'srv.roles': 'תפקידים ותכונות', 'srv.status': 'כל השירותים פעילים.',
+    'ad.cols': ['מאפיין', 'ערך'], 'ad.rows': [['שם מלא', 'שמואל בנטוזה'], ['תפקיד', 'מנהל מערכות'], ['מחלקה', 'תשתיות ואבטחה'], ['חבר בקבוצות', 'Domain Admins (בחלומות), IT-Ops'], ['חשבון', 'פעיל · הסיסמה לעולם לא נמסרת'], ['אימייל', 'shmouel6@gmail.com']],
+    'ev.cols': ['רמה', 'תאריך', 'מקור', 'אירוע'],
+    'trash.txt': 'סל המחזור ריק. כמו תור הקריאות שלי ביום שישי בצהריים.',
+    'mine.new': 'משחק חדש', 'mine.flag': 'מצב דגל', 'mine.win': 'ניצחתם! אפס תקלות.', 'mine.lose': 'בום. משחזר מ-Veeam…', 'mine.left': 'מוקשים: {n}'
+  });
+
+  /* =====================================================
+     V2 — vraie supervision (Pages Function /api/status)
+     ===================================================== */
+  const live = { at: 0, map: {}, ok: false };
+  const paintLive = () => {
+    tb.querySelectorAll('tr').forEach((tr, i) => {
+      const [n, , st] = services[i]; if (st !== 'up') return;
+      const r = live.map[n], stEl = tr.querySelector('.st'), lat = tr.querySelector('[data-lat]');
+      if (!live.ok) { lat.textContent = '—'; return; }
+      if (!r) return;
+      stEl.className = 'st ' + (r.up ? 'up' : 'down'); stEl.textContent = r.up ? L()['svc.up'] : L()['live.down'];
+      lat.textContent = r.ms != null ? r.ms + ' ms' : '—';
+    });
+    const note = $('#live-note');
+    if (note) note.textContent = live.ok ? fmt(L()['live.note'], { s: Math.max(0, Math.round((Date.now() - live.at) / 1000)) }) : L()['live.off'];
+  };
+  const pollLive = async () => {
+    try {
+      const r = await fetch('/api/status', { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      live.map = Object.fromEntries(j.results.map(x => [x.name, x]));
+      live.at = Date.parse(j.checkedAt) || Date.now(); live.ok = true;
+    } catch { live.ok = false; }
+    paintLive();
+  };
+  pollLive(); setInterval(pollLive, 60000); setInterval(paintLive, 5000);
+
+  /* =====================================================
+     V2 — résumé 30 secondes
+     ===================================================== */
+  const recap = $('#recap');
+  const renderRecap = () => {
+    $('#recap-body').innerHTML = `
+      <p class="kicker">srv-samuel-01</p>
+      <h2 id="recap-title">${lang === 'he' ? 'שמואל בנטוזה' : 'Samuel Bentouza'}</h2>
+      <p class="r-role">${L()['recap.role']}</p>
+      <ul class="r-facts">${L()['recap.facts'].map(f => `<li>${f}</li>`).join('')}</ul>
+      <div class="badges">${['Windows Server', 'Active Directory', 'Microsoft 365', 'Entra ID', 'FortiGate', 'VMware', 'Veeam', 'PowerShell', 'SCCM'].map(s => `<span>${s}</span>`).join('')}</div>
+      <p class="r-where">${L()['recap.where']}</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/shmuelbentouza.pdf" download>${L()['recap.cv']}</a>
+        <a class="btn" href="mailto:shmouel6@gmail.com">✉ shmouel6@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn" type="button" data-close>${L()['recap.full']}</button>
+      </div>`;
+    $('#recap-x').setAttribute('aria-label', L()['recap.close']);
+  };
+  const openRecap = () => { recap.hidden = false; requestAnimationFrame(() => recap.classList.add('show')); $('#recap-x').focus(); Sound.blip(); };
+  const closeRecap = () => { recap.classList.remove('show'); setTimeout(() => recap.hidden = true, 250); };
+  document.querySelectorAll('[data-recap]').forEach(b => b.addEventListener('click', openRecap));
+  recap.addEventListener('click', e => { if (e.target === recap || e.target.closest('[data-close]') || e.target.closest('#recap-x')) closeRecap(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !recap.hidden) closeRecap(); });
+
+  /* =====================================================
+     V2 — rapports d'incident + infra
+     ===================================================== */
+  const renderIncidents = () => {
+    const f = L()['inc.f'];
+    $('#inc-list').innerHTML = L().incidents.map(x => `
+      <article class="inc reveal in">
+        <header><span class="inc-id">${x.id}</span><span class="sev ${x.sev.toLowerCase()}">${x.sev}</span><span class="closed">✓ ${L()['inc.closed']}</span></header>
+        <h3>${x.t}</h3>
+        <dl>
+          <dt>${f[0]}</dt><dd>${x.c}</dd>
+          <dt>${f[1]}</dt><dd>${x.p}</dd>
+          <dt>${f[2]}</dt><dd><ul>${x.a.map(a => `<li>${a}</li>`).join('')}</ul></dd>
+          <dt>${f[3]}</dt><dd class="res">${x.r}</dd>
+          <dt>${f[4]}</dt><dd class="mono tools-list">${x.k}</dd>
+        </dl>
+      </article>`).join('');
+  };
+  const HEADERS = ['Strict-Transport-Security', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: SAMEORIGIN', 'Referrer-Policy: strict-origin-when-cross-origin', 'Permissions-Policy: camera=(), microphone=(), geolocation=()'];
+  const HOSTS = [['srv-samuel-01 (ce site)', 'Cloudflare Pages + Functions'], ['SkyTrace', 'Cloudflare Pages'], ['Shkhenim', 'Cloudflare Pages'], ['Yom Beyomo', 'Cloudflare Pages'], ['Market & News', 'Cloudflare Pages'], ['Kids Play V2', 'Cloudflare Pages'], ['Carnet de Paroles', 'Cloudflare Pages'], ['Price Comparator', 'Cloudflare Workers'], ['IT Security Assistant', 'Vercel']];
+  const renderInfra = () => {
+    $('#trace').innerHTML = `<div class="m">PS C:\\samuel&gt; ${L()['infra.trace']}</div>` + L()['infra.hops'].map((h, i) => `<div><span class="hop">${i + 1}</span><span class="ms">${[1, 4, 9, 12, 38][i]} ms</span><span>${h}</span></div>`).join('');
+    $('#pipe').innerHTML = `<h3>${L()['infra.deploy']}</h3><ol class="pipe">${L()['infra.steps'].map(s => `<li>${s}</li>`).join('')}</ol>
+      <h3 style="margin-top:18px">${L()['infra.headers']}</h3><ul class="hdrs mono">${HEADERS.map(h => `<li>${h}</li>`).join('')}</ul>`;
+    const hh = L()['infra.hh'];
+    $('#hosts').innerHTML = `<h3>${L()['infra.hosts']}</h3><table class="services"><thead><tr><th>${hh[0]}</th><th>${hh[1]}</th></tr></thead><tbody>${HOSTS.map(([p, h], i) => `<tr><td>${i === 0 ? 'srv-samuel-01' : p}</td><td class="lat">${h}</td></tr>`).join('')}</tbody></table>`;
+    $('#lab').innerHTML = `<h3>${L()['lab.t']}</h3><p>${L()['lab.p']}</p><div class="badges">${['Linux', 'Azure', 'Docker', 'Cloudflare Pages', 'Cloudflare Workers', 'GitHub', 'PowerShell', 'Python'].map(s => `<span>${s}</span>`).join('')}</div><p class="prep">${L()['lab.prep']}</p>`;
+  };
+
+  /* =====================================================
+     V2 — terminal : fichiers, thèmes, bannière
+     ===================================================== */
+  let cwd = [];
+  const promptPath = () => 'C:\\samuel' + (cwd.length ? '\\' + cwd.join('\\') : '');
+  const paintPrompt = () => { $('#prompt-label').textContent = 'PS ' + promptPath() + '>'; };
+  const buildFS = () => {
+    const t = L().term;
+    const jobs = L().jobs.filter(j => j.id !== 'j-certs');
+    const fileName = { 'j-one': 'one-technologies.txt', 'j-ness': 'ness.txt', 'j-mamram': 'mamram-technicien.txt', 'j-mamram2': 'mamram-admin.txt' };
+    return {
+      'readme.txt': L().fs.readme,
+      'cv.txt': t.who.map(([k, v]) => `${k.padEnd(13)}: ${v}`).join('\n'),
+      'contact.txt': 'shmouel6@gmail.com\nlinkedin.com/in/samuel-bentouza\ngithub.com/shimon3',
+      '.secret.txt': L().fs.secret,
+      experience: Object.fromEntries(jobs.map(j => [fileName[j.id], `${j.t}\n${j.o}\n${j.u}\n\n` + j.li.map(l => '- ' + l).join('\n') + (j.w ? '\n\n★ ' + j.w : '')])),
+      incidents: Object.fromEntries(L().incidents.map(x => [x.id.toLowerCase() + '.log', `[${x.sev}] ${x.t}\n\n${L()['inc.f'][0]} : ${x.c}\n${L()['inc.f'][1]} : ${x.p}\n${L()['inc.f'][2]} :\n${x.a.map(a => '  - ' + a).join('\n')}\n${L()['inc.f'][3]} : ${x.r}`])),
+      projets: Object.fromEntries(services.map(([n, url]) => [n.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.url', url]))
+    };
+  };
+  const resolve = (path) => {
+    const parts = path.replace(/^c:\\samuel\\?/i, '').split(/[\\/]+/).filter(Boolean);
+    const stack = path.match(/^[\\/]|^c:/i) ? [] : [...cwd];
+    for (const p of parts) { if (p === '..') stack.pop(); else if (p !== '.') stack.push(p); }
+    let node = buildFS();
+    for (const p of stack) { const key = Object.keys(node || {}).find(k => k.toLowerCase() === p.toLowerCase()); if (!key || typeof node !== 'object') return null; node = node[key]; stack[stack.indexOf(p)] = key; }
+    return { node, stack };
+  };
+  const listing = node => Object.keys(node).filter(k => !k.startsWith('.')).map(k => typeof node[k] === 'object' ? `<span class="c">d----  ${k}\\</span>` : `-a---  ${k}`).join('\n');
+  const BANNER = String.raw`
+ ███████╗██████╗ ██╗   ██╗      ███████╗ █████╗ ███╗   ███╗
+ ██╔════╝██╔══██╗██║   ██║      ██╔════╝██╔══██╗████╗ ████║
+ ███████╗██████╔╝██║   ██║█████╗███████╗███████║██╔████╔██║
+ ╚════██║██╔══██╗╚██╗ ██╔╝╚════╝╚════██║██╔══██║██║╚██╔╝██║
+ ███████║██║  ██║ ╚████╔╝       ███████║██║  ██║██║ ╚═╝ ██║
+ ╚══════╝╚═╝  ╚═╝  ╚═══╝        ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝`;
+  const setTheme = t => { const term = $('.term'); term.classList.remove('t-ubuntu', 't-amber'); if (t !== 'ps') term.classList.add('t-' + t); try { localStorage.setItem('srv-term-theme', t); } catch {} };
+  try { const t = localStorage.getItem('srv-term-theme'); if (t) setTheme(t); } catch {}
+  const helpBase = C.help;
+  Object.assign(C, {
+    help: () => { helpBase(); print(L()['term.more'].map(([c, d]) => `  <span class="ps">${esc(pad(c, 21))}</span>${d}`).join('\n')); },
+    ls: arg => { const r = resolve(arg || '.'); if (!r || typeof r.node !== 'object') return print(fmt(L()['term.nofile'], { p: esc(arg || '.') }), 'e'); print(listing(r.node)); },
+    cd: arg => { if (!arg) return print(promptPath()); const r = resolve(arg); if (!r || typeof r.node !== 'object') return print(fmt(L()['term.nofile'], { p: esc(arg) }), 'e'); cwd = r.stack; paintPrompt(); },
+    cat: arg => { const r = arg && resolve(arg); if (!r || typeof r.node !== 'string') return print(fmt(L()['term.nofile'], { p: esc(arg || '') }), 'e'); const v = r.node; print(/^https?:/.test(v) ? `<a href="${v}" target="_blank" rel="noopener">${v}</a>` : esc(v)); },
+    pwd: () => print(promptPath()),
+    tree: () => { const walk = (n, pre) => Object.keys(n).filter(k => !k.startsWith('.')).map((k, i, a) => { const last = i === a.length - 1, line = pre + (last ? '└── ' : '├── ') + k; return typeof n[k] === 'object' ? line + '\n' + walk(n[k], pre + (last ? '    ' : '│   ')) : line; }).join('\n'); print('C:\\samuel\n' + walk(buildFS(), '')); },
+    theme: arg => { const t = (arg || '').toLowerCase(); if (!['ps', 'ubuntu', 'amber'].includes(t)) return print(L()['term.themes'], 'm'); setTheme(t); print(fmt(L()['term.theme'], { t })); },
+    banner: () => print(`<span class="ps">${BANNER}</span>`),
+    uptime: () => print('srv-samuel-01  up 10+ years · 3 sites · 7 servers · load average: 0.42, 0.37, 0.30'),
+    date: () => print(new Date().toLocaleString(lang === 'he' ? 'he-IL' : lang)),
+    history: () => print(hist.map((h, i) => `${String(i + 1).padStart(3)}  ${esc(h)}`).join('\n')),
+    desktop: () => { print('startx…', 'm'); setTimeout(openDesk, 300); }
+  });
+  Object.assign(ALIAS, { dir: 'ls', 'get-childitem': 'ls', gci: 'ls', 'set-location': 'cd', type: 'cat', 'get-content': 'cat', gc: 'cat', more: 'cat', 'get-location': 'pwd', startx: 'desktop', explorer: 'desktop', 'explorer.exe': 'desktop', neofetch: 'banner' });
+  NAMES.push('ls', 'cd', 'cat', 'tree', 'theme', 'desktop', 'banner', 'uptime', 'history');
+  cmd.addEventListener('keydown', e => {
+    if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); C.clear(); }
+    else if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && cmd.selectionStart === cmd.selectionEnd) { { e.preventDefault(); print(`<span class="ps">PS ${promptPath()}&gt;</span> ${esc(cmd.value)}^C`); cmd.value = ''; } }
+    else if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) { e.preventDefault(); cmd.value = ''; }
+  });
+
+  /* =====================================================
+     V2 — mode bureau (faux Windows Server) + démineur
+     ===================================================== */
+  const desk = $('#desk'), winLayer = $('#desk-wins'), taskApps = $('#task-apps');
+  let zTop = 10, deskOpen = false;
+  const APPS = [
+    { id: 'srv', ico: '🖥', title: 'win.srv', w: 560 }, { id: 'ev', ico: '📋', title: 'win.ev', w: 640 },
+    { id: 'ad', ico: '👤', title: 'win.ad', w: 480 }, { id: 'term', ico: '>_', title: 'win.term', w: 0 },
+    { id: 'mine', ico: '💣', title: 'win.mine', w: 300 }, { id: 'cv', ico: '📄', title: 'win.cv', w: 0 },
+    { id: 'trash', ico: '🗑', title: 'win.trash', w: 380 }
+  ];
+  const appBody = id => {
+    if (id === 'srv') return `<div class="w-pad"><h4>${L()['srv.local']} · srv-samuel-01</h4><p class="ok-line">● ${L()['srv.status']}</p><h4>${L()['srv.roles']}</h4><ul class="w-roles">${roleData.map(([ico], i) => `<li><span class="ico">${ico}</span>${L().roles[i]}</li>`).join('')}</ul></div>`;
+    if (id === 'ev') { const c = L()['ev.cols']; return `<table class="services"><thead><tr>${c.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${L().jobs.filter(j => j.id !== 'j-certs').map(j => `<tr><td><span class="st up">Info</span></td><td class="lat">${j.u.split('·')[1] || ''}</td><td class="lat">${j.o.split('·')[0]}</td><td>${j.t}</td></tr>`).join('')}${L().incidents.map(x => `<tr><td><span class="st dev">${x.sev}</span></td><td class="lat">—</td><td class="lat">${x.id}</td><td>${x.t} → ${x.r}</td></tr>`).join('')}</tbody></table>`; }
+    if (id === 'ad') { const c = L()['ad.cols']; return `<div class="w-pad"><div class="ad-head"><span class="ad-av">SB</span><b>samuel.bentouza</b></div><table class="services"><thead><tr><th>${c[0]}</th><th>${c[1]}</th></tr></thead><tbody>${L()['ad.rows'].map(([k, v]) => `<tr><td class="lat">${k}</td><td>${v}</td></tr>`).join('')}</tbody></table></div>`; }
+    if (id === 'trash') return `<div class="w-pad w-center">🗑<p>${L()['trash.txt']}</p></div>`;
+    if (id === 'mine') return `<div class="w-pad"><div class="mine-bar"><span id="mine-left"></span><label class="mine-flag"><input type="checkbox" id="mine-flag"> ${L()['mine.flag']}</label><button type="button" class="btn sm" id="mine-new">${L()['mine.new']}</button></div><div class="mine-grid" id="mine-grid"></div><p class="mine-msg" id="mine-msg"></p></div>`;
+    return '';
+  };
+  const openApp = id => {
+    Sound.blip();
+    if (id === 'term') { closeDesk(); setTimeout(() => { scrollTo('#terminal'); cmd.focus({ preventScroll: true }); }, 350); return; }
+    if (id === 'cv') { const a = document.createElement('a'); a.href = 'assets/shmuelbentouza.pdf'; a.download = ''; a.click(); return; }
+    let w = winLayer.querySelector(`[data-app="${id}"]`);
+    if (w) { w.style.zIndex = ++zTop; w.hidden = false; return; }
+    const app = APPS.find(a => a.id === id), n = winLayer.children.length;
+    w = document.createElement('section'); w.className = 'win'; w.dataset.app = id; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', L()[app.title]);
+    w.style.width = Math.min(app.w, innerWidth - 20) + 'px'; w.style.left = Math.min(130 + n * 34, Math.max(10, innerWidth - app.w - 10)) + 'px'; w.style.top = (40 + n * 30) + 'px'; w.style.zIndex = ++zTop;
+    w.innerHTML = `<div class="win-bar"><span>${app.ico} <span data-wt>${L()[app.title]}</span></span><button type="button" class="win-x" aria-label="×">×</button></div><div class="win-body">${appBody(id)}</div>`;
+    winLayer.appendChild(w);
+    w.querySelector('.win-x').addEventListener('click', () => { w.remove(); paintTasks(); });
+    w.addEventListener('pointerdown', () => w.style.zIndex = ++zTop);
+    // Déplacement de la fenêtre par sa barre de titre
+    const bar = w.querySelector('.win-bar');
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('.win-x') || innerWidth < 700) return;
+      const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop; bar.setPointerCapture(e.pointerId);
+      const mv = ev => { w.style.left = Math.max(-w.offsetWidth + 80, Math.min(innerWidth - 80, ev.clientX - sx)) + 'px'; w.style.top = Math.max(0, Math.min(innerHeight - 90, ev.clientY - sy)) + 'px'; };
+      const up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); };
+      bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up);
+    });
+    if (id === 'mine') newMine();
+    paintTasks();
+  };
+  const paintTasks = () => {
+    taskApps.innerHTML = '';
+    [...winLayer.children].forEach(w => { const app = APPS.find(a => a.id === w.dataset.app); const b = document.createElement('button'); b.type = 'button'; b.textContent = app.ico + ' ' + L()[app.title]; b.addEventListener('click', () => { w.hidden = false; w.style.zIndex = ++zTop; }); taskApps.appendChild(b); });
+  };
+  const renderDesk = () => {
+    $('#desk-icons').innerHTML = APPS.map(a => `<button type="button" class="d-ico" data-open="${a.id}"><span>${a.ico}</span>${L()[a.title]}</button>`).join('');
+    $('#start-menu').innerHTML = APPS.map(a => `<button type="button" data-open="${a.id}">${a.ico} ${L()[a.title]}</button>`).join('') + `<hr><button type="button" data-quit>⏻ ${L()['desk.quit']}</button>`;
+    $('#start-btn').textContent = '⊞ ' + L()['desk.start'];
+    winLayer.querySelectorAll('.win').forEach(w => { const id = w.dataset.app, app = APPS.find(a => a.id === id); w.querySelector('[data-wt]').textContent = L()[app.title]; const keepMine = id === 'mine'; if (!keepMine) w.querySelector('.win-body').innerHTML = appBody(id); });
+    paintTasks();
+  };
+  desk.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { $('#start-menu').hidden = true; openApp(o.dataset.open); return; }
+    if (e.target.closest('[data-quit]')) { closeDesk(); return; }
+    if (e.target.closest('#start-btn')) { const m = $('#start-menu'); m.hidden = !m.hidden; return; }
+    if (!e.target.closest('#start-menu')) $('#start-menu').hidden = true;
+  });
+  const tickClock = () => { $('#task-clock').textContent = new Date().toLocaleTimeString(lang === 'he' ? 'he-IL' : lang, { hour: '2-digit', minute: '2-digit' }); };
+  setInterval(tickClock, 15000);
+  function openDesk() { if (deskOpen) return; deskOpen = true; desk.hidden = false; tickClock(); document.body.style.overflow = 'hidden'; Sound.ok(); requestAnimationFrame(() => desk.classList.add('show')); }
+  function closeDesk() { deskOpen = false; desk.classList.remove('show'); document.body.style.overflow = ''; setTimeout(() => desk.hidden = true, 250); }
+  document.querySelectorAll('[data-desk]').forEach(b => b.addEventListener('click', openDesk));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && deskOpen && recap.hidden) closeDesk(); });
+
+  // Démineur 9×9, 10 mines
+  let mine = null;
+  function newMine() {
+    const N = 9, M = 10, cells = Array.from({ length: N * N }, () => ({ m: false, o: false, f: false, n: 0 }));
+    let placed = 0; while (placed < M) { const i = Math.random() * N * N | 0; if (!cells[i].m) { cells[i].m = true; placed++; } }
+    const nb = i => { const x = i % N, y = i / N | 0, r = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if ((dx || dy) && nx >= 0 && ny >= 0 && nx < N && ny < N) r.push(ny * N + nx); } return r; };
+    cells.forEach((c, i) => c.n = nb(i).filter(j => cells[j].m).length);
+    mine = { N, M, cells, nb, over: false };
+    const g = $('#mine-grid'); if (!g) return;
+    g.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+    g.innerHTML = cells.map((_, i) => `<button type="button" data-k="${i}" aria-label="${i + 1}"></button>`).join('');
+    $('#mine-msg').textContent = ''; paintMine();
+    $('#mine-new').onclick = newMine;
+    g.onclick = e => { const b = e.target.closest('button'); if (b) hit(+b.dataset.k, $('#mine-flag').checked); };
+    g.oncontextmenu = e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); hit(+b.dataset.k, true); } };
+  }
+  function hit(i, flag) {
+    if (!mine || mine.over) return; const c = mine.cells[i]; if (c.o) return;
+    if (flag) { c.f = !c.f; Sound.key(); return paintMine(); }
+    if (c.f) return;
+    if (c.m) { mine.over = true; mine.cells.forEach(x => { if (x.m) x.o = true; }); Sound.error(); $('#mine-msg').textContent = L()['mine.lose']; return paintMine(); }
+    const flood = [i]; while (flood.length) { const k = flood.pop(), x = mine.cells[k]; if (x.o || x.f) continue; x.o = true; if (!x.n) mine.nb(k).forEach(j => { if (!mine.cells[j].o) flood.push(j); }); }
+    Sound.key();
+    if (mine.cells.every(x => x.m || x.o)) { mine.over = true; Sound.ok(); $('#mine-msg').textContent = L()['mine.win']; }
+    paintMine();
+  }
+  function paintMine() {
+    const g = $('#mine-grid'); if (!g || !mine) return;
+    [...g.children].forEach((b, i) => { const c = mine.cells[i]; b.className = c.o ? 'o' + (c.m ? ' boom' : '') + ' n' + c.n : (c.f ? 'f' : ''); b.textContent = c.o ? (c.m ? '💣' : (c.n || '')) : (c.f ? '🚩' : ''); });
+    $('#mine-left').textContent = fmt(L()['mine.left'], { n: mine.M - mine.cells.filter(c => c.f).length });
+  }
+
+  const renderExtras = () => { renderRecap(); renderIncidents(); renderInfra(); renderDesk(); paintLive(); paintPrompt(); };
+
+  /* =====================================================
+     V3 — trucs fun : succès, palette Ctrl+K, panne simulée, session, excuses, café
+     ===================================================== */
+  Object.assign(T.fr, {
+    'fun.sim': '⚠ Simuler une panne', 'fun.ach': '🏆 Succès {n}/{t}',
+    'sim.steps': ['🚨 Alerte : {n} injoignable', '🔎 Diagnostic : tunnel IPsec tombé, renégociation IKE en échec', '🛠 Action : redémarrage du tunnel et vérification de la phase 2', '✅ Résolu en {s} s. Les utilisateurs n\'ont rien vu.'],
+    'sess.t': 'Votre session', 'sess.rows': ['Navigateur', 'Système', 'Langue', 'Fuseau horaire', 'Écran', 'Votre latence', 'Connecté depuis'], 'sess.note': 'Rien n\'est enregistré : tout reste dans votre navigateur.', 'sess.ping': 'Mesurer',
+    'exc.t': 'Excuse du jour', 'exc.more': 'Une autre',
+    excuses: ['C\'est le DNS. C\'est toujours le DNS.', 'Ça marche sur ma machine.', 'Un rayon cosmique a inversé un bit dans la RAM.', 'Le stagiaire a débranché le switch pour charger son téléphone.', 'Mise à jour Windows en cours : 3 % — ne pas éteindre.', 'Le cache. C\'est toujours le cache.', 'Le certificat SSL a expiré cette nuit à minuit.', 'Quelqu\'un a fait « Répondre à tous » à 3 000 personnes.', 'Le serveur se sentait seul, il a redémarré.', 'Problème situé entre la chaise et le clavier.'],
+    'cof.t': 'Niveau de café de l\'admin', 'cof.btn': '☕ Remplir', 'cof.low': 'Niveau critique ! Performances dégradées.', 'cof.ok': 'Tout va bien.',
+    'pal.ph': 'Tapez une commande ou une section…', 'pal.empty': 'Aucun résultat',
+    pal: { sup: 'Aller à : supervision', baie: 'Aller à : parcours (baie)', inc: 'Aller à : études de cas', roles: 'Aller à : compétences', infra: 'Aller à : infrastructure du site', term: 'Ouvrir le terminal', ticket: 'Ouvrir un ticket', recap: 'Résumé en 30 secondes', desk: 'Mode bureau', sound: 'Activer / couper le son', sim: 'Simuler une panne', cv: 'Télécharger le CV', mail: 'Copier mon e-mail', ach: 'Voir mes succès', fr: 'Langue : français', en: 'Language: English', he: 'שפה: עברית', top: 'Retour en haut' },
+    'mail.copied': 'E-mail copié dans le presse-papiers',
+    'ach.title': 'Succès', 'ach.unlocked': 'Succès débloqué', 'ach.locked': 'Pas encore débloqué',
+    ach: { recap: ['Recruteur pressé', 'Ouvrir le résumé en 30 secondes'], explorer: ['Explorateur', 'Visiter toutes les sections'], root: ['Pas root', 'Tenter sudo dans le terminal'], crash: ['Écran bleu', 'Faire planter le serveur'], secret: ['Fouineur', 'Lire le fichier caché'], desk: ['Bureau à distance', 'Ouvrir le mode bureau'], mine: ['Démineur pro', 'Gagner une partie de démineur'], oncall: ['Astreinte', 'Résoudre une panne simulée'], palette: ['Power user', 'Ouvrir la palette Ctrl + K'], coffee: ['Caféiné', 'Remplir le café de l\'admin'], polyglot: ['Polyglotte', 'Changer de langue'], excuse: ['C\'est le DNS', 'Lire trois excuses'] }
+  });
+  Object.assign(T.en, {
+    'fun.sim': '⚠ Simulate an outage', 'fun.ach': '🏆 Achievements {n}/{t}',
+    'sim.steps': ['🚨 Alert: {n} unreachable', '🔎 Diagnosis: IPsec tunnel down, IKE renegotiation failing', '🛠 Action: restarting the tunnel and checking phase 2', '✅ Resolved in {s} s. Users never noticed.'],
+    'sess.t': 'Your session', 'sess.rows': ['Browser', 'System', 'Language', 'Time zone', 'Screen', 'Your latency', 'Connected for'], 'sess.note': 'Nothing is stored: it all stays in your browser.', 'sess.ping': 'Measure',
+    'exc.t': 'Excuse of the day', 'exc.more': 'Another one',
+    excuses: ['It\'s DNS. It\'s always DNS.', 'Works on my machine.', 'A cosmic ray flipped a bit in RAM.', 'The intern unplugged the switch to charge his phone.', 'Windows update in progress: 3% — do not turn off.', 'The cache. It\'s always the cache.', 'The SSL certificate expired at midnight.', 'Someone hit "Reply all" to 3,000 people.', 'The server felt lonely, so it rebooted.', 'Problem exists between chair and keyboard.'],
+    'cof.t': 'Admin coffee level', 'cof.btn': '☕ Refill', 'cof.low': 'Critical level! Degraded performance.', 'cof.ok': 'All good.',
+    'pal.ph': 'Type a command or a section…', 'pal.empty': 'No results',
+    pal: { sup: 'Go to: monitoring', baie: 'Go to: career (rack)', inc: 'Go to: case studies', roles: 'Go to: skills', infra: 'Go to: site infrastructure', term: 'Open the terminal', ticket: 'Open a ticket', recap: '30-second summary', desk: 'Desktop mode', sound: 'Toggle sound', sim: 'Simulate an outage', cv: 'Download résumé', mail: 'Copy my email', ach: 'See my achievements', fr: 'Langue : français', en: 'Language: English', he: 'שפה: עברית', top: 'Back to top' },
+    'mail.copied': 'Email copied to clipboard',
+    'ach.title': 'Achievements', 'ach.unlocked': 'Achievement unlocked', 'ach.locked': 'Not unlocked yet',
+    ach: { recap: ['Busy recruiter', 'Open the 30-second summary'], explorer: ['Explorer', 'Visit every section'], root: ['Not root', 'Try sudo in the terminal'], crash: ['Blue screen', 'Crash the server'], secret: ['Snoop', 'Read the hidden file'], desk: ['Remote desktop', 'Open desktop mode'], mine: ['Minesweeper pro', 'Win a game of Minesweeper'], oncall: ['On call', 'Resolve a simulated outage'], palette: ['Power user', 'Open the Ctrl + K palette'], coffee: ['Caffeinated', 'Refill the admin\'s coffee'], polyglot: ['Polyglot', 'Switch language'], excuse: ['It\'s DNS', 'Read three excuses'] }
+  });
+  Object.assign(T.he, {
+    'fun.sim': '⚠ הדמיית תקלה', 'fun.ach': '🏆 הישגים {n}/{t}',
+    'sim.steps': ['🚨 התראה: {n} לא זמין', '🔎 אבחון: מנהרת IPsec נפלה, משא ומתן IKE נכשל', '🛠 פעולה: הפעלה מחדש של המנהרה ובדיקת phase 2', '✅ נפתר תוך {s} שניות. המשתמשים לא הרגישו כלום.'],
+    'sess.t': 'החיבור שלכם', 'sess.rows': ['דפדפן', 'מערכת', 'שפה', 'אזור זמן', 'מסך', 'ההשהיה שלכם', 'מחוברים כבר'], 'sess.note': 'שום דבר לא נשמר: הכול נשאר בדפדפן שלכם.', 'sess.ping': 'מדידה',
+    'exc.t': 'התירוץ היומי', 'exc.more': 'עוד אחד',
+    excuses: ['זה ה-DNS. תמיד זה ה-DNS.', 'אצלי במחשב זה עובד.', 'קרן קוסמית הפכה ביט בזיכרון.', 'המתמחה ניתק את הסוויץ׳ כדי להטעין את הטלפון.', 'עדכון Windows בתהליך: 3% — לא לכבות.', 'המטמון. תמיד זה המטמון.', 'תעודת ה-SSL פגה בחצות.', 'מישהו עשה "השב לכולם" ל-3,000 אנשים.', 'השרת הרגיש בודד, אז הוא עשה ריסטארט.', 'הבעיה נמצאת בין הכיסא למקלדת.'],
+    'cof.t': 'רמת הקפה של האדמין', 'cof.btn': '☕ מילוי', 'cof.low': 'רמה קריטית! ביצועים ירודים.', 'cof.ok': 'הכול תקין.',
+    'pal.ph': 'הקלידו פקודה או חלק באתר…', 'pal.empty': 'אין תוצאות',
+    pal: { sup: 'מעבר אל: ניטור', baie: 'מעבר אל: קריירה (ארון)', inc: 'מעבר אל: מקרי בוחן', roles: 'מעבר אל: כישורים', infra: 'מעבר אל: תשתית האתר', term: 'פתיחת הטרמינל', ticket: 'פתיחת קריאה', recap: 'סיכום ב-30 שניות', desk: 'מצב שולחן עבודה', sound: 'הפעלה / השתקה של צליל', sim: 'הדמיית תקלה', cv: 'הורדת קורות חיים', mail: 'העתקת האימייל שלי', ach: 'ההישגים שלי', fr: 'Langue : français', en: 'Language: English', he: 'שפה: עברית', top: 'חזרה למעלה' },
+    'mail.copied': 'האימייל הועתק',
+    'ach.title': 'הישגים', 'ach.unlocked': 'הישג נפתח', 'ach.locked': 'עוד לא נפתח',
+    ach: { recap: ['מגייס ממהר', 'לפתוח את הסיכום ב-30 שניות'], explorer: ['חוקר', 'לבקר בכל החלקים'], root: ['לא root', 'לנסות sudo בטרמינל'], crash: ['מסך כחול', 'להפיל את השרת'], secret: ['חטטן', 'לקרוא את הקובץ הנסתר'], desk: ['שולחן עבודה מרוחק', 'לפתוח את מצב שולחן העבודה'], mine: ['מומחה מוקשים', 'לנצח בשולה המוקשים'], oncall: ['כוננות', 'לפתור תקלה מדומה'], palette: ['Power user', 'לפתוח את Ctrl + K'], coffee: ['מכור לקפה', 'למלא לאדמין קפה'], polyglot: ['רב-לשוני', 'להחליף שפה'], excuse: ['זה ה-DNS', 'לקרוא שלושה תירוצים'] }
+  });
+
+  /* ---------- Notifications ---------- */
+  const toasts = $('#toasts');
+  const toast = (title, text, kind = '') => {
+    const t = document.createElement('div'); t.className = 'toast ' + kind;
+    t.innerHTML = `<b>${title}</b>${text ? `<span>${text}</span>` : ''}`;
+    toasts.appendChild(t); requestAnimationFrame(() => t.classList.add('show'));
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 4200);
+  };
+
+  /* ---------- Succès ---------- */
+  const ACH = ['recap', 'explorer', 'root', 'crash', 'secret', 'desk', 'mine', 'oncall', 'palette', 'coffee', 'polyglot', 'excuse'];
+  let got = new Set(); try { got = new Set(JSON.parse(localStorage.getItem('srv-ach') || '[]')); } catch {}
+  const paintAch = () => document.querySelectorAll('[data-ach-count]').forEach(el => el.textContent = fmt(L()['fun.ach'], { n: got.size, t: ACH.length }));
+  const unlock = id => {
+    if (got.has(id) || !ACH.includes(id)) return;
+    got.add(id); try { localStorage.setItem('srv-ach', JSON.stringify([...got])); } catch {}
+    Sound.ok(); toast('🏆 ' + L()['ach.unlocked'], `<em>${L().ach[id][0]}</em> — ${L().ach[id][1]}`, 'gold'); paintAch();
+  };
+  const modal = $('#modal');
+  const openModal = () => { modal.hidden = false; requestAnimationFrame(() => modal.classList.add('show')); $('#modal-x').focus(); };
+  const closeModal = () => { modal.classList.remove('show'); setTimeout(() => modal.hidden = true, 250); };
+  const showAch = () => {
+    $('#modal-body').innerHTML = `<p class="kicker">srv-samuel-01</p><h2>${L()['ach.title']}</h2><p class="r-role" data-ach-count></p><ul class="ach-list">${ACH.map(id => `<li class="${got.has(id) ? 'on' : ''}"><span>${got.has(id) ? '🏆' : '🔒'}</span><div><b>${L().ach[id][0]}</b><small>${got.has(id) ? L().ach[id][1] : L()['ach.locked'] + ' · ' + L().ach[id][1]}</small></div></li>`).join('')}</ul>`;
+    paintAch(); openModal();
+  };
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('#modal-x')) closeModal(); });
+  document.querySelectorAll('[data-ach]').forEach(b => b.addEventListener('click', showAch));
+
+  // Branchements des succès sur les fonctions existantes
+  document.querySelectorAll('[data-recap]').forEach(b => b.addEventListener('click', () => unlock('recap')));
+  document.querySelectorAll('[data-desk]').forEach(b => b.addEventListener('click', () => unlock('desk')));
+  setInterval(() => { if (bsodOn) unlock('crash'); }, 500);
+  const sudoBase = C.sudo; C.sudo = () => { sudoBase(); unlock('root'); };
+  const catBase = C.cat; C.cat = a => { catBase(a); if (/secret/i.test(a || '')) unlock('secret'); };
+  const deskBase = C.desktop; C.desktop = () => { deskBase(); unlock('desk'); };
+  setInterval(() => { if (mine && mine.over && mine.cells.every(x => x.m || x.o) && !mine.cells.some(x => x.m && x.o)) unlock('mine'); }, 700);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== 'fr') unlock('polyglot'); }));
+  const seen = new Set();
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target.id); if (seen.size >= document.querySelectorAll('main > section').length) unlock('explorer'); } }), { rootMargin: '-40% 0px -40% 0px' });
+  document.querySelectorAll('main > section').forEach(s => sio.observe(s));
+
+  /* ---------- Panne simulée ---------- */
+  let simBusy = false;
+  const simulate = () => {
+    if (simBusy) return; simBusy = true;
+    const sites = nodes.filter(n => n.site), n = sites[Math.random() * sites.length | 0];
+    const line = [...gL.children][links.findIndex(l => l[1] === n.id)];
+    const steps = L()['sim.steps'], t0 = Date.now();
+    if (scrollY > 300) scrollTo('#topologie');
+    n.g.classList.add('down'); if (line) line.classList.add('down'); Sound.error();
+    const log = m => { const li = document.createElement('li'); li.innerHTML = `<time>${new Date().toLocaleTimeString(lang === 'he' ? 'he-IL' : lang)}</time><span class="w">${m}</span>`; ev.prepend(li); while (ev.children.length > 6) ev.lastChild.remove(); };
+    toast(fmt(steps[0], { n: n.t }), '', 'bad'); log(fmt(steps[0], { n: n.t }));
+    setTimeout(() => { toast(steps[1]); log(steps[1]); Sound.key(); }, 1600);
+    setTimeout(() => { toast(steps[2]); log(steps[2]); Sound.key(); }, 3300);
+    setTimeout(() => {
+      n.g.classList.remove('down'); if (line) line.classList.remove('down');
+      const msg = fmt(steps[3], { s: Math.round((Date.now() - t0) / 1000) });
+      toast(msg, '', 'good'); log(msg); simBusy = false; unlock('oncall');
+    }, 5200);
+  };
+  document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', simulate));
+  C['simulate-outage'] = simulate; ALIAS.panne = 'simulate-outage'; ALIAS.outage = 'simulate-outage'; NAMES.push('Simulate-Outage');
+
+  /* ---------- Votre session (rien n'est envoyé) ---------- */
+  const ua = navigator.userAgent;
+  const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '?';
+  const os = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '?';
+  const t0page = Date.now(); let myPing = null;
+  const measurePing = async () => {
+    const times = [];
+    for (let i = 0; i < 4; i++) { const s = performance.now(); try { await fetch('assets/favicon.svg?p=' + Date.now() + i, { method: 'HEAD', cache: 'no-store' }); times.push(performance.now() - s); } catch {} }
+    if (times.length) { times.sort((a, b) => a - b); myPing = Math.round(times[Math.floor(times.length / 2)]); }
+    paintSession();
+  };
+  const paintSession = () => {
+    const r = L()['sess.rows'], secs = Math.round((Date.now() - t0page) / 1000);
+    const vals = [browser, os, navigator.language, Intl.DateTimeFormat().resolvedOptions().timeZone || '?', `${screen.width}×${screen.height}`, myPing != null ? myPing + ' ms' : '…', secs < 60 ? secs + ' s' : Math.floor(secs / 60) + ' min ' + (secs % 60) + ' s'];
+    $('#sess').innerHTML = `<h3><span>${L()['sess.t']}</span> <button type="button" class="mini-btn" id="sess-ping">${L()['sess.ping']}</button></h3><table class="services">${r.map((k, i) => `<tr><td class="lat">${k}</td><td>${vals[i]}</td></tr>`).join('')}</table><p class="live-note">${L()['sess.note']}</p>`;
+    $('#sess-ping').onclick = () => { Sound.key(); measurePing(); };
+  };
+  setInterval(paintSession, 1000); setTimeout(measurePing, 1500);
+
+  /* ---------- Excuse du jour ---------- */
+  let exIdx = Math.floor(Date.now() / 86400000) % 10, exRead = 1;
+  const paintExcuse = () => {
+    $('#excuse').innerHTML = `<h3><span>${L()['exc.t']}</span> <button type="button" class="mini-btn" id="ex-more">${L()['exc.more']}</button></h3><p class="excuse">« ${L().excuses[exIdx]} »</p>`;
+    $('#ex-more').onclick = () => { exIdx = (exIdx + 1 + Math.floor(Math.random() * 8)) % 10; exRead++; Sound.blip(); paintExcuse(); if (exRead >= 3) unlock('excuse'); };
+  };
+  C['get-excuse'] = () => { exIdx = Math.random() * 10 | 0; print('« ' + L().excuses[exIdx] + ' »', 'c'); exRead++; if (exRead >= 3) unlock('excuse'); paintExcuse(); };
+  ALIAS.excuse = 'get-excuse'; NAMES.push('Get-Excuse');
+
+  /* ---------- Café de l'admin ---------- */
+  let coffee = 72;
+  const paintCoffee = () => {
+    $('#coffee').innerHTML = `<h3><span>${L()['cof.t']}</span> <button type="button" class="mini-btn" id="cof-btn">${L()['cof.btn']}</button></h3><div class="cup"><div class="liquid" style="height:${coffee}%"></div><span>${coffee} %</span></div><p class="live-note ${coffee < 20 ? 'warn' : ''}">${coffee < 20 ? L()['cof.low'] : L()['cof.ok']}</p>`;
+    $('#cof-btn').onclick = () => { coffee = 100; Sound.ok(); paintCoffee(); unlock('coffee'); };
+  };
+  setInterval(() => { coffee = Math.max(0, coffee - 1); paintCoffee(); }, 8000);
+
+  /* ---------- Palette Ctrl + K ---------- */
+  const pal = $('#palette'), palIn = $('#pal-in'), palList = $('#pal-list');
+  const mailLink = document.querySelector('a[href^="mailto:"]');
+  let palSel = 0, palItems = [];
+  const PAL = [
+    ['sup', () => scrollTo('#supervision')], ['baie', () => scrollTo('#baie')], ['inc', () => scrollTo('#incidents')], ['roles', () => scrollTo('#roles')], ['infra', () => scrollTo('#infra')],
+    ['term', () => { scrollTo('#terminal'); setTimeout(() => cmd.focus({ preventScroll: true }), 500); }], ['ticket', () => scrollTo('#ticket')], ['recap', () => document.querySelector('[data-recap]').click()],
+    ['desk', () => { openDesk(); unlock('desk'); }], ['sound', () => sndBtn.click()], ['sim', simulate], ['cv', () => C['get-cv']()],
+    ['mail', async () => { try { await navigator.clipboard.writeText(mailLink.href.replace('mailto:', '')); toast('✉ ' + L()['mail.copied']); } catch { mailLink.click(); } }],
+    ['ach', showAch], ['fr', () => applyLang('fr')], ['en', () => { applyLang('en'); unlock('polyglot'); }], ['he', () => { applyLang('he'); unlock('polyglot'); }], ['top', () => scrollTo('#top')]
+  ];
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const paintPal = () => {
+    const q = norm(palIn.value);
+    palItems = PAL.filter(([k]) => norm(L().pal[k]).includes(q));
+    palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+    palList.innerHTML = palItems.length ? palItems.map(([k], i) => `<li class="${i === palSel ? 'sel' : ''}" data-k="${i}">${L().pal[k]}</li>`).join('') : `<li class="none">${L()['pal.empty']}</li>`;
+  };
+  const openPal = () => { pal.hidden = false; palIn.value = ''; palSel = 0; palIn.placeholder = L()['pal.ph']; paintPal(); requestAnimationFrame(() => pal.classList.add('show')); palIn.focus(); unlock('palette'); Sound.blip(); };
+  const closePal = () => { pal.classList.remove('show'); setTimeout(() => pal.hidden = true, 200); };
+  const runPal = i => { const it = palItems[i]; if (!it) return; closePal(); setTimeout(it[1], 120); };
+  palIn.addEventListener('input', () => { palSel = 0; paintPal(); });
+  palIn.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palItems.length - 1, palSel + 1); paintPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(0, palSel - 1); paintPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runPal(palSel); }
+    else if (e.key === 'Escape') closePal();
+  });
+  palList.addEventListener('click', e => { const li = e.target.closest('[data-k]'); if (li) runPal(+li.dataset.k); });
+  pal.addEventListener('click', e => { if (e.target === pal) closePal(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); pal.hidden ? openPal() : closePal(); }
+    else if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+  document.querySelectorAll('[data-pal]').forEach(b => b.addEventListener('click', openPal));
+  C.achievements = showAch; ALIAS['get-achievements'] = 'achievements'; NAMES.push('achievements');
+
+  const renderFun = () => { paintAch(); paintSession(); paintExcuse(); paintCoffee(); if (!pal.hidden) paintPal(); };
+
+  /* =====================================================
      Changement de langue
      ===================================================== */
   const applyLang = (l, first) => {
@@ -1090,7 +1841,7 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
     document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
     svg.setAttribute('aria-label', L()['topo.aria']);
     nodes.forEach(n => { n.sub.textContent = L().nodes[n.k][0]; n.g.setAttribute('aria-label', n.t + ' — ' + L().nodes[n.k][1]); });
-    renderServices(); renderJobs(); renderRoles(); renderChips(); renderTicket(); paintSnd();
+    renderServices(); renderJobs(); renderRoles(); renderChips(); renderTicket(); paintSnd(); renderExtras(); renderFun();
     ev.innerHTML = ''; ei = 0; for (let i = 0; i < 4; i++) pushEvt();
     resetTerminal();
     document.querySelectorAll('[data-count]').forEach(el => { if (counted.has(el)) el.textContent = (+el.dataset.count).toLocaleString(l === 'he' ? 'he-IL' : l); });
