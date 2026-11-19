@@ -1,463 +1,1112 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
-    <meta name="description" content="Portfolio de Samuel Bentouza, administrateur système spécialisé en infrastructure Windows, Microsoft 365, automatisation et cybersécurité.">
-    <link rel="canonical" href="https://myportfolio-147.pages.dev/">
-    <meta property="og:title" content="Samuel Bentouza | Administrateur Système">
-    <meta property="og:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://myportfolio-147.pages.dev/">
-    <meta property="og:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Samuel Bentouza | Administrateur Système">
-    <meta name="twitter:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
-    <meta name="twitter:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
-    <title>Samuel Bentouza | Administrateur Système</title>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=20261011-1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>srv-samuel-01 · Samuel Bentouza — Administrateur Système</title>
+<meta name="description" content="Samuel Bentouza, administrateur système : Windows Server, Active Directory, Microsoft 365, FortiGate, VMware. Portfolio interactif façon salle serveur.">
+<meta name="theme-color" content="#070a10">
+<link rel="canonical" href="https://myportfolio-147.pages.dev/">
+<meta property="og:title" content="Samuel Bentouza — Administrateur Système">
+<meta property="og:description" content="Portfolio interactif façon salle serveur : carte réseau, supervision, baie, terminal PowerShell.">
+<meta property="og:url" content="https://myportfolio-147.pages.dev/">
+<meta property="og:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Heebo:wght@400;500;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070a10; --bg2: #0c111a; --panel: #111826; --panel2: #162032;
+  --line: rgba(160, 190, 230, .14); --text: #e8edf5; --muted: #8d9bb0;
+  --amber: #ffb547; --cyan: #4cc9f0; --coral: #ff6b4a; --violet: #9b8cff;
+  --ink: #120f0a;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --sans: 'Bricolage Grotesque', 'Heebo', system-ui, sans-serif;
+  --display: 'Big Shoulders Display', 'Heebo', Impact, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px; background-position: -1px -1px;
+  overflow-x: hidden;
+}
+body::before { /* vignette */
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 50% 0%, transparent 30%, var(--bg) 85%);
+}
+a { color: inherit; }
+.wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; position: relative; z-index: 1; }
+.mono { font-family: var(--mono); }
+section { padding: 110px 0 40px; position: relative; }
+.kicker { font: 500 .78rem var(--mono); color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kicker::before { content: ''; width: 8px; height: 8px; background: var(--amber); }
+h2.title { font: 900 clamp(2.6rem, 6.5vw, 4.8rem)/.92 var(--display); text-transform: uppercase; margin-bottom: 14px; }
+.intro { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 6px; font: 700 .95rem var(--sans); text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; transition: .2s; }
+.btn:hover { border-color: var(--amber); }
+.btn.primary { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.btn.primary:hover { background: #fff; border-color: #fff; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* ---------- Écran de démarrage ---------- */
+#boot {
+  position: fixed; inset: 0; z-index: 100; background: #04060a; color: #c9d4e3;
+  font: 400 clamp(.72rem, 2.6vw, .9rem)/1.65 var(--mono); padding: 28px; overflow: hidden;
+  transition: opacity .5s ease;
+}
+#boot.out { opacity: 0; pointer-events: none; }
+#boot .ok { color: var(--cyan); } #boot .warn { color: var(--amber); }
+#boot .skip { position: absolute; bottom: 20px; right: 24px; color: var(--muted); font-size: .8rem; }
+
+/* ---------- Barre du haut ---------- */
+header {
+  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
+  background: rgba(7, 10, 16, .82); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; gap: 22px; height: 62px; }
+.host { font: 700 .95rem var(--mono); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.host .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.uptime { font: 400 .75rem var(--mono); color: var(--muted); }
+nav { margin-inline-start: auto; display: flex; gap: 4px; }
+nav a { font: 500 .82rem var(--mono); color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 5px; }
+nav a:hover, nav a.on { color: var(--text); background: var(--panel); }
+.classic { font: 600 .8rem var(--sans); color: var(--amber); text-decoration: none; white-space: nowrap; }
+@media (max-width: 980px) { nav { display: none; } .classic { margin-inline-start: auto; } .uptime { display: none; } }
+
+/* ---------- Hero + topologie ---------- */
+.hero { padding-top: 60px; min-height: calc(100vh - 62px); display: flex; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; }
+.hello { font: 500 .85rem var(--mono); color: var(--cyan); margin-bottom: 14px; }
+.hello b { color: var(--amber); font-weight: 500; }
+.name { font: 900 clamp(4rem, 10vw, 7.6rem)/.86 var(--display); text-transform: uppercase; }
+.name span { display: block; color: transparent; -webkit-text-stroke: 2px var(--amber); }
+.name .n1 { color: var(--text); -webkit-text-stroke: 0; }
+.role { font: 700 1.15rem var(--sans); margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
+.role::before { content: ''; width: 10px; height: 10px; background: var(--amber); }
+.pitch { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin-bottom: 26px; }
+.pitch strong { color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.badges span { font: 500 .74rem var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 5px 9px; border-radius: 4px; background: rgba(17, 24, 38, .6); }
+
+.topo { position: relative; }
+.topo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.topo .link { stroke: rgba(160, 190, 230, .28); stroke-width: 1.4; fill: none; }
+.topo .link.vpn { stroke: var(--violet); stroke-dasharray: 5 6; animation: dash 1.2s linear infinite; opacity: .7; }
+@keyframes dash { to { stroke-dashoffset: -22; } }
+.topo .node { cursor: pointer; }
+.topo .node rect { fill: var(--panel); stroke: rgba(160, 190, 230, .3); stroke-width: 1.2; transition: .2s; }
+.topo .node:hover rect, .topo .node:focus rect { stroke: var(--amber); fill: var(--panel2); }
+.topo .node text { fill: var(--text); font: 700 13px var(--mono); }
+.topo .node .sub { fill: var(--muted); font: 400 10px var(--mono); }
+.topo .node .led { fill: var(--cyan); animation: pulse 1.6s infinite; }
+.topo .core rect { fill: var(--amber); stroke: var(--amber); }
+.topo .core text { fill: var(--ink); }
+.topo .core .sub { fill: rgba(18, 15, 10, .7); }
+.topo .site rect { fill: var(--bg2); }
+.topo .packet { filter: drop-shadow(0 0 4px currentColor); }
+.topo-legend { display: flex; gap: 16px; flex-wrap: wrap; font: 400 .72rem var(--mono); color: var(--muted); margin-top: 10px; justify-content: center; }
+.topo-legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-inline-end: 6px; background: rgba(160, 190, 230, .4); }
+.topo-legend i.v { background: var(--violet); }
+.topo-tip { position: absolute; top: 0; left: 0; pointer-events: none; font: 400 .72rem var(--mono); background: var(--bg); border: 1px solid var(--amber); padding: 5px 8px; border-radius: 4px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { min-height: 0; } }
+
+/* ---------- Supervision ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; position: relative; overflow: hidden; }
+.kpi .lab { font: 500 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi .val { font: 900 clamp(2.4rem, 5vw, 3.4rem)/1 var(--display); margin: 10px 0 6px; }
+.kpi .val small { font-size: .5em; color: var(--muted); }
+.kpi .det { font-size: .86rem; color: var(--muted); }
+.kpi .state { position: absolute; top: 16px; right: 16px; font: 700 .66rem var(--mono); color: var(--cyan); border: 1px solid rgba(76, 201, 240, .4); padding: 2px 7px; border-radius: 99px; }
+.kpi.alert .state { color: var(--amber); border-color: rgba(255, 181, 71, .45); }
+.kpi canvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46px; opacity: .55; }
+.noc-row { display: grid; grid-template-columns: 1.3fr .7fr; gap: 14px; margin-top: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.panel h3 { font: 700 .85rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.panel h3 em { font-style: normal; color: var(--cyan); text-transform: none; }
+.services { width: 100%; border-collapse: collapse; font: 400 .84rem var(--mono); }
+.services th { text-align: start; color: var(--muted); font-weight: 500; font-size: .72rem; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.services td { padding: 9px 8px; border-bottom: 1px solid rgba(160, 190, 230, .07); }
+.services tr:hover td { background: rgba(255, 181, 71, .05); }
+.services a { color: var(--text); text-decoration: none; font-weight: 700; }
+.services a:hover { color: var(--amber); }
+.st { font-weight: 700; font-size: .72rem; }
+.st.up { color: var(--cyan); } .st.dev { color: var(--amber); }
+.st::before { content: '●'; margin-inline-end: 6px; }
+.lat { color: var(--muted); }
+#traffic { width: 100%; height: 170px; display: block; }
+.events { list-style: none; font: 400 .8rem/1.5 var(--mono); max-height: 230px; overflow: hidden; }
+.events li { padding: 7px 0; border-bottom: 1px solid rgba(160, 190, 230, .07); display: grid; grid-template-columns: auto 1fr; gap: 10px; animation: fadein .5s ease; }
+.events time { color: var(--muted); }
+.events .i { color: var(--cyan); } .events .w { color: var(--amber); }
+@keyframes fadein { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 980px) { .kpis { grid-template-columns: repeat(2, 1fr); } .noc-row { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } .services .hide-s { display: none; } }
+
+/* ---------- Baie (parcours) ---------- */
+.rack-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.rack-scene { perspective: 1400px; position: sticky; top: 90px; }
+.rack {
+  background: linear-gradient(#1a2333, #0d131e); border: 1px solid #2a364a; border-radius: 10px;
+  padding: 16px 22px; transform: rotateY(14deg) rotateX(4deg); transform-style: preserve-3d;
+  box-shadow: -30px 30px 60px rgba(0, 0, 0, .5), inset 0 0 0 6px #0a0f17;
+  transition: transform .6s ease;
+}
+.rack:hover { transform: rotateY(4deg) rotateX(2deg); }
+.rack-top { display: flex; justify-content: space-between; font: 500 .7rem var(--mono); color: var(--muted); margin-bottom: 10px; }
+.unit {
+  height: 46px; margin: 6px 0; border-radius: 4px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: linear-gradient(#202b3d, #172131); border: 1px solid #2d3a50; cursor: pointer;
+  font: 500 .78rem var(--mono); color: var(--muted); position: relative; transition: .35s ease;
+}
+.unit .ears { width: 6px; height: 26px; border-inline: 2px solid #33415a; }
+.unit .leds { display: flex; gap: 5px; }
+.unit .leds i { width: 6px; height: 6px; border-radius: 50%; background: #334058; }
+.unit .grill { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px); border-radius: 2px; opacity: .8; }
+.unit b { color: var(--text); white-space: nowrap; }
+.unit.small { height: 30px; }
+.unit.on { border-color: var(--amber); transform: translateZ(28px) translateX(-10px); color: var(--text); background: linear-gradient(#2a3850, #1d293d); }
+.unit.on .leds i:nth-child(1) { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: pulse .8s infinite; }
+.unit.on .leds i:nth-child(2) { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: pulse 1.3s infinite; }
+.unit.lit .leds i:nth-child(1) { background: var(--cyan); }
+.unit.blank { cursor: default; opacity: .5; }
+.jobs { display: flex; flex-direction: column; gap: 22px; }
+.job { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; opacity: .45; transition: .4s ease; scroll-margin-top: 120px; }
+.job.on { opacity: 1; border-color: rgba(255, 181, 71, .5); box-shadow: 0 0 0 1px rgba(255, 181, 71, .15), 0 20px 40px rgba(0, 0, 0, .3); }
+.job .u { font: 500 .72rem var(--mono); color: var(--amber); }
+.job h3 { font: 800 1.9rem/1.05 var(--display); text-transform: uppercase; margin: 6px 0 4px; }
+.job .org { color: var(--cyan); font: 500 .85rem var(--mono); margin-bottom: 12px; }
+.job .scope { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.job .scope span { font: 700 .72rem var(--mono); background: rgba(255, 181, 71, .1); color: var(--amber); padding: 4px 8px; border-radius: 4px; }
+.job ul { list-style: none; display: grid; gap: 8px; }
+.job li { padding-inline-start: 18px; position: relative; color: #c5cfdd; font-size: .95rem; }
+.job li::before { content: '›'; position: absolute; inset-inline-start: 0; color: var(--amber); font-weight: 700; }
+.job .win { margin-top: 12px; padding: 10px 12px; border-inline-start: 3px solid var(--cyan); background: rgba(76, 201, 240, .07); font-size: .92rem; }
+@media (max-width: 900px) {
+  .rack-zone { grid-template-columns: 1fr; }
+  .rack-scene { display: none; }
+  /* Sur mobile, chaque carte devient la façade d'un serveur */
+  .job { border-top: 0; padding-top: 0; overflow: hidden; }
+  .job::before {
+    content: ''; display: block; height: 22px; margin: 0 -22px 16px;
+    background: radial-gradient(circle at 18px 50%, #334058 3px, transparent 4px), radial-gradient(circle at 30px 50%, #334058 3px, transparent 4px),
+      repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px) 46px 6px / calc(100% - 60px) 10px no-repeat, linear-gradient(#202b3d, #172131);
+    border-bottom: 1px solid #2d3a50;
+  }
+  .job.on::before {
+    background: radial-gradient(circle at 18px 50%, #4cc9f0 3px, transparent 4px), radial-gradient(circle at 30px 50%, #ffb547 3px, transparent 4px),
+      repeating-linear-gradient(90deg, #0d131d 0 3px, transparent 3px 7px) 46px 6px / calc(100% - 60px) 10px no-repeat, linear-gradient(#2a3850, #1d293d);
+  }
+}
+
+/* ---------- Rôles et fonctionnalités ---------- */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.role-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.role-box h3 { font: 700 1rem var(--sans); margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+.role-box h3 .ico { font: 700 .8rem var(--mono); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: rgba(255, 181, 71, .12); color: var(--amber); }
+.feat { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font: 400 .84rem var(--mono); }
+.feat .cb { width: 16px; height: 16px; border: 1px solid #3a4862; border-radius: 3px; display: grid; place-items: center; font-size: 11px; color: var(--ink); transition: .2s; }
+.feat .pg { width: 56px; height: 4px; background: #1f2a3c; border-radius: 2px; overflow: hidden; }
+.feat .pg b { display: block; height: 100%; width: 0; background: var(--cyan); transition: width .5s ease; }
+.feat.done .cb { background: var(--amber); border-color: var(--amber); }
+.feat.done .cb::after { content: '✓'; font-weight: 700; }
+.feat.done .pg b { width: 100%; }
+.feat.perso { color: var(--muted); }
+.certs { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.cert { border: 1px dashed #33415a; border-radius: 6px; padding: 12px 14px; font: 400 .82rem var(--mono); }
+.cert b { display: block; font: 700 .95rem var(--sans); margin-bottom: 2px; }
+.cert.prep { border-color: var(--amber); color: var(--amber); }
+.langs { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; font: 400 .82rem var(--mono); color: var(--muted); }
+.langs span { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; }
+.langs b { color: var(--text); }
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr; } }
+
+/* ---------- Terminal ---------- */
+.term { background: #05070b; border: 1px solid #263248; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.term-top { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #0e1420; border-bottom: 1px solid #1d2638; font: 500 .75rem var(--mono); color: var(--muted); }
+.term-top i { width: 11px; height: 11px; border-radius: 50%; background: var(--coral); }
+.term-top i:nth-child(2) { background: var(--amber); } .term-top i:nth-child(3) { background: var(--violet); }
+.term-top span { margin-inline-start: 8px; }
+#out { height: 380px; overflow-y: auto; padding: 16px 18px; font: 400 .86rem/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; }
+#out .ps { color: var(--amber); } #out .c { color: var(--cyan); } #out .m { color: var(--muted); } #out .e { color: var(--coral); }
+#out a { color: var(--cyan); }
+.prompt-line { display: flex; gap: 8px; align-items: center; padding: 10px 18px 14px; border-top: 1px solid #141c2a; font: 400 .9rem var(--mono); }
+.prompt-line label { color: var(--amber); white-space: nowrap; text-transform: none; font: inherit; display: inline; }
+#cmd { flex: 1; background: none; border: 0; color: var(--text); font: inherit; outline: none; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips button { font: 500 .78rem var(--mono); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.chips button:hover { border-color: var(--amber); color: var(--amber); }
+
+/* ---------- Ticket ---------- */
+.ticket { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: start; }
+.ticket-info p { color: var(--muted); margin-bottom: 18px; }
+.ticket-info a.contact { display: flex; gap: 10px; align-items: center; font: 500 .9rem var(--mono); text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ticket-info a.contact:hover { color: var(--amber); }
+form.panel { display: grid; gap: 14px; }
+form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form label { display: grid; gap: 6px; font: 500 .75rem var(--mono); color: var(--muted); text-transform: uppercase; }
+form input, form textarea, form select { background: var(--bg2); border: 1px solid var(--line); border-radius: 5px; padding: 11px 12px; color: var(--text); font: 400 .95rem var(--sans); }
+form input:focus, form textarea:focus, form select:focus { border-color: var(--amber); outline: none; }
+.tid { font: 500 .8rem var(--mono); color: var(--amber); }
+#form-status { font: 500 .85rem var(--mono); min-height: 1.2em; }
+@media (max-width: 800px) { .ticket, form .row { grid-template-columns: 1fr; } }
+
+footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 26px 0 40px; font: 400 .78rem var(--mono); color: var(--muted); position: relative; z-index: 1; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  #boot { display: none; }
+}
+
+/* ---------- Langues + son ---------- */
+.tools { display: flex; align-items: center; gap: 6px; }
+.lang button, .snd {
+  font: 700 .72rem var(--mono); background: transparent; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 4px; height: 30px; min-width: 34px; padding: 0 7px; cursor: pointer;
+}
+.lang { display: flex; gap: 4px; }
+.lang button.on { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.snd.on { color: var(--amber); border-color: var(--amber); }
+.lang button:hover, .snd:hover { border-color: var(--amber); }
+@media (max-width: 980px) { .classic { margin-inline-start: auto; } }
+@media (max-width: 520px) { .classic { display: none; } .tools { margin-inline-start: auto; } }
+
+/* ---------- RTL (hébreu) ---------- */
+[dir="rtl"] .kicker, [dir="rtl"] .kpi .lab, [dir="rtl"] .panel h3 { letter-spacing: 0; }
+[dir="rtl"] .kpi .state { right: auto; left: 16px; }
+[dir="rtl"] .rack { transform: rotateY(-14deg) rotateX(4deg); }
+[dir="rtl"] .rack:hover { transform: rotateY(-4deg) rotateX(2deg); }
+[dir="rtl"] .unit.on { transform: translateZ(28px) translateX(10px); }
+[dir="rtl"] .job li::before { content: '‹'; }
+[dir="rtl"] .job .win { border-inline-start-width: 3px; }
+.term { direction: ltr; }
+#out > div { unicode-bidi: plaintext; text-align: start; }
+[dir="rtl"] .hello, [dir="rtl"] .host, [dir="rtl"] .tid { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .name { letter-spacing: 0; }
+.topo svg { direction: ltr; }
+
+/* ---------- Écran bleu ---------- */
+#bsod {
+  position: fixed; inset: 0; z-index: 200; background: #0b5cad; color: #fff;
+  display: none; padding: clamp(28px, 9vw, 120px); font-family: 'Segoe UI', var(--sans);
+  cursor: none;
+}
+#bsod.show { display: block; }
+#bsod .sad { font-size: clamp(5rem, 14vw, 10rem); line-height: 1; margin-bottom: 30px; font-weight: 300; }
+#bsod p { font-size: clamp(1.1rem, 2.6vw, 1.7rem); max-width: 900px; margin-bottom: 26px; line-height: 1.35; }
+#bsod .pct { font-size: clamp(1.1rem, 2.6vw, 1.7rem); margin-bottom: 40px; }
+#bsod .foot { display: flex; gap: 22px; align-items: center; font-size: clamp(.8rem, 1.6vw, 1rem); line-height: 1.5; }
+#bsod .qr { width: 96px; height: 96px; flex: none; background:
+  conic-gradient(from 90deg at 30% 30%, #fff 25%, transparent 0) 0 0 / 24px 24px,
+  repeating-linear-gradient(45deg, #fff 0 4px, transparent 4px 9px); border: 8px solid #fff; }
+#bsod code { font-family: inherit; font-weight: 600; }
+[dir="rtl"] #bsod { direction: rtl; }
+</style>
 </head>
 <body>
-    <a class="skip-link" href="#main-content" data-i18n="ui.skip">Aller au contenu</a>
 
-    <header id="header">
-        <nav class="navbar container" aria-label="Navigation principale" data-i18n-aria-label="ui.mainNav">
-            <a href="#hero" class="logo" aria-label="Accueil" data-i18n-aria-label="ui.home"><span data-i18n="brand.name" style="color: inherit;">Samuel Bentouza</span><span>.</span></a>
+<!-- ===== Démarrage du serveur ===== -->
+<div id="boot" aria-hidden="true"><div id="boot-lines"></div><div class="skip" data-i="boot.skip"></div></div>
 
-            <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" data-i18n-aria-label="ui.openMenu">
-                <span></span><span></span><span></span>
-            </button>
+<!-- ===== Écran bleu (easter egg) ===== -->
+<div id="bsod" role="alertdialog" aria-live="assertive">
+  <div class="sad">:(</div>
+  <p data-i="bsod.msg"></p>
+  <div class="pct"><span id="bsod-pct">0</span><span data-i="bsod.pct"></span></div>
+  <div class="foot"><div class="qr"></div><div><span data-i="bsod.more"></span><br><span data-i="bsod.code"></span> <code>PORTFOLIO_TOO_GOOD_TO_SHUTDOWN</code></div></div>
+</div>
 
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#hero" class="nav-link" data-i18n="nav.home">Accueil</a></li>
-                <li><a href="#about" class="nav-link" data-i18n="nav.about">À propos</a></li>
-                <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Expérience</a></li>
-                <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
-                <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a></li>
-                <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contact</a></li>
-            </ul>
+<header>
+  <div class="wrap bar">
+    <a class="host" href="#top"><span class="dot"></span>srv-samuel-01</a>
+    <span class="uptime" data-i="uptime"></span>
+    <nav aria-label="Sections">
+      <a href="#topologie" data-i="nav.topo"></a><a href="#supervision" data-i="nav.sup"></a><a href="#baie" data-i="nav.rack"></a>
+      <a href="#roles" data-i="nav.roles"></a><a href="#terminal" data-i="nav.term"></a><a href="#ticket" data-i="nav.ticket"></a>
+    </nav>
+    <a class="classic" href="classique" data-i="classic"></a>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="he">עב</button>
+      </div>
+      <button type="button" class="snd" id="snd" aria-pressed="false">🔇</button>
+    </div>
+  </div>
+</header>
 
-            <div class="controls-wrapper">
-                <div class="lang-switcher" aria-label="Choix de la langue" data-i18n-aria-label="ui.languageChoice">
-                    <button class="lang-btn active" data-lang="fr">FR</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                    <button class="lang-btn" data-lang="he">עב</button>
-                </div>
-                <div class="lang-dropdown">
-                    <button class="lang-toggle" id="lang-toggle" aria-label="Choisir la langue" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="ui.chooseLanguage">
-                        <i class="fas fa-globe" aria-hidden="true"></i>
-                    </button>
-                    <div class="lang-menu" id="lang-menu">
-                        <button class="lang-btn active" data-lang="fr">FR</button>
-                        <button class="lang-btn" data-lang="en">EN</button>
-                        <button class="lang-btn" data-lang="he">עב</button>
-                    </div>
-                </div>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" data-i18n-aria-label="ui.changeTheme">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main id="main-content">
-        <section id="hero" class="hero section">
-            <canvas class="fx-particles" aria-hidden="true"></canvas>
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="eyebrow" data-i18n="hero.subtitle">Bonjour, je suis Samuel Bentouza</p>
-                    <h1 data-i18n="hero.title">Administrateur Système</h1>
-                    <p class="hero-role" data-i18n="hero.role">Infrastructure • Windows • Microsoft 365 • Sécurité</p>
-                    <p class="hero-bio" data-i18n="hero.bio">J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.</p>
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">Voir mes projets</a>
-                        <div class="cv-dropdown">
-                            <button type="button" class="btn btn-secondary cv-toggle" id="cv-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="cv-menu" data-i18n="hero.cv">Télécharger mon CV</button>
-                            <div class="cv-menu" id="cv-menu" role="menu" hidden>
-                                <a href="assets/shmuelbentouza.pdf" download role="menuitem"><i class="fas fa-file-pdf"></i> <span data-i18n="hero.cvPdf">CV en PDF</span></a>
-                                <a href="assets/shmuelbentouza.docx" download role="menuitem"><i class="fas fa-file-word"></i> <span data-i18n="hero.cvWord">CV en Word</span></a>
-                            </div>
-                        </div>
-                        <a href="https://skytrace-83z.pages.dev/" class="text-link skytrace-hero-link" target="_blank" rel="noopener noreferrer" data-i18n="hero.skytraceLive">Voir SkyTrace en direct</a>
-                        <a href="#contact" class="text-link" data-i18n="hero.contact">Me contacter <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                    <ul class="hero-highlights" aria-label="Points clés" data-i18n-aria-label="ui.keyPoints">
-                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point1">Support et administration N2/N3</span></li>
-                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point2">Environnements multi-sites</span></li>
-                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point3">Automatisation PowerShell et Bash</span></li>
-                    </ul>
-                </div>
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="terminal-card">
-                        <div class="terminal-top"><span></span><span></span><span></span></div>
-                        <div class="terminal-body">
-                            <p><span class="prompt">PS&gt;</span> Get-ITProfile</p>
-                            <p class="output">Role        : System Administrator</p>
-                            <p class="output">Focus       : Infrastructure & Security</p>
-                            <p class="output">Automation  : PowerShell / Bash</p>
-                            <p class="output">Cloud       : Microsoft 365 / Azure</p>
-                            <p><span class="prompt">PS&gt;</span> <span class="cursor">_</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section section-alt">
-            <div class="container narrow">
-                <p class="section-kicker" data-i18n="about.kicker">Profil</p>
-                <h2 class="section-title" data-i18n="about.title">À propos</h2>
-                <div class="about-grid">
-                    <div>
-                        <p class="lead" data-i18n="about.lead">Administrateur système expérimenté, spécialisé dans les infrastructures Windows, Microsoft 365 et les environnements de production.</p>
-                        <p data-i18n="about.p1">Je travaille sur l'administration de Windows Server, Active Directory, GPO, DNS, la virtualisation, la sauvegarde, la supervision et la résolution d'incidents.</p>
-                        <p data-i18n="about.p2">Mon objectif est de rendre les systèmes plus fiables, plus sûrs et plus simples à exploiter grâce aux bonnes pratiques et à l'automatisation.</p>
-                    </div>
-                    <div class="value-card">
-                        <h3 data-i18n="about.valueTitle">Ce que j'apporte</h3>
-                        <ul>
-                            <li><i class="fas fa-shield-halved"></i><span data-i18n="about.value1">Stabilité et sécurité des services</span></li>
-                            <li><i class="fas fa-screwdriver-wrench"></i><span data-i18n="about.value2">Diagnostic méthodique et résolution d'incidents</span></li>
-                            <li><i class="fas fa-gears"></i><span data-i18n="about.value3">Automatisation des tâches récurrentes</span></li>
-                            <li><i class="fas fa-people-group"></i><span data-i18n="about.value4">Collaboration avec les équipes réseau, sécurité et support</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="stats-row" aria-label="Chiffres clés" data-i18n-aria-label="stats.label">
-                    <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stats.years">Années d'expérience</span></div>
-                    <div class="stat"><strong data-count="3000" data-suffix="+">3 000+</strong><span data-i18n="stats.workstations">Postes remplacés</span></div>
-                    <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span data-i18n="stats.users">Utilisateurs d'un site déployé</span></div>
-                </div>
-        </section>
-
-        <section id="experience" class="section">
-            <div class="container">
-                <p class="section-kicker" data-i18n="experience.kicker">Parcours</p>
-                <h2 class="section-title" data-i18n="experience.title">Expérience professionnelle</h2>
-                <div class="timeline anim-timeline">
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-card">
-                            <div class="timeline-head">
-                                <div><h3 data-i18n="experience.one.title">Administrateur Système | Infrastructure & Sécurité</h3><p data-i18n="experience.one.company">ONE Technologies · pour Alon Blue Square · Israël</p></div>
-                                <span data-i18n="experience.one.date">Avril 2025 — Présent</span>
-                            </div>
-                            <ul>
-                                <li data-i18n="experience.one.p1">Administration de Windows Server, Active Directory, DNS et GPO pour des infrastructures clients multi-sites.</li>
-                                <li data-i18n="experience.one.p2">Gestion Microsoft 365, Exchange Online, utilisateurs, permissions et sécurité.</li>
-                                <li data-i18n="experience.one.p3">Support N2/N3, sauvegarde, virtualisation, supervision et participation aux projets d'infrastructure.</li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-card">
-                            <div class="timeline-head">
-                                <div><h3 data-i18n="experience.ness.title">Ingénieur Système</h3><p data-i18n="experience.ness.company">Ness Technologies · pour l’Israel Airports Authority (aéroport Ben Gourion)</p></div>
-                                <span>2022 — 2024</span>
-                            </div>
-                            <ul>
-                                <li data-i18n="experience.ness.p1">Gestion et migration de postes Windows via SCCM dans un environnement à grande échelle.</li>
-                                <li data-i18n="experience.ness.p2">Support N2/N3, Active Directory, DNS, GPO et VMware Horizon/VDI.</li>
-                                <li data-i18n="experience.ness.p3">Création de scripts PowerShell et Bash pour automatiser les opérations.</li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-card">
-                            <div class="timeline-head">
-                                <div><h3 data-i18n="experience.mamram.title">Technicien Réseau & Gestionnaire Réseau</h3><p data-i18n="experience.mamram.company">Unité MAMRAM · Armée de Défense d'Israël</p></div>
-                                <span>2015 — 2021</span>
-                            </div>
-                            <ul>
-                                <li data-i18n="experience.mamram.p1">Administration des utilisateurs, postes, serveurs et équipements réseau.</li>
-                                <li data-i18n="experience.mamram.p2">Maintenance d'environnements sensibles selon des procédures de sécurité strictes.</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section section-alt">
-            <div class="container">
-                <p class="section-kicker" data-i18n="skills.kicker">Expertise</p>
-                <h2 class="section-title" data-i18n="skills.title">Compétences techniques</h2>
-                <div class="skills-grid">
-                    <article class="skill-card anim-card"><i class="fas fa-server"></i><h3 data-i18n="skills.systems">Systèmes</h3><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>DNS / DHCP</span><span>Linux</span></div></article>
-                    <article class="skill-card anim-card"><i class="fas fa-cloud"></i><h3 data-i18n="skills.cloud">Cloud & Microsoft 365</h3><div class="tags"><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Azure</span><span>Intune</span></div></article>
-                    <article class="skill-card anim-card"><i class="fas fa-shield-halved"></i><h3 data-i18n="skills.security">Sécurité</h3><div class="tags"><span>FortiGate</span><span>VPN / IPsec</span><span>Hardening</span><span>Segmentation</span><span>Sophos</span></div></article>
-                    <article class="skill-card anim-card"><i class="fas fa-layer-group"></i><h3 data-i18n="skills.virtualization">Virtualisation & sauvegarde</h3><div class="tags"><span>VMware</span><span>Hyper-V</span><span>Horizon VDI</span><span>Veeam</span><span>Acronis</span></div></article>
-                    <article class="skill-card anim-card"><i class="fas fa-code"></i><h3 data-i18n="skills.automation">Automatisation</h3><div class="tags"><span>PowerShell</span><span>Bash</span><span>Python</span><span>Git / GitHub</span><span>APIs</span></div></article>
-                    <article class="skill-card anim-card"><i class="fas fa-infinity"></i><h3 data-i18n="skills.devops">DevOps & Web</h3><div class="tags"><span>Docker</span><span>CI/CD</span><span>HTML / CSS / JS</span><span>React</span><span>Cloudflare Pages</span></div></article>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section">
-            <div class="container">
-                <p class="section-kicker" data-i18n="projects.kicker">Réalisations</p>
-                <h2 class="section-title" data-i18n="projects.title">Projets & applications</h2>
-                <p class="section-intro" data-i18n="projects.intro">Une sélection de projets fonctionnels mêlant cybersécurité, administration système et développement web.</p>
-
-                <div class="project-filters" role="group" aria-label="Filtrer les projets" data-i18n-aria-label="ui.filterProjects">
-                    <button class="filter-btn active" data-filter="all" data-i18n="projects.filters.all">Tous</button>
-                    <button class="filter-btn" data-filter="security" data-i18n="projects.filters.security">Cybersécurité</button>
-                    <button class="filter-btn" data-filter="web" data-i18n="projects.filters.web">Applications web</button>
-                    <button class="filter-btn" data-filter="system" data-i18n="projects.filters.system">Système</button>
-                </div>
-
-                <div class="projects-grid">
-                    <article class="project-card anim-card" data-category="system">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/powershell-automation.webp?v=20261008-5" alt="Illustration du projet Automatisation PowerShell" width="558" height="320" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Automation</span></div>
-                    <h3 data-i18n="projects.powershell.title">Automatisation PowerShell</h3>
-                    <p data-i18n="projects.powershell.desc">Scripts d'automatisation pour la gestion des utilisateurs, les rapports, la maintenance et les opérations Microsoft 365.</p>
-                    <div class="project-tags"><span>PowerShell</span><span>Active Directory</span><span>Microsoft 365</span></div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="system security">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/infrastructure-lab.webp?v=20261008-5" alt="Illustration du laboratoire Infrastructure IT" width="554" height="326" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Lab</span></div>
-                    <h3 data-i18n="projects.lab.title">Laboratoire Infrastructure IT</h3>
-                    <p data-i18n="projects.lab.desc">Environnement d'entreprise simulé avec Active Directory, DNS, DHCP, serveurs de fichiers, GPO et scénarios de sécurisation.</p>
-                    <div class="project-tags"><span>Windows Server</span><span>AD</span><span>DNS / DHCP</span><span>GPO</span></div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card featured" data-category="security web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/it-security-assistant.webp?v=20261008-5" alt="Illustration de IT Security Assistant" width="551" height="333" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.security.category">Cybersécurité</span><span>React · TypeScript</span></div>
-                    <h3>IT Security Assistant</h3>
-                    <p data-i18n="projects.security.desc">Suite d'outils pour analyser des URL, e-mails, domaines, adresses IP, certificats SSL, en-têtes HTTP, hash, mots de passe et QR codes.</p>
-                    <div class="project-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Supabase</span></div>
-                    <div class="project-links">
-                    <a href="https://it-security-assistant-v2.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="system web">
-                      <div class="project-visual project-image-visual"><img src="assets/projects/agent.webp?v=20261018" alt="Capture de l’interface Agent Dashboard" width="1536" height="1024" loading="lazy" decoding="async"></div>
-                      <div class="project-info">
-                        <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Electron · Git</span></div>
-                        <h3>Agent Dashboard</h3>
-                        <p data-i18n="projects.agentdashboard.desc">Tableau de bord local pour suivre et piloter des agents de développement, avec isolation des exécutions et validations de sécurité en cours.</p>
-                        <div class="project-tags"><span>Electron</span><span>Windows</span><span>Git</span><span>Tests</span></div>
-                        <div class="project-links"><a href="https://github.com/shimon3/agent-dashboard" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.source">Code source</span></a></div>
-                      </div>
-                    </article>
-                    <article class="project-card anim-card" data-category="system security web">
-                      <div class="project-visual project-image-visual"><img src="assets/projects/service.webp?v=20261018" alt="Illustration du projet ServicePulse" width="1672" height="941" loading="lazy" decoding="async"></div>
-                      <div class="project-info">
-                        <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>GitHub · Vercel</span></div>
-                        <h3>ServicePulse</h3>
-                        <p data-i18n="projects.servicepulse.desc">Projet en développement : inventaire privé des dépôts, domaines et déploiements, avec accès administrateur unique.</p>
-                        <div class="project-tags"><span>GitHub API</span><span>Vercel</span><span>Monitoring</span></div>
-                        <div class="project-links"><a href="https://github.com/shimon3/servicepulse" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.source">Code source</span></a></div>
-                      </div>
-                    </article>
-
-                </div>
-
-                <section class="skytrace-showcase" aria-labelledby="skytrace-showcase-title">
-                    <h3 class="section-kicker" id="skytrace-showcase-title" data-i18n="projects.skytrace.heading">SkyTrace - démo interactive</h3>
-                    <div class="skytrace-featured-grid">
-<article class="project-card anim-card skytrace-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    <span class="skytrace-illustration" data-i18n="projects.skytrace.illustration">Illustration</span>
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
-                    <h3>SkyTrace</h3>
-                    <p data-i18n="projects.skytrace.desc">Suivi des vols en temps réel au-dessus d\'Israël et de la région, sur données ADS-B ouvertes. Carte interactive, recherche par vol, indicatif ou aéroport, filtres.</p>
-                    <p class="skytrace-value" data-i18n="projects.skytrace.value">Ce projet montre ma capacité à relier des données externes à une interface interactive, multilingue et utilisable sur mobile.</p>
-                    <p class="skytrace-guide" data-i18n="projects.skytrace.guide">Cherchez TLV, ajustez l'altitude, ouvrez la fiche d'un avion.</p>
-                    <div class="project-tags skytrace-features">
-                        <span data-i18n="projects.skytrace.adsb">Données ADS-B en direct</span>
-                        <span data-i18n="projects.skytrace.map">Carte interactive</span>
-                        <span data-i18n="projects.skytrace.languages">FR / EN / HE avec RTL</span>
-                        <span data-i18n="projects.skytrace.mobile">Affichage mobile</span>
-                        <span data-i18n="projects.skytrace.filters">Filtres</span>
-                    </div>
-                    <p class="skytrace-tech">Leaflet · Cloudflare Pages</p>
-                    <div class="project-links"><a href="https://skytrace-83z.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.skytrace.open">Ouvrir la démo en direct</span></a></div>
-                    </div>
-                    </article>
-                    </div>
-                </section>
-
-                <h3 class="section-kicker" id="personal-projects-title" data-i18n="projects.personalTitle">Projets personnels</h3>
-                <div class="projects-grid" id="personal-projects-grid">
-                    <article class="project-card anim-card" data-category="web">
-                      <div class="project-visual project-image-visual"><img src="assets/projects/shkhenim.webp?v=20261109" alt="Capture de la page d’accueil de Shkhenim" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
-                      <div class="project-info">
-                        <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages · D1</span></div>
-                        <h3>Shkhenim — שכנים</h3>
-                        <p data-i18n="projects.shkhenim.desc">Plateforme de quartier reliant habitants et prestataires locaux, avec annonces, messagerie privée et notifications.</p>
-                        <div class="project-tags"><span>Cloudflare Pages</span><span>D1</span><span>FR / HE / EN</span></div>
-                        <div class="project-links"><a href="https://shkhenim.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a><a href="https://github.com/shimon3/shkhenim" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>
-                      </div>
-                    </article>
-                    <article class="project-card anim-card" data-category="web">
-                      <div class="project-visual project-image-visual"><img src="assets/projects/yom-beyomo.webp?v=20261109" alt="Capture de la page d’accueil de Yom Beyomo" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
-                      <div class="project-info">
-                        <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
-                        <h3>Yom Beyomo — יום ביומו</h3>
-                        <p data-i18n="projects.yombeyomo.desc">Site de consultation de contenus d'étude quotidienne, notamment Hayom Yom, en cours d'amélioration.</p>
-                        <div class="project-tags"><span>Web</span><span>Cloudflare Pages</span><span>Hayom Yom</span></div>
-                        <div class="project-links"><a href="https://yom-beyomo.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a><a href="https://github.com/shimon3/yom-beyomo" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>
-                      </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="system web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/rapido.webp?v=20261012-1" alt="Aperçu de Rapido, gestionnaire de téléchargement" data-i18n-alt="projects.rapido.alt" width="1116" height="640" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.rapido.category">Outil Windows</span><span>Python</span></div>
-                    <h3>Rapido</h3>
-                    <p data-i18n="projects.rapido.desc">Gestionnaire de téléchargement auto-hébergé : téléchargement multi-connexions avec reprise après coupure ou redémarrage, capture des vidéos, planificateur et extension Chrome qui intercepte les téléchargements.</p>
-                    <div class="project-tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>yt-dlp</span><span>Chrome Extension</span></div>
-                    <div class="project-links">
-                    <a href="https://github.com/shimon3/rapido" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i><span data-i18n="projects.rapido.download">Suivre le développement</span></a>
-                    <a href="https://github.com/shimon3/rapido" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/kids-play-v2.webp?v=20261008-5" alt="Illustration de Kids Play V2" width="558" height="314" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.kids.category">Jeux pour enfants</span></div>
-                    <h3>Kids Play V2</h3>
-                    <p data-i18n="projects.kids.desc">Plateforme de jeux éducatifs et ludiques pour enfants, conçue pour une utilisation simple sur ordinateur, tablette et mobile.</p>
-                    <div class="project-tags"><span>Web App</span><span>Responsive</span><span>Cloudflare Pages</span><span>Kids</span></div>
-                    <div class="project-links">
-                    <a href="https://kidsplayv2.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/carnet-paroles.webp?v=20261008-5" alt="Illustration de Carnet de Paroles" width="1024" height="684" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Supabase</span></div>
-                    <h3>Carnet de Paroles</h3>
-                    <p data-i18n="projects.lyrics.desc">Application multilingue pour enregistrer, rechercher, classer et consulter des paroles, avec favoris, prise en charge RTL et mode karaoké.</p>
-                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>RTL</span></div>
-                    <div class="project-links">
-                    <a href="https://carnet-paroles.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/price-comparator.webp?v=20261008-5" alt="Illustration de Price Comparator" width="548" height="306" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.price.category">Comparaison internationale</span></div>
-                    <h3>Price Comparator</h3>
-                    <p data-i18n="projects.price.desc">Comparateur international de prix de mode permettant de choisir une marque et plusieurs pays, puis d'accéder rapidement aux boutiques locales correspondantes.</p>
-                    <div class="project-tags"><span>Web App</span><span>Cloudflare Workers</span><span>Responsive</span><span>i18n</span></div>
-                    <div class="project-links">
-                    <a href="https://pricecomparator.shmouel6.workers.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    <article class="project-card anim-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/market-news.webp?v=20261008-5" alt="Illustration de Market & News" width="554" height="332" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.market.category">Actualité & marchés</span></div>
-                    <h3>Market & News</h3>
-                    <p data-i18n="projects.market.desc">Application combinant des flux RSS publics et des indicateurs de marché, avec des synthèses d'actualité et des analyses consacrées à Israël, à l'international et aux marchés financiers.</p>
-                    <div class="project-tags"><span>RSS</span><span>Market Data</span><span>Cloudflare Pages</span><span>Responsive</span></div>
-                    <div class="project-links">
-                    <a href="https://market-news-7q6.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
-                    </div>
-                    </div>
-                    </article>
-
-                    
-
-                    <article class="project-card anim-card" data-category="web">
-                    <div class="project-visual project-image-visual">
-                    <img src="assets/projects/portfolio.webp?v=20261008-5" alt="Illustration du portfolio personnel" width="562" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
-                    </div>
-                    <div class="project-info">
-                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>FR · EN · HE</span></div>
-                    <h3 data-i18n="projects.portfolio.title">Portfolio personnel</h3>
-                    <p data-i18n="projects.portfolio.desc">Portfolio responsive et trilingue présentant mon parcours, mes compétences et mes projets techniques.</p>
-                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>i18n</span></div>
-                    </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section section-alt">
-            <div class="container contact-grid">
-                <div>
-                    <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
-                    <h2 class="section-title left" data-i18n="contact.title">Contact</h2>
-                    <p class="contact-copy" data-i18n="contact.copy">Disponible pour des opportunités en administration système, infrastructure, sécurité et automatisation.</p>
-                    <div class="contact-links">
-                        <a href="mailto:shmouel6@gmail.com"><i class="fas fa-envelope"></i>shmouel6@gmail.com</a>
-                        <a href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i>LinkedIn</a>
-                        <a href="https://github.com/shimon3" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contact-form" action="https://formspree.io/f/myegjjlg" method="POST">
-                    <label><span data-i18n="contact.name">Nom</span><input type="text" name="name" required autocomplete="name"></label>
-                    <label><span data-i18n="contact.email">E-mail</span><input type="email" name="email" required autocomplete="email"></label>
-                    <label><span data-i18n="contact.message">Message</span><textarea name="message" rows="5" required></textarea></label>
-                    <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
-                    <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Envoyer le message</button>
-                    <p class="form-note" id="form-note" data-i18n="contact.note" role="status" aria-live="polite">Je réponds généralement sous 48 heures.</p>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-inner">
-            <p>© <span id="year"></span> <span data-i18n="brand.name">Samuel Bentouza</span>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
-            <a href="#hero" data-i18n="footer.top">Retour en haut <i class="fas fa-arrow-up"></i></a>
+<main id="top">
+  <!-- ===== 1. Hero + carte réseau ===== -->
+  <section class="hero" id="topologie">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="hello">PS C:\&gt; <b>Get-ADUser</b> samuel.bentouza</p>
+        <h1 class="name"><span class="n1" data-i="hero.first"></span><span data-i="hero.last"></span></h1>
+        <p class="role" data-i="hero.role"></p>
+        <p class="pitch" data-ih="hero.pitch"></p>
+        <div class="actions">
+          <a class="btn primary" href="#supervision" data-i="hero.b1"></a>
+          <a class="btn" href="assets/shmuelbentouza.pdf" download data-i="hero.b2"></a>
+          <a class="btn" href="#terminal">&gt;_ <span data-i="nav.term"></span></a>
         </div>
-    </footer>
+        <div class="badges">
+          <span>Windows Server</span><span>Active Directory</span><span>Entra ID</span><span>FortiGate</span><span>VMware</span><span>Veeam</span><span>PowerShell</span>
+        </div>
+      </div>
+      <div class="topo reveal">
+        <svg id="topo-svg" viewBox="0 0 620 520" role="img">
+          <g id="links"></g><g id="packets"></g><g id="nodes"></g>
+        </svg>
+        <div class="topo-tip" id="topo-tip"></div>
+        <div class="topo-legend"><span><i></i><span data-i="topo.lan"></span></span><span><i class="v"></i><span data-i="topo.vpn"></span></span><span data-i="topo.click"></span></div>
+      </div>
+    </div>
+  </section>
 
-    <div class="fx-cursor-halo" aria-hidden="true"></div>
-    <div class="fx-cursor-dot" aria-hidden="true"></div>
-    <script src="script.js"></script>
+  <!-- ===== 2. Supervision ===== -->
+  <section id="supervision">
+    <div class="wrap">
+      <p class="kicker" data-i="sup.k"></p>
+      <h2 class="title" data-i="sup.t"></h2>
+      <p class="intro" data-i="sup.i"></p>
+      <div class="kpis">
+        <div class="kpi reveal"><span class="state">UP</span><div class="lab" data-i="k1.l"></div><div class="val"><span data-count="10">0</span>+ <small data-i="k1.u"></small></div><div class="det" data-i="k1.d"></div><canvas data-spark></canvas></div>
+        <div class="kpi reveal"><span class="state" data-i="k2.s"></span><div class="lab" data-i="k2.l"></div><div class="val"><span data-count="3000">0</span>+</div><div class="det" data-i="k2.d"></div><canvas data-spark></canvas></div>
+        <div class="kpi reveal alert"><span class="state">15 → 0</span><div class="lab" data-i="k3.l"></div><div class="val"><span data-count="0" data-from="15">15</span></div><div class="det" data-i="k3.d"></div><canvas data-spark data-down></canvas></div>
+        <div class="kpi reveal"><span class="state">−30 %</span><div class="lab" data-i="k4.l"></div><div class="val">−<span data-count="30">0</span><small>%</small></div><div class="det" data-i="k4.d"></div><canvas data-spark data-down></canvas></div>
+      </div>
+      <div class="noc-row">
+        <div class="panel reveal">
+          <h3><span data-i="svc.t"></span> <em data-i="svc.e"></em></h3>
+          <table class="services">
+            <thead><tr><th data-i="svc.h1"></th><th data-i="svc.h2"></th><th class="hide-s" data-i="svc.h3"></th><th class="hide-s" data-i="svc.h4"></th></tr></thead>
+            <tbody id="svc"></tbody>
+          </table>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="panel reveal"><h3><span data-i="vpn.t"></span> <em data-i="vpn.e"></em></h3><canvas id="traffic"></canvas></div>
+          <div class="panel reveal"><h3 data-i="ev.t"></h3><ul class="events" id="events"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Baie ===== -->
+  <section id="baie">
+    <div class="wrap">
+      <p class="kicker" data-i="rack.k"></p>
+      <h2 class="title" data-i="rack.t"></h2>
+      <p class="intro" data-i="rack.i"></p>
+      <div class="rack-zone">
+        <div class="rack-scene">
+          <div class="rack" id="rack">
+            <div class="rack-top"><span>RACK-01 · <span data-i="rack.room"></span></span><span>42U</span></div>
+            <div class="unit" data-job="j-one"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U42 · ONE-TECH</b><span class="grill"></span><span>2025→</span></div>
+            <div class="unit" data-job="j-ness"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U38 · NESS-BGA</b><span class="grill"></span><span>2022–24</span></div>
+            <div class="unit" data-job="j-mamram"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U34 · MAMRAM-K</b><span class="grill"></span><span>2017–22</span></div>
+            <div class="unit" data-job="j-mamram2"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U30 · MAMRAM-S</b><span class="grill"></span><span>2015–17</span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+            <div class="unit small" data-job="j-certs"><span class="ears"></span><span class="leds"><i></i><i></i></span><b>U24 · CERTS</b><span class="grill"></span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+            <div class="unit small blank"><span class="ears"></span><span class="grill"></span></div>
+          </div>
+        </div>
+        <div class="jobs" id="jobs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Rôles ===== -->
+  <section id="roles">
+    <div class="wrap">
+      <p class="kicker" data-i="roles.k"></p>
+      <h2 class="title" data-i="roles.t"></h2>
+      <p class="intro" data-i="roles.i"></p>
+      <div class="roles" id="roles-grid"></div>
+      <div class="certs" id="certs"></div>
+      <div class="langs" id="langs"></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Terminal ===== -->
+  <section id="terminal">
+    <div class="wrap">
+      <p class="kicker" data-i="term.k"></p>
+      <h2 class="title" data-i="nav.term"></h2>
+      <p class="intro" data-ih="term.i"></p>
+      <div class="term reveal">
+        <div class="term-top"><i></i><i></i><i></i><span>Administrator: Windows PowerShell — srv-samuel-01</span></div>
+        <div id="out" aria-live="polite"></div>
+        <form class="prompt-line" id="term-form" autocomplete="off">
+          <label for="cmd">PS C:\samuel&gt;</label>
+          <input id="cmd" spellcheck="false" autocapitalize="off" aria-label="PowerShell">
+        </form>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Ticket ===== -->
+  <section id="ticket">
+    <div class="wrap ticket">
+      <div class="ticket-info reveal">
+        <p class="kicker" data-i="tk.k"></p>
+        <h2 class="title" data-i="tk.t"></h2>
+        <p data-i="tk.p"></p>
+        <a class="contact" href="mailto:shmouel6@gmail.com">✉ shmouel6@gmail.com</a>
+        <a class="contact" href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener">in · linkedin.com/in/samuel-bentouza</a>
+        <a class="contact" href="https://github.com/shimon3" target="_blank" rel="noopener">⌥ github.com/shimon3</a>
+      </div>
+      <form class="panel reveal" id="ticket-form" action="https://formspree.io/f/myegjjlg" method="POST">
+        <div class="tid" id="tid"></div>
+        <div class="row">
+          <label><span data-i="tk.name"></span><input name="name" required autocomplete="name"></label>
+          <label><span data-i="tk.mail"></span><input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label><span data-i="tk.cat"></span><select name="category" id="cat"></select></label>
+          <label><span data-i="tk.pri"></span><select name="priority" id="pri"></select></label>
+        </div>
+        <label><span data-i="tk.desc"></span><textarea name="message" rows="5" required></textarea></label>
+        <input type="hidden" name="_subject" id="subject" value="Ticket portfolio">
+        <button class="btn primary" type="submit" data-i="tk.send"></button>
+        <div id="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Samuel Bentouza · srv-samuel-01</span><span data-i="foot.loc"></span><a href="classique" data-i="classic"></a></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const root = document.documentElement;
+
+  /* =====================================================
+     Textes (FR / EN / HE)
+     ===================================================== */
+  const T = {
+    fr: {
+      'boot.skip': 'Cliquez ou appuyez sur une touche pour passer',
+      uptime: 'uptime 10+ ans · 3 sites · 7 serveurs',
+      'nav.topo': 'topologie', 'nav.sup': 'supervision', 'nav.rack': 'baie', 'nav.roles': 'rôles', 'nav.term': 'Terminal', 'nav.ticket': 'ticket',
+      classic: 'Version classique →',
+      'hero.first': 'Samuel', 'hero.last': 'Bentouza',
+      'hero.role': 'Administrateur système · Infrastructure & Sécurité',
+      'hero.pitch': 'Plus de <strong>10 ans</strong> en infrastructure IT, de l\'unité <strong>Mamram</strong> à la gestion complète d\'un environnement <strong>multi-sites</strong>. Windows Server, Active Directory, Microsoft 365, FortiGate, VMware et PowerShell.',
+      'hero.b1': 'Voir la supervision', 'hero.b2': 'Télécharger le CV',
+      'topo.lan': 'liaison LAN', 'topo.vpn': 'tunnel VPN site-à-site', 'topo.click': 'Cliquez un équipement pour l\'ouvrir', 'topo.aria': 'Carte réseau interactive : chaque équipement mène à une section',
+      'sup.k': '02 · Supervision', 'sup.t': 'Tableau de bord', 'sup.i': 'Mes indicateurs, comme sur un écran de supervision. Les chiffres viennent de mon parcours ; les courbes sont une animation.',
+      'k1.l': 'Uptime carrière', 'k1.u': 'ans', 'k1.d': 'en infrastructure IT, depuis 2015',
+      'k2.s': '0 incident', 'k2.l': 'Postes remplacés', 'k2.d': 'aéroport Ben Gourion, sans interruption',
+      'k3.l': 'Plaintes MFA / semaine', 'k3.d': 'refonte Conditional Access et MFA',
+      'k4.l': 'Travail manuel', 'k4.d': 'automatisation SCCM et PowerShell',
+      'svc.t': 'Services surveillés', 'svc.e': 'mes projets', 'svc.h1': 'Service', 'svc.h2': 'Statut', 'svc.h3': 'Type', 'svc.h4': 'Latence',
+      'svc.up': 'EN LIGNE', 'svc.dev': 'EN DEV',
+      'vpn.t': 'Tunnels VPN · 3 sites', 'vpn.e': 'trafic (démo)', 'ev.t': 'Journal d\'événements',
+      'rack.k': '03 · Parcours', 'rack.t': 'La baie', 'rack.room': 'SALLE A',
+      'rack.i': 'Chaque serveur de la baie est une étape de mon parcours. Faites défiler : le serveur correspondant s\'allume et sort du rack.',
+      'roles.k': '04 · Gestionnaire de serveur', 'roles.t': 'Rôles installés',
+      'roles.i': 'Mes compétences, présentées comme les rôles et fonctionnalités d\'un serveur Windows. L\'installation se lance quand la section apparaît.',
+      'term.k': '05 · Accès console', 'term.i': 'Explorez mon profil en ligne de commande. Tapez <span class="mono">help</span>, ou touchez une commande ci-dessous.',
+      'tk.k': '06 · Support', 'tk.t': 'Ouvrir un ticket',
+      'tk.p': 'Un poste à pourvoir, une mission ou une question sur votre infrastructure ? Ouvrez un ticket, je réponds en général sous 48 heures.',
+      'tk.name': 'Nom', 'tk.mail': 'E-mail', 'tk.cat': 'Catégorie', 'tk.pri': 'Priorité', 'tk.desc': 'Description', 'tk.send': 'Soumettre le ticket',
+      'tk.cats': ['Offre d\'emploi', 'Mission freelance', 'Question technique', 'Autre'],
+      'tk.pris': ['Normale', 'Haute', 'Critique (le serveur brûle)'],
+      'tk.new': 'Nouveau', 'tk.assigned': 'Assigné à Samuel', 'tk.sending': 'Envoi du ticket…',
+      'tk.ok': '✓ Ticket {id} créé. Je vous réponds sous 48 heures.', 'tk.err': 'Échec de l\'envoi. Écrivez-moi directement à shmouel6@gmail.com',
+      'foot.loc': 'Région de Kiryat Malachi, Israël',
+      'bsod.msg': 'Votre PC a rencontré un problème et doit redémarrer. Quelqu\'un a essayé d\'éteindre le portfolio de Samuel. Nous collectons simplement des informations, puis nous allons redémarrer.',
+      'bsod.pct': ' % effectué', 'bsod.more': 'Pour plus d\'informations : embauchez Samuel.', 'bsod.code': 'Code d\'arrêt :',
+      'snd.on': 'Couper le son', 'snd.off': 'Activer le son',
+      boot: ['SRV-SAMUEL-01 BIOS v10.15 — POST', 'CPU : PowerShell Core x64 ........ OK', 'Mémoire : 10+ ans d\'expérience ... OK', '[  OK  ] Active Directory Domain Services démarré', '[  OK  ] Serveur DNS démarré', '[  OK  ] Serveur DHCP démarré', '[  OK  ] Stratégies de groupe appliquées', '[  OK  ] Tunnels VPN site-à-site : 3/3 établis', '[  OK  ] Sauvegarde Veeam vérifiée', '[ INFO ] Nouveau visiteur détecté — bienvenue !', '[  OK  ] Portfolio en ligne'],
+      nodes: { core: ['Samuel · FortiGate', 'Le cœur du réseau : moi'], sup: ['supervision', 'Indicateurs et projets surveillés'], rack: ['parcours', 'Mon parcours, serveur par serveur'], roles: ['compétences', 'Rôles et fonctionnalités installés'], term: ['terminal', 'Explorer en ligne de commande'], tick: ['contact', 'Ouvrir un ticket'], site: ['VPN', 'Tunnel VPN site-à-site'] },
+      types: ['Suivi de vols ADS-B', 'Audit sécurité', 'Plateforme de quartier', 'Lecture quotidienne', 'Inventaire dépôts/domaines', 'Pilotage d\'agents', 'Téléchargements auto-hébergés', 'Flux marchés', 'Comparateur de prix'],
+      events: [['i', 'Sauvegarde Veeam terminée — restauration testée'], ['i', 'Tunnel VPN SITE-A ↔ FW-CORE : actif'], ['i', 'GPO « Sécurité postes » appliquée'], ['w', 'Mise à jour FortiOS planifiée cette nuit'], ['i', 'Snapshot VMware créé avant mise à jour'], ['i', 'Script PowerShell : arrivée d\'un utilisateur traitée'], ['i', 'Conditional Access : 0 alerte MFA cette semaine'], ['w', 'Visiteur sur le portfolio — proposer un entretien ?'], ['i', 'Runbook mis à jour']],
+      jobs: [
+        { id: 'j-one', u: 'U42 · 04/2025 → aujourd\'hui', t: 'Administrateur systèmes & infrastructure', o: 'ONE Technologies · projet Alon – Blue Square', s: ['Seul responsable IT', '3 sites', '30 utilisateurs', '7 serveurs'], li: ['7 serveurs virtuels sous VMware vCloud : snapshots avant mises à jour, allocation des ressources, supervision.', 'Windows Server, Active Directory (DNS, DHCP, GPO), Exchange Online, Entra ID ; postes gérés avec N-able RMM et Sophos.', 'FortiGate et VPN site-à-site entre les trois sites, mises à jour FortiOS, VLAN données et voix.', 'Sauvegarde Veeam et Acronis, avec test de restauration complet.', 'Scripts PowerShell d\'arrivée et de départ des utilisateurs ; données pour l\'audit ITGC ; runbook complet de l\'environnement.'], w: 'Refonte du Conditional Access et du MFA : les plaintes pour demandes MFA répétées passent de 15 par semaine à 0.' },
+        { id: 'j-ness', u: 'U38 · 02/2022 → 08/2024', t: 'Chef de projet · division IT', o: 'Ness Technologies · client : Autorité des aéroports d\'Israël', s: ['Équipe de 2', '3 000+ postes', '0 interruption'], li: ['Remplacement de plus de 3 000 postes à l\'aéroport Ben Gourion, sans arrêt des systèmes opérationnels.', 'Automatisation SCCM et PowerShell : environ 30 % de travail manuel en moins.', 'Escalades Active Directory, DNS, GPO, Exchange/OWA et VMware Horizon/VDI.'] },
+        { id: 'j-mamram', u: 'U34 · 2017 → 2022', t: 'Technicien réseaux', o: 'Unité Mamram · Tsahal (militaire de carrière)', s: ['Réseaux classifiés', 'Habilitation très secret'], li: ['Maintenance de réseaux classifiés.', 'Mise en place d\'une infrastructure IT complète pour un nouveau site de plus de 500 utilisateurs.'] },
+        { id: 'j-mamram2', u: 'U30 · 2015 → 2017', t: 'Administrateur réseau', o: 'Unité Mamram · Tsahal (service obligatoire)', s: ['1 000+ comptes'], li: ['Gestion de plus de 1 000 comptes et postes dans Active Directory.'] },
+        { id: 'j-certs', u: 'U24 · Certifications', t: 'Formation continue', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Sécurité Microsoft Azure — en préparation (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'MCSE : Productivity (2017) · MCSA : Windows Server 2012 · CCNA (Tsahal).'] }
+      ],
+      roles: ['Systèmes & identités', 'Virtualisation & sauvegarde', 'Réseau & sécurité', 'Gestion & automatisation', 'Labo personnel', 'Web & outils'],
+      certs: [['Sécurité Microsoft Azure', 'en préparation · 2026', 1], ['MCSE : Productivity', '2017'], ['MCSA : Windows Server 2012', 'Microsoft'], ['CCNA', 'Tsahal'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      langs: [['Français', 'langue maternelle'], ['Hébreu', 'courant'], ['Anglais', 'intermédiaire']],
+      chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
+      term: {
+        hello: 'Windows PowerShell — srv-samuel-01\nCopyright (C) Samuel Bentouza. Tous droits réservés.\n',
+        start: 'Tapez <span class="ps">help</span> pour voir les commandes, ou <span class="ps">whoami</span> pour commencer.',
+        help: [['whoami', 'qui suis-je'], ['Get-Experience', 'mon parcours'], ['Get-Skills', 'mes compétences'], ['Get-Projects', 'mes projets en ligne'], ['Get-Certifications', 'certifications'], ['Test-Connection', 'me joindre (alias : ping)'], ['Get-CV', 'télécharger le CV'], ['goto <section>', 'aller à : supervision, baie, roles, ticket'], ['clear', 'effacer l\'écran']],
+        helpT: 'Commandes disponibles', tip: 'Astuce : flèches ↑ ↓ pour l\'historique, Tab pour compléter.',
+        who: [['Nom', 'Samuel Bentouza'], ['Fonction', 'Administrateur système · Infrastructure & Sécurité'], ['Expérience', '10+ ans (Mamram → Ness → ONE Technologies)'], ['Localisation', 'région de Kiryat Malachi, Israël'], ['Langues', 'français (maternelle), hébreu (courant), anglais (intermédiaire)'], ['Habilitation', 'très secret']],
+        expH: 'Période          Poste', exp: [['2025 → auj.', 'Admin systèmes & infrastructure — ONE Technologies'], ['2022 → 2024', 'Chef de projet, division IT — Ness Technologies'], ['2017 → 2022', 'Technicien réseaux (carrière) — Unité Mamram'], ['2015 → 2017', 'Administrateur réseau — Unité Mamram']], more: '→ tapez « goto baie » pour le détail',
+        lab: 'Lab (usage personnel)', prep: 'en préparation (2026)',
+        ping: 'Envoi d\'une requête ping vers samuel.bentouza [shmouel6@gmail.com] :', reply: 'Réponse de samuel.bentouza : octets=32 temps={t}ms TTL=128', stats: 'Statistiques : envoyés = 3, reçus = 3, perdus = 0 (0 % de perte)',
+        cv: 'Téléchargement de shmuelbentouza.pdf…', sudo: 'samuel n\'est pas dans le fichier sudoers. Cet incident sera signalé. 😄\nEssayez plutôt : <span class="ps">hire samuel</span>',
+        hire: 'Création du ticket « Proposition d\'entretien »… <span class="c">OK</span>', gotoErr: 'goto : section inconnue. Choix : supervision, baie, roles, ticket, topologie',
+        down: 'Arrêt du système en cours…', unknown: '{c} : le terme « {c} » n\'est pas reconnu comme nom d\'applet de commande. Tapez <span class="ps">help</span>.'
+      }
+    },
+    en: {
+      'boot.skip': 'Click or press any key to skip',
+      uptime: 'uptime 10+ yrs · 3 sites · 7 servers',
+      'nav.topo': 'topology', 'nav.sup': 'monitoring', 'nav.rack': 'rack', 'nav.roles': 'roles', 'nav.term': 'Terminal', 'nav.ticket': 'ticket',
+      classic: 'Classic version →',
+      'hero.first': 'Samuel', 'hero.last': 'Bentouza',
+      'hero.role': 'System Administrator · Infrastructure & Security',
+      'hero.pitch': 'Over <strong>10 years</strong> in IT infrastructure, from the IDF\'s <strong>Mamram</strong> unit to running a full <strong>multi-site</strong> environment on my own. Windows Server, Active Directory, Microsoft 365, FortiGate, VMware and PowerShell.',
+      'hero.b1': 'Open monitoring', 'hero.b2': 'Download résumé',
+      'topo.lan': 'LAN link', 'topo.vpn': 'site-to-site VPN tunnel', 'topo.click': 'Click a device to open it', 'topo.aria': 'Interactive network map: each device leads to a section',
+      'sup.k': '02 · Monitoring', 'sup.t': 'Dashboard', 'sup.i': 'My key figures, shown like a monitoring screen. The numbers come from my career; the charts are an animation.',
+      'k1.l': 'Career uptime', 'k1.u': 'yrs', 'k1.d': 'in IT infrastructure, since 2015',
+      'k2.s': '0 incidents', 'k2.l': 'Workstations replaced', 'k2.d': 'Ben Gurion Airport, zero downtime',
+      'k3.l': 'MFA complaints / week', 'k3.d': 'Conditional Access and MFA redesign',
+      'k4.l': 'Manual work', 'k4.d': 'SCCM and PowerShell automation',
+      'svc.t': 'Monitored services', 'svc.e': 'my projects', 'svc.h1': 'Service', 'svc.h2': 'Status', 'svc.h3': 'Type', 'svc.h4': 'Latency',
+      'svc.up': 'ONLINE', 'svc.dev': 'IN DEV',
+      'vpn.t': 'VPN tunnels · 3 sites', 'vpn.e': 'traffic (demo)', 'ev.t': 'Event log',
+      'rack.k': '03 · Career', 'rack.t': 'The rack', 'rack.room': 'ROOM A',
+      'rack.i': 'Each server in the rack is a step in my career. Scroll down: the matching server lights up and slides out.',
+      'roles.k': '04 · Server Manager', 'roles.t': 'Installed roles',
+      'roles.i': 'My skills, shown as the roles and features of a Windows server. Installation starts when the section comes into view.',
+      'term.k': '05 · Console access', 'term.i': 'Explore my profile from the command line. Type <span class="mono">help</span>, or tap a command below.',
+      'tk.k': '06 · Support', 'tk.t': 'Open a ticket',
+      'tk.p': 'A job opening, a project or a question about your infrastructure? Open a ticket — I usually reply within 48 hours.',
+      'tk.name': 'Name', 'tk.mail': 'Email', 'tk.cat': 'Category', 'tk.pri': 'Priority', 'tk.desc': 'Description', 'tk.send': 'Submit ticket',
+      'tk.cats': ['Job offer', 'Freelance project', 'Technical question', 'Other'],
+      'tk.pris': ['Normal', 'High', 'Critical (the server is on fire)'],
+      'tk.new': 'New', 'tk.assigned': 'Assigned to Samuel', 'tk.sending': 'Sending ticket…',
+      'tk.ok': '✓ Ticket {id} created. I\'ll reply within 48 hours.', 'tk.err': 'Sending failed. Email me directly at shmouel6@gmail.com',
+      'foot.loc': 'Kiryat Malachi area, Israel',
+      'bsod.msg': 'Your PC ran into a problem and needs to restart. Someone tried to shut down Samuel\'s portfolio. We\'re just collecting some info, and then we\'ll restart for you.',
+      'bsod.pct': '% complete', 'bsod.more': 'For more information: hire Samuel.', 'bsod.code': 'Stop code:',
+      'snd.on': 'Mute sound', 'snd.off': 'Turn sound on',
+      boot: ['SRV-SAMUEL-01 BIOS v10.15 — POST', 'CPU: PowerShell Core x64 ......... OK', 'Memory: 10+ years of experience .. OK', '[  OK  ] Started Active Directory Domain Services', '[  OK  ] Started DNS Server', '[  OK  ] Started DHCP Server', '[  OK  ] Group Policy applied', '[  OK  ] Site-to-site VPN tunnels: 3/3 up', '[  OK  ] Veeam backup verified', '[ INFO ] New visitor detected — welcome!', '[  OK  ] Portfolio online'],
+      nodes: { core: ['Samuel · FortiGate', 'The core of the network: me'], sup: ['monitoring', 'Key figures and monitored projects'], rack: ['career', 'My career, server by server'], roles: ['skills', 'Installed roles and features'], term: ['terminal', 'Explore from the command line'], tick: ['contact', 'Open a ticket'], site: ['VPN', 'Site-to-site VPN tunnel'] },
+      types: ['ADS-B flight tracking', 'Security audit', 'Neighborhood platform', 'Daily reading', 'Repo/domain inventory', 'Agent control', 'Self-hosted downloads', 'Market feeds', 'Price comparison'],
+      events: [['i', 'Veeam backup completed — restore tested'], ['i', 'VPN tunnel SITE-A ↔ FW-CORE: up'], ['i', 'GPO "Workstation security" applied'], ['w', 'FortiOS update scheduled tonight'], ['i', 'VMware snapshot taken before update'], ['i', 'PowerShell script: new user onboarded'], ['i', 'Conditional Access: 0 MFA alerts this week'], ['w', 'Visitor on the portfolio — offer an interview?'], ['i', 'Runbook updated']],
+      jobs: [
+        { id: 'j-one', u: 'U42 · 04/2025 → present', t: 'Systems & Infrastructure Administrator', o: 'ONE Technologies · Alon – Blue Square project', s: ['Sole IT owner', '3 sites', '30 users', '7 servers'], li: ['7 virtual servers on VMware vCloud: snapshots before updates, resource allocation, monitoring.', 'Windows Server, Active Directory (DNS, DHCP, GPO), Exchange Online, Entra ID; endpoints managed with N-able RMM and Sophos.', 'FortiGate and site-to-site VPN between the three sites, FortiOS updates, data and voice VLANs.', 'Veeam and Acronis backups, with a full restore test.', 'PowerShell onboarding and offboarding scripts; ITGC audit data; full runbook of the environment.'], w: 'Conditional Access and MFA redesign: complaints about repeated MFA prompts dropped from 15 a week to 0.' },
+        { id: 'j-ness', u: 'U38 · 02/2022 → 08/2024', t: 'Project Manager · IT Division', o: 'Ness Technologies · client: Israel Airports Authority', s: ['Team of 2', '3,000+ workstations', 'Zero downtime'], li: ['Replaced 3,000+ workstations at Ben Gurion Airport without stopping operational systems.', 'SCCM and PowerShell automation: about 30% less manual work.', 'Escalations on Active Directory, DNS, GPO, Exchange/OWA and VMware Horizon/VDI.'] },
+        { id: 'j-mamram', u: 'U34 · 2017 → 2022', t: 'Network Technician', o: 'Mamram unit · IDF (career service)', s: ['Classified networks', 'Top Secret clearance'], li: ['Maintenance of classified networks.', 'Built a complete IT infrastructure for a new site of 500+ users.'] },
+        { id: 'j-mamram2', u: 'U30 · 2015 → 2017', t: 'Network Administrator', o: 'Mamram unit · IDF (regular service)', s: ['1,000+ accounts'], li: ['Managed 1,000+ accounts and workstations in Active Directory.'] },
+        { id: 'j-certs', u: 'U24 · Certifications', t: 'Continuous learning', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — in preparation (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'MCSE: Productivity (2017) · MCSA: Windows Server 2012 · CCNA (IDF).'] }
+      ],
+      roles: ['Systems & identity', 'Virtualization & backup', 'Network & security', 'Management & automation', 'Personal lab', 'Web & tools'],
+      certs: [['Microsoft Azure Security', 'in preparation · 2026', 1], ['MCSE: Productivity', '2017'], ['MCSA: Windows Server 2012', 'Microsoft'], ['CCNA', 'IDF'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      langs: [['French', 'native'], ['Hebrew', 'fluent'], ['English', 'intermediate']],
+      chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
+      term: {
+        hello: 'Windows PowerShell — srv-samuel-01\nCopyright (C) Samuel Bentouza. All rights reserved.\n',
+        start: 'Type <span class="ps">help</span> to list commands, or <span class="ps">whoami</span> to start.',
+        help: [['whoami', 'who am I'], ['Get-Experience', 'my career'], ['Get-Skills', 'my skills'], ['Get-Projects', 'my live projects'], ['Get-Certifications', 'certifications'], ['Test-Connection', 'contact me (alias: ping)'], ['Get-CV', 'download my résumé'], ['goto <section>', 'go to: supervision, baie, roles, ticket'], ['clear', 'clear the screen']],
+        helpT: 'Available commands', tip: 'Tip: ↑ ↓ for history, Tab to autocomplete.',
+        who: [['Name', 'Samuel Bentouza'], ['Title', 'System Administrator · Infrastructure & Security'], ['Experience', '10+ years (Mamram → Ness → ONE Technologies)'], ['Location', 'Kiryat Malachi area, Israel'], ['Languages', 'French (native), Hebrew (fluent), English (intermediate)'], ['Clearance', 'Top Secret']],
+        expH: 'Period           Role', exp: [['2025 → now', 'Systems & infrastructure admin — ONE Technologies'], ['2022 → 2024', 'Project manager, IT division — Ness Technologies'], ['2017 → 2022', 'Network technician (career) — Mamram unit'], ['2015 → 2017', 'Network administrator — Mamram unit']], more: '→ type "goto baie" for details',
+        lab: 'Lab (personal use)', prep: 'in preparation (2026)',
+        ping: 'Pinging samuel.bentouza [shmouel6@gmail.com]:', reply: 'Reply from samuel.bentouza: bytes=32 time={t}ms TTL=128', stats: 'Statistics: sent = 3, received = 3, lost = 0 (0% loss)',
+        cv: 'Downloading shmuelbentouza.pdf…', sudo: 'samuel is not in the sudoers file. This incident will be reported. 😄\nTry instead: <span class="ps">hire samuel</span>',
+        hire: 'Creating ticket "Interview request"… <span class="c">OK</span>', gotoErr: 'goto: unknown section. Options: supervision, baie, roles, ticket, topologie',
+        down: 'Shutting down the system…', unknown: '{c} : The term \'{c}\' is not recognized as the name of a cmdlet. Type <span class="ps">help</span>.'
+      }
+    },
+    he: {
+      'boot.skip': 'לחצו או הקישו על מקש כלשהו כדי לדלג',
+      uptime: 'uptime ‏10+ שנים · 3 אתרים · 7 שרתים',
+      'nav.topo': 'טופולוגיה', 'nav.sup': 'ניטור', 'nav.rack': 'ארון', 'nav.roles': 'תפקידים', 'nav.term': 'טרמינל', 'nav.ticket': 'קריאה',
+      classic: '← לגרסה הרגילה',
+      'hero.first': 'שמואל', 'hero.last': 'בנטוזה',
+      'hero.role': 'מנהל מערכות · תשתיות ואבטחה',
+      'hero.pitch': 'למעלה מ-<strong>10 שנות ניסיון</strong> בתשתיות IT, החל מיחידת <strong>ממר"ם</strong> ועד ניהול מלא של סביבה <strong>מרובת אתרים</strong>. Windows Server,‏ Active Directory,‏ Microsoft 365,‏ FortiGate,‏ VMware ו-PowerShell.',
+      'hero.b1': 'למסך הניטור', 'hero.b2': 'הורדת קורות חיים',
+      'topo.lan': 'קו LAN', 'topo.vpn': 'מנהרת VPN בין אתרים', 'topo.click': 'לחצו על רכיב כדי לפתוח אותו', 'topo.aria': 'מפת רשת אינטראקטיבית: כל רכיב מוביל לחלק באתר',
+      'sup.k': '02 · ניטור', 'sup.t': 'לוח בקרה', 'sup.i': 'הנתונים שלי, כמו במסך ניטור. המספרים לקוחים מהקריירה שלי; הגרפים הם אנימציה.',
+      'k1.l': 'Uptime קריירה', 'k1.u': 'שנים', 'k1.d': 'בתשתיות IT, מאז 2015',
+      'k2.s': '0 תקלות', 'k2.l': 'עמדות שהוחלפו', 'k2.d': 'נמל התעופה בן גוריון, ללא השבתה',
+      'k3.l': 'תלונות MFA בשבוע', 'k3.d': 'תכנון מחדש של Conditional Access ו-MFA',
+      'k4.l': 'עבודה ידנית', 'k4.d': 'אוטומציה ב-SCCM וב-PowerShell',
+      'svc.t': 'שירותים מנוטרים', 'svc.e': 'הפרויקטים שלי', 'svc.h1': 'שירות', 'svc.h2': 'סטטוס', 'svc.h3': 'סוג', 'svc.h4': 'השהיה',
+      'svc.up': 'באוויר', 'svc.dev': 'בפיתוח',
+      'vpn.t': 'מנהרות VPN · 3 אתרים', 'vpn.e': 'תעבורה (הדגמה)', 'ev.t': 'יומן אירועים',
+      'rack.k': '03 · קריירה', 'rack.t': 'ארון השרתים', 'rack.room': 'חדר A',
+      'rack.i': 'כל שרת בארון הוא שלב בקריירה שלי. גללו למטה: השרת המתאים נדלק ויוצא מהארון.',
+      'roles.k': '04 · Server Manager', 'roles.t': 'תפקידים מותקנים',
+      'roles.i': 'הכישורים שלי, מוצגים כתפקידים ותכונות של שרת Windows. ההתקנה מתחילה כשהחלק מופיע על המסך.',
+      'term.k': '05 · גישת קונסולה', 'term.i': 'גלו את הפרופיל שלי משורת הפקודה. הקלידו <span class="mono">help</span> או געו באחת הפקודות למטה.',
+      'tk.k': '06 · תמיכה', 'tk.t': 'פתיחת קריאה',
+      'tk.p': 'משרה פתוחה, פרויקט או שאלה על התשתית שלכם? פתחו קריאה — בדרך כלל אני עונה תוך 48 שעות.',
+      'tk.name': 'שם', 'tk.mail': 'אימייל', 'tk.cat': 'קטגוריה', 'tk.pri': 'עדיפות', 'tk.desc': 'תיאור', 'tk.send': 'שליחת הקריאה',
+      'tk.cats': ['הצעת עבודה', 'פרויקט פרילנס', 'שאלה טכנית', 'אחר'],
+      'tk.pris': ['רגילה', 'גבוהה', 'קריטית (השרת בוער)'],
+      'tk.new': 'חדשה', 'tk.assigned': 'שויכה לשמואל', 'tk.sending': 'שולח את הקריאה…',
+      'tk.ok': '✓ קריאה {id} נפתחה. אחזור אליכם תוך 48 שעות.', 'tk.err': 'השליחה נכשלה. כתבו לי ישירות: shmouel6@gmail.com',
+      'foot.loc': 'אזור קריית מלאכי, ישראל',
+      'bsod.msg': 'המחשב נתקל בבעיה וצריך להפעיל את עצמו מחדש. מישהו ניסה לכבות את האתר של שמואל. אנחנו רק אוספים מידע, ואז נפעיל מחדש.',
+      'bsod.pct': '% הושלמו', 'bsod.more': 'למידע נוסף: גייסו את שמואל.', 'bsod.code': 'קוד עצירה:',
+      'snd.on': 'השתקה', 'snd.off': 'הפעלת צליל',
+      boot: ['SRV-SAMUEL-01 BIOS v10.15 — POST', 'CPU: PowerShell Core x64 ......... OK', 'זיכרון: 10+ שנות ניסיון .......... OK', '[  OK  ] Active Directory Domain Services הופעל', '[  OK  ] שרת DNS הופעל', '[  OK  ] שרת DHCP הופעל', '[  OK  ] מדיניות קבוצתית (GPO) הוחלה', '[  OK  ] מנהרות VPN בין אתרים: 3/3 פעילות', '[  OK  ] גיבוי Veeam נבדק', '[ INFO ] זוהה מבקר חדש — ברוכים הבאים!', '[  OK  ] האתר באוויר'],
+      nodes: { core: ['שמואל · FortiGate', 'לב הרשת: אני'], sup: ['ניטור', 'נתונים ופרויקטים מנוטרים'], rack: ['קריירה', 'הקריירה שלי, שרת אחרי שרת'], roles: ['כישורים', 'תפקידים ותכונות מותקנים'], term: ['טרמינל', 'גלישה משורת הפקודה'], tick: ['יצירת קשר', 'פתיחת קריאה'], site: ['VPN', 'מנהרת VPN בין אתרים'] },
+      types: ['מעקב טיסות ADS-B', 'בדיקת אבטחה', 'פלטפורמה שכונתית', 'לימוד יומי', 'מלאי מאגרים ודומיינים', 'ניהול סוכנים', 'הורדות באירוח עצמי', 'עדכוני שווקים', 'השוואת מחירים'],
+      events: [['i', 'גיבוי Veeam הסתיים — שחזור נבדק'], ['i', 'מנהרת VPN SITE-A ↔ FW-CORE: פעילה'], ['i', 'GPO "אבטחת עמדות" הוחל'], ['w', 'עדכון FortiOS מתוכנן הלילה'], ['i', 'נוצר snapshot ב-VMware לפני עדכון'], ['i', 'סקריפט PowerShell: קליטת משתמש חדש'], ['i', 'Conditional Access: אפס התראות MFA השבוע'], ['w', 'מבקר באתר — להציע ראיון?'], ['i', 'ה-runbook עודכן']],
+      jobs: [
+        { id: 'j-one', u: 'U42 · 04/2025 – היום', t: 'מנהל מערכות ותשתיות', o: 'ONE Technologies · פרויקט אלון – רבוע כחול', s: ['אחראי IT יחיד', '3 אתרים', '30 משתמשים', '7 שרתים'], li: ['ניהול 7 שרתים וירטואליים ב-VMware vCloud: ‏snapshots לפני עדכונים, הקצאת משאבים וניטור.', 'Windows Server,‏ Active Directory (DNS, DHCP, GPO),‏ Exchange Online,‏ Entra ID; ניהול עמדות והגנה ב-N-able RMM וב-Sophos.', 'FortiGate ו-VPN בין שלושת האתרים, עדכוני FortiOS וניטור שוטף; הגדרת VLAN לנתונים ולקול.', 'גיבוי ב-Veeam וב-Acronis, כולל בדיקת שחזור מלאה.', 'סקריפטי PowerShell לקליטה ולעזיבה של משתמשים; הכנת נתונים לביקורת ITGC;‏ runbook מלא של הסביבה.'], w: 'תכנון מחדש של Conditional Access ו-MFA: תלונות המשתמשים על בקשות MFA חוזרות ירדו מ-15 בשבוע ל-0.' },
+        { id: 'j-ness', u: 'U38 · 02/2022 – 08/2024', t: 'מנהל פרויקטים · חטיבת תקשוב', o: 'Ness Technologies · לקוח: רשות שדות התעופה', s: ['צוות של 2', '3,000+ עמדות', 'ללא השבתה'], li: ['הובלת צוות של 2 אנשים בהחלפה של 3,000+ עמדות בנמל התעופה בן גוריון, ללא השבתה של מערכות התפעול.', 'אוטומציה ב-SCCM וב-PowerShell: הפחתה של כ-30% מהעבודה הידנית.', 'טיפול באסקלציות ב-Active Directory,‏ DNS,‏ GPO,‏ Exchange/OWA ו-VMware Horizon/VDI.'] },
+        { id: 'j-mamram', u: 'U34 · 2017 – 2022', t: 'טכנאי רשתות', o: 'יחידת ממר"ם · צה"ל (קבע)', s: ['רשתות מסווגות', 'סיווג סודי ביותר'], li: ['תחזוקת רשתות מסווגות.', 'הקמת תשתית IT מלאה לאתר חדש של 500+ משתמשים.'] },
+        { id: 'j-mamram2', u: 'U30 · 2015 – 2017', t: 'מנהל רשת', o: 'יחידת ממר"ם · צה"ל (סדיר)', s: ['1,000+ חשבונות'], li: ['ניהול 1,000+ חשבונות ועמדות ב-Active Directory.'] },
+        { id: 'j-certs', u: 'U24 · הסמכות', t: 'למידה מתמשכת', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — בהכנה (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'MCSE: Productivity (2017) · MCSA: Windows Server 2012 · CCNA (צה"ל).'] }
+      ],
+      roles: ['מערכות וזהויות', 'וירטואליזציה וגיבוי', 'רשתות ואבטחה', 'ניהול ואוטומציה', 'מעבדה אישית', 'ווב וכלים'],
+      certs: [['Microsoft Azure Security', 'בהכנה · 2026', 1], ['MCSE: Productivity', '2017'], ['MCSA: Windows Server 2012', 'Microsoft'], ['CCNA', 'צה"ל'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      langs: [['צרפתית', 'שפת אם'], ['עברית', 'שוטפת'], ['אנגלית', 'בינונית']],
+      chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
+      term: {
+        hello: 'Windows PowerShell — srv-samuel-01\nCopyright (C) Samuel Bentouza. כל הזכויות שמורות.\n',
+        start: 'הקלידו <span class="ps">help</span> לרשימת הפקודות, או <span class="ps">whoami</span> כדי להתחיל.',
+        help: [['whoami', 'מי אני'], ['Get-Experience', 'הקריירה שלי'], ['Get-Skills', 'הכישורים שלי'], ['Get-Projects', 'הפרויקטים שלי'], ['Get-Certifications', 'הסמכות'], ['Test-Connection', 'יצירת קשר (קיצור: ping)'], ['Get-CV', 'הורדת קורות חיים'], ['goto <section>', 'מעבר אל: supervision, baie, roles, ticket'], ['clear', 'ניקוי המסך']],
+        helpT: 'פקודות זמינות', tip: 'טיפ: ↑ ↓ להיסטוריה, Tab להשלמה.',
+        who: [['שם', 'שמואל בנטוזה'], ['תפקיד', 'מנהל מערכות · תשתיות ואבטחה'], ['ניסיון', '10+ שנים (ממר"ם ← Ness ← ONE Technologies)'], ['מיקום', 'אזור קריית מלאכי, ישראל'], ['שפות', 'צרפתית (שפת אם), עברית (שוטפת), אנגלית (בינונית)'], ['סיווג', 'סודי ביותר']],
+        expH: 'תקופה · תפקיד', exp: [['2025 – היום', 'מנהל מערכות ותשתיות — ONE Technologies'], ['2022 – 2024', 'מנהל פרויקטים, חטיבת תקשוב — Ness Technologies'], ['2017 – 2022', 'טכנאי רשתות (קבע) — ממר"ם'], ['2015 – 2017', 'מנהל רשת (סדיר) — ממר"ם']], more: '← הקלידו goto baie לפרטים',
+        lab: 'מעבדה (שימוש אישי)', prep: 'בהכנה (2026)',
+        ping: 'שולח ping אל samuel.bentouza [shmouel6@gmail.com]:', reply: 'תשובה מ-samuel.bentouza: bytes=32 time={t}ms TTL=128', stats: 'סטטיסטיקה: נשלחו 3, התקבלו 3, אבדו 0 (0% אובדן)',
+        cv: 'מוריד את shmuelbentouza.pdf…', sudo: 'samuel לא נמצא בקובץ sudoers. האירוע ידווח. 😄\nנסו במקום: <span class="ps">hire samuel</span>',
+        hire: 'פותח קריאה "הזמנה לראיון"… <span class="c">OK</span>', gotoErr: 'goto: חלק לא מוכר. אפשרויות: supervision, baie, roles, ticket, topologie',
+        down: 'מכבה את המערכת…', unknown: '{c}: המונח לא מזוהה כשם של פקודה. הקלידו <span class="ps">help</span>.'
+      }
+    }
+  };
+  let lang = ['fr', 'en', 'he'].includes(localStorage.getItem('portfolio-language')) ? localStorage.getItem('portfolio-language') : 'fr';
+  const L = () => T[lang];
+  const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+  /* =====================================================
+     Sons (Web Audio, désactivés par défaut)
+     ===================================================== */
+  const Sound = (() => {
+    let ctx = null, master = null, hum = null, on = localStorage.getItem('srv-sound') === '1';
+    const ensure = () => {
+      if (ctx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = .6; master.connect(ctx.destination); return true;
+    };
+    const tone = (f, d, type = 'square', vol = .06, f2) => {
+      if (!on || !ensure()) return;
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .02);
+    };
+    const startHum = () => {
+      if (!on || !ensure() || hum) return;
+      // Ronronnement de salle serveur : bruit filtré + deux basses
+      const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      let last = 0; for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+      const noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+      const g = ctx.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.09, ctx.currentTime + 1.5);
+      const o1 = ctx.createOscillator(); o1.frequency.value = 50; const g1 = ctx.createGain(); g1.gain.value = .025;
+      const o2 = ctx.createOscillator(); o2.frequency.value = 100; const g2 = ctx.createGain(); g2.gain.value = .012;
+      noise.connect(lp); lp.connect(g); o1.connect(g1); o2.connect(g2); g1.connect(g); g2.connect(g); g.connect(master);
+      noise.start(); o1.start(); o2.start();
+      hum = { stop: () => { g.gain.linearRampToValueAtTime(0, ctx.currentTime + .4); setTimeout(() => { noise.stop(); o1.stop(); o2.stop(); }, 500); } };
+    };
+    const stopHum = () => { if (hum) { hum.stop(); hum = null; } };
+    return {
+      get on() { return on; },
+      toggle() { on = !on; localStorage.setItem('srv-sound', on ? '1' : '0'); if (on) { ensure(); ctx.resume(); startHum(); this.beep(); } else stopHum(); },
+      wake() { if (on && ensure()) { ctx.resume(); startHum(); } },
+      beep: () => tone(988, .14, 'square', .05),
+      blip: () => tone(1400, .06, 'sine', .05, 700),
+      key: () => tone(2200, .02, 'square', .015),
+      ok: () => { tone(660, .09, 'sine', .05); setTimeout(() => tone(990, .12, 'sine', .05), 90); },
+      error: () => { tone(220, .6, 'sawtooth', .07, 90); },
+      pauseHum: stopHum, resumeHum: startHum
+    };
+  })();
+  const sndBtn = $('#snd');
+  const paintSnd = () => { sndBtn.textContent = Sound.on ? '🔊' : '🔇'; sndBtn.classList.toggle('on', Sound.on); sndBtn.setAttribute('aria-pressed', String(Sound.on)); sndBtn.title = Sound.on ? L()['snd.on'] : L()['snd.off']; sndBtn.setAttribute('aria-label', sndBtn.title); };
+  sndBtn.addEventListener('click', () => { Sound.toggle(); paintSnd(); });
+  // Le navigateur exige une action de l'utilisateur avant de jouer un son
+  ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => Sound.wake(), { once: true }));
+
+  /* =====================================================
+     Écran de démarrage
+     ===================================================== */
+  const boot = $('#boot'), bootBox = $('#boot-lines');
+  let bootTimers = [], booting = false;
+  const runBoot = (done) => {
+    booting = true; bootBox.innerHTML = ''; boot.style.display = 'block'; boot.classList.remove('out');
+    const lines = L().boot;
+    const end = () => {
+      if (!booting) return; booting = false; bootTimers.forEach(clearTimeout); bootTimers = [];
+      boot.classList.add('out'); setTimeout(() => { boot.style.display = 'none'; }, 550); done && done();
+    };
+    lines.forEach((t, i) => bootTimers.push(setTimeout(() => {
+      const d = document.createElement('div'); d.className = t.includes('[  OK') ? 'ok' : t.includes('INFO') ? 'warn' : ''; d.textContent = t; bootBox.appendChild(d);
+      if (i === 0) Sound.beep(); else Sound.key();
+      if (i === lines.length - 1) bootTimers.push(setTimeout(end, 600));
+    }, 150 + i * 170)));
+    boot.onclick = end;
+    const k = () => { end(); removeEventListener('keydown', k); }; addEventListener('keydown', k);
+  };
+  if (reduce || sessionStorage.getItem('srv-booted')) boot.style.display = 'none';
+  else { sessionStorage.setItem('srv-booted', '1'); }
+
+  /* =====================================================
+     Carte réseau
+     ===================================================== */
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent && parent.appendChild(el); return el; };
+  const nodes = [
+    { id: 'core', k: 'core', x: 310, y: 255, w: 160, h: 56, t: 'FW-CORE', core: true, href: '#topologie' },
+    { id: 'sup', k: 'sup', x: 120, y: 90, w: 140, h: 48, t: 'NOC', href: '#supervision' },
+    { id: 'rack', k: 'rack', x: 500, y: 90, w: 140, h: 48, t: 'RACK-01', href: '#baie' },
+    { id: 'roles', k: 'roles', x: 545, y: 300, w: 130, h: 48, t: 'SRV-ROLES', href: '#roles' },
+    { id: 'term', k: 'term', x: 420, y: 450, w: 140, h: 48, t: 'CONSOLE', href: '#terminal' },
+    { id: 'tick', k: 'tick', x: 170, y: 450, w: 140, h: 48, t: 'HELPDESK', href: '#ticket' },
+    { id: 'siteA', k: 'site', x: 60, y: 270, w: 92, h: 38, t: 'SITE-A', site: true, href: '#j-one' },
+    { id: 'siteB', k: 'site', x: 70, y: 345, w: 92, h: 38, t: 'SITE-B', site: true, href: '#j-one' },
+    { id: 'siteC', k: 'site', x: 165, y: 205, w: 92, h: 38, t: 'SITE-C', site: true, href: '#j-one' }
+  ];
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const links = [['core', 'sup'], ['core', 'rack'], ['core', 'roles'], ['core', 'term'], ['core', 'tick'], ['core', 'siteA', 1], ['core', 'siteB', 1], ['core', 'siteC', 1], ['sup', 'rack'], ['term', 'tick']];
+  const gL = $('#links'), gP = $('#packets'), gN = $('#nodes'), tip = $('#topo-tip'), svg = $('#topo-svg');
+  links.forEach(([a, b, v]) => mk('line', { x1: byId[a].x, y1: byId[a].y, x2: byId[b].x, y2: byId[b].y, class: 'link' + (v ? ' vpn' : '') }, gL));
+  const scrollTo = sel => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+  nodes.forEach(n => {
+    const g = mk('g', { class: 'node' + (n.core ? ' core' : '') + (n.site ? ' site' : ''), tabindex: 0, role: 'link' }, gN);
+    mk('rect', { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 7 }, g);
+    if (!n.core) mk('circle', { cx: n.x - n.w / 2 + 12, cy: n.y - n.h / 2 + 12, r: 3, class: 'led' }, g);
+    const t = mk('text', { x: n.x, y: n.y - (n.site ? 1 : 3), 'text-anchor': 'middle' }, g); t.textContent = n.t;
+    n.sub = mk('text', { x: n.x, y: n.y + (n.site ? 12 : 14), 'text-anchor': 'middle', class: 'sub' }, g);
+    n.g = g;
+    const go = () => { Sound.blip(); scrollTo(n.href); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    g.addEventListener('mouseenter', () => {
+      const r = svg.getBoundingClientRect(), k = r.width / 620;
+      tip.textContent = L().nodes[n.k][1]; tip.style.opacity = 1;
+      tip.style.transform = `translate(${Math.min(n.x * k, r.width - 210)}px, ${(n.y - n.h / 2) * k - 34}px)`;
+    });
+    g.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  });
+  const colors = ['#ffb547', '#4cc9f0', '#9b8cff', '#ff6b4a'];
+  const packets = [];
+  const spawn = () => {
+    const [a, b, v] = links[Math.floor(Math.random() * links.length)];
+    const rev = Math.random() < .5, from = byId[rev ? b : a], to = byId[rev ? a : b];
+    const c = v ? '#9b8cff' : colors[Math.floor(Math.random() * colors.length)];
+    const el = mk('circle', { r: 3.4, fill: c, class: 'packet', style: 'color:' + c }, gP);
+    packets.push({ el, from, to, t: 0, sp: .006 + Math.random() * .008 });
+  };
+  if (!reduce) {
+    for (let i = 0; i < 10; i++) spawn();
+    const tick = () => {
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i]; p.t += p.sp;
+        if (p.t >= 1) { p.el.remove(); packets.splice(i, 1); spawn(); continue; }
+        p.el.setAttribute('cx', p.from.x + (p.to.x - p.from.x) * p.t);
+        p.el.setAttribute('cy', p.from.y + (p.to.y - p.from.y) * p.t);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* =====================================================
+     Supervision
+     ===================================================== */
+  const counted = new WeakSet();
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || counted.has(e.target)) return;
+    counted.add(e.target);
+    const el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0);
+    if (reduce) { el.textContent = to.toLocaleString(lang); return; }
+    const t0 = performance.now(), d = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString(lang === 'he' ? 'he-IL' : lang); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .5 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  document.querySelectorAll('[data-spark]').forEach(cv => {
+    const ctx = cv.getContext('2d'), down = cv.hasAttribute('data-down');
+    const pts0 = Array.from({ length: 24 }, (_, i) => (down ? 1 - i / 23 : i / 23) * .65 + Math.random() * .18);
+    const draw = () => {
+      const w = cv.width = cv.offsetWidth * 2, h = cv.height = 92;
+      const pts = pts0.map(v => h - 10 - v * (h - 20));
+      ctx.clearRect(0, 0, w, h);
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, down ? 'rgba(255,181,71,.5)' : 'rgba(76,201,240,.5)'); g.addColorStop(1, 'transparent');
+      ctx.beginPath(); pts.forEach((y, i) => { const x = i / 23 * w; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.strokeStyle = down ? '#ffb547' : '#4cc9f0'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+    };
+    draw(); addEventListener('resize', draw);
+  });
+
+  const services = [
+    ['SkyTrace', 'https://skytrace-83z.pages.dev/', 'up'], ['IT Security Assistant', 'https://it-security-assistant-v2.vercel.app/', 'up'],
+    ['Shkhenim', 'https://shkhenim.pages.dev/', 'up'], ['Yom Beyomo', 'https://yom-beyomo.pages.dev/', 'up'],
+    ['ServicePulse', 'https://github.com/shimon3/servicepulse', 'dev'], ['Agent Dashboard', 'https://github.com/shimon3/agent-dashboard', 'dev'],
+    ['Rapido', 'https://github.com/shimon3/rapido', 'dev'], ['Market & News', 'https://market-news-7q6.pages.dev/', 'up'],
+    ['Price Comparator', 'https://pricecomparator.shmouel6.workers.dev/', 'up']
+  ];
+  const tb = $('#svc');
+  const renderServices = () => {
+    tb.innerHTML = '';
+    services.forEach(([n, url, st], i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><a href="${url}" target="_blank" rel="noopener">${n}</a></td><td><span class="st ${st}">${L()['svc.' + st]}</span></td><td class="hide-s lat">${L().types[i]}</td><td class="hide-s lat" data-lat>${st === 'up' ? (20 + Math.random() * 60 | 0) + ' ms' : '—'}</td>`;
+      tb.appendChild(tr);
+    });
+  };
+  if (!reduce) setInterval(() => tb.querySelectorAll('[data-lat]').forEach(td => { if (td.textContent !== '—') td.textContent = (18 + Math.random() * 60 | 0) + ' ms'; }), 2000);
+
+  const tc = $('#traffic'), tx = tc.getContext('2d');
+  const series = [[], [], []], scol = ['#ffb547', '#4cc9f0', '#9b8cff'];
+  for (let i = 0; i < 60; i++) series.forEach((s, j) => s.push(.3 + j * .12 + Math.random() * .2));
+  const drawTraffic = () => {
+    const w = tc.width = tc.offsetWidth * 2, h = tc.height = 340;
+    tx.clearRect(0, 0, w, h);
+    tx.strokeStyle = 'rgba(160,190,230,.1)'; tx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { tx.beginPath(); tx.moveTo(0, h * i / 4); tx.lineTo(w, h * i / 4); tx.stroke(); }
+    series.forEach((s, j) => { tx.beginPath(); s.forEach((v, i) => { const x = i / 59 * w, y = h - v * h * .9; i ? tx.lineTo(x, y) : tx.moveTo(x, y); }); tx.strokeStyle = scol[j]; tx.lineWidth = 3; tx.stroke(); });
+    tx.font = '22px JetBrains Mono, monospace';
+    ['site-A', 'site-B', 'site-C'].forEach((l, j) => { tx.fillStyle = scol[j]; tx.fillText('● ' + l, 14 + j * 150, 30); });
+  };
+  drawTraffic(); addEventListener('resize', drawTraffic);
+  if (!reduce) setInterval(() => { series.forEach(s => { s.shift(); const last = s[s.length - 1]; s.push(Math.max(.1, Math.min(.95, last + (Math.random() - .5) * .14))); }); drawTraffic(); }, 900);
+
+  const ev = $('#events'); let ei = 0;
+  const pushEvt = () => {
+    const list = L().events, [k, t] = list[ei++ % list.length];
+    const li = document.createElement('li');
+    li.innerHTML = `<time>${new Date().toLocaleTimeString(lang === 'he' ? 'he-IL' : lang)}</time><span class="${k}">${k === 'w' ? '⚠' : 'ℹ'} ${t}</span>`;
+    ev.prepend(li); while (ev.children.length > 6) ev.lastChild.remove();
+  };
+  if (!reduce) setInterval(pushEvt, 3200);
+
+  /* =====================================================
+     Baie
+     ===================================================== */
+  const units = document.querySelectorAll('.unit[data-job]');
+  let jio = null, activeJob = null;
+  const setActive = id => {
+    if (id !== activeJob && activeJob !== null) Sound.key();
+    activeJob = id;
+    units.forEach(u => { u.classList.toggle('on', u.dataset.job === id); if (u.dataset.job === id) u.classList.add('lit'); });
+    document.querySelectorAll('.job').forEach(j => j.classList.toggle('on', j.id === id));
+  };
+  const renderJobs = () => {
+    const box = $('#jobs'); box.innerHTML = '';
+    L().jobs.forEach(j => {
+      const a = document.createElement('article'); a.className = 'job' + (j.id === activeJob ? ' on' : ''); a.id = j.id;
+      a.innerHTML = `<div class="u">${j.u}</div><h3>${j.t}</h3><div class="org">${j.o}</div>` +
+        (j.s.length ? `<div class="scope">${j.s.map(s => `<span>${s}</span>`).join('')}</div>` : '') +
+        `<ul>${j.li.map(l => `<li>${l}</li>`).join('')}</ul>` + (j.w ? `<div class="win">${j.w}</div>` : '');
+      box.appendChild(a);
+    });
+    if (jio) jio.disconnect();
+    jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
+    box.querySelectorAll('.job').forEach(j => jio.observe(j));
+  };
+  units.forEach(u => u.addEventListener('click', () => { Sound.blip(); document.getElementById(u.dataset.job).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }));
+
+  /* =====================================================
+     Rôles
+     ===================================================== */
+  const roleData = [
+    ['AD', ['Windows Server', 'Active Directory', 'DNS / DHCP / GPO', 'Microsoft 365', 'Entra ID', 'Conditional Access / MFA']],
+    ['VM', ['VMware vCloud / ESXi', 'Hyper-V', 'VMware Horizon / VDI', 'Veeam', 'Acronis']],
+    ['FW', ['FortiGate', 'FortiEdge Cloud', 'Site-to-Site VPN', 'VLAN', 'Sophos']],
+    ['PS', ['SCCM / MECM', 'N-able RMM', 'PowerShell', 'Bash', 'Python']],
+    ['LX', ['Linux', 'Azure', 'Docker', 'Cloudflare Pages'], true],
+    ['WB', ['Git / GitHub', 'HTML / CSS / JS', 'React / TypeScript', 'APIs'], true]
+  ];
+  const rg = $('#roles-grid'); let rolesInstalled = false;
+  const renderRoles = () => {
+    rg.innerHTML = '';
+    roleData.forEach(([ico, feats, perso], i) => {
+      const box = document.createElement('div'); box.className = 'role-box';
+      box.innerHTML = `<h3><span class="ico">${ico}</span>${L().roles[i]}</h3>` + feats.map(f => `<div class="feat${perso ? ' perso' : ''}${rolesInstalled ? ' done' : ''}"><span class="cb"></span><span>${f}</span><span class="pg"><b></b></span></div>`).join('');
+      rg.appendChild(box);
+    });
+    $('#certs').innerHTML = L().certs.map(([n, s, p]) => `<div class="cert${p ? ' prep' : ''}"><b>${n}</b>${s}</div>`).join('');
+    $('#langs').innerHTML = L().langs.map(([n, s]) => `<span><b>${n}</b> ${s}</span>`).join('');
+  };
+  const rio2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; rio2.disconnect();
+    rg.querySelectorAll('.feat').forEach((f, i) => setTimeout(() => { f.classList.add('done'); if (i % 3 === 0) Sound.key(); }, reduce ? 0 : 200 + i * 110));
+    setTimeout(() => { rolesInstalled = true; Sound.ok(); }, reduce ? 0 : 200 + 30 * 110);
+  }), { threshold: .25 });
+  rio2.observe(rg);
+
+  /* =====================================================
+     Écran bleu (shutdown / code Konami)
+     ===================================================== */
+  const bsod = $('#bsod'); let bsodOn = false;
+  const crash = () => {
+    if (bsodOn) return; bsodOn = true;
+    Sound.pauseHum(); Sound.error();
+    bsod.classList.add('show'); bsod.setAttribute('tabindex', '-1'); bsod.focus();
+    const pct = $('#bsod-pct'); let p = 0; pct.textContent = 0;
+    const iv = setInterval(() => {
+      p = Math.min(100, p + Math.ceil(Math.random() * 14)); pct.textContent = p;
+      if (p >= 100) {
+        clearInterval(iv);
+        setTimeout(() => {
+          bsod.classList.remove('show'); bsodOn = false; window.scrollTo({ top: 0, behavior: 'instant' });
+          if (reduce) { Sound.resumeHum(); return; }
+          runBoot(() => { Sound.resumeHum(); Sound.ok(); });
+        }, 700);
+      }
+    }, 380);
+  };
+  const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let kpos = 0;
+  addEventListener('keydown', e => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = k === konami[kpos] ? kpos + 1 : (k === konami[0] ? 1 : 0);
+    if (kpos === konami.length) { kpos = 0; crash(); }
+  });
+
+  /* =====================================================
+     Terminal
+     ===================================================== */
+  const out = $('#out'), cmd = $('#cmd');
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const print = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+  const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
+  const C = {
+    help: () => { const t = L().term; print(`<span class="c">${t.helpT}</span>\n` + t.help.map(([c, d]) => `  <span class="ps">${esc(pad(c, 21))}</span>${d}`).join('\n') + `\n<span class="m">${t.tip}</span>`); },
+    whoami: () => { const t = L().term; print(`<span class="c">CORP\\samuel.bentouza</span>\n` + t.who.map(([k, v]) => `${pad(k, 13)}: ${v}`).join('\n')); },
+    'get-experience': () => { const t = L().term; print(`<span class="c">${t.expH}</span>\n` + t.exp.map(([p, r]) => `${pad(p, 17)}${r}`).join('\n') + `\n<span class="m">${t.more}</span>`); },
+    'get-skills': () => print(`<span class="c">Name                         InstallState</span>
+Windows Server / AD / GPO    Installed
+Microsoft 365 / Entra ID     Installed
+VMware vCloud / Hyper-V      Installed
+Veeam / Acronis              Installed
+FortiGate / VPN / VLAN       Installed
+SCCM / N-able RMM            Installed
+PowerShell / Bash / Python   Installed
+Linux / Azure                <span class="ps">${L().term.lab}</span>`),
+    'get-projects': () => print(services.map(([n, url, st]) => `${st === 'up' ? '<span class="c">[' + L()['svc.up'] + ']</span>' : '<span class="ps">[' + L()['svc.dev'] + ']</span>'} <a href="${url}" target="_blank" rel="noopener">${n}</a>`).join('\n')),
+    'get-certifications': () => print(`Microsoft Azure Security ........ <span class="ps">${L().term.prep}</span>
+PowerShell Administration ....... 2022
+MCSE: Productivity .............. 2017
+MCSA: Windows Server 2012 ....... OK
+CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 'IDF' : 'Tsahal'}`),
+    'test-connection': () => {
+      const t = L().term; print(t.ping, 'm');
+      [0, 1, 2].forEach(i => setTimeout(() => { Sound.key(); print(fmt(t.reply, { t: 12 + i * 3 })); }, 300 * (i + 1)));
+      setTimeout(() => { Sound.ok(); print(`${t.stats}\n<span class="c">✉ <a href="mailto:shmouel6@gmail.com">shmouel6@gmail.com</a> · <a href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/shimon3" target="_blank" rel="noopener">GitHub</a></span>`); }, 1200);
+    },
+    'get-cv': () => { print(L().term.cv, 'c'); const a = document.createElement('a'); a.href = 'assets/shmuelbentouza.pdf'; a.download = ''; a.click(); },
+    clear: () => { out.innerHTML = ''; },
+    sudo: () => { Sound.error(); print(L().term.sudo, 'e'); },
+    hire: () => { Sound.ok(); print(L().term.hire); setTimeout(() => scrollTo('#ticket'), 700); },
+    shutdown: () => { print(L().term.down, 'e'); setTimeout(crash, 600); },
+    goto: arg => {
+      const map = { supervision: '#supervision', noc: '#supervision', monitoring: '#supervision', baie: '#baie', rack: '#baie', parcours: '#baie', roles: '#roles', 'rôles': '#roles', skills: '#roles', ticket: '#ticket', contact: '#ticket', topologie: '#topologie', topology: '#topologie' };
+      const t = map[(arg || '').toLowerCase()];
+      if (!t) return print(L().term.gotoErr, 'e');
+      scrollTo(t);
+    }
+  };
+  const ALIAS = { ping: 'test-connection', ls: 'get-projects', dir: 'get-projects', cv: 'get-cv', cls: 'clear', skills: 'get-skills', experience: 'get-experience', projects: 'get-projects', certs: 'get-certifications', 'get-help': 'help', '?': 'help', contact: 'test-connection', 'stop-computer': 'shutdown', 'restart-computer': 'shutdown', reboot: 'shutdown', halt: 'shutdown', poweroff: 'shutdown' };
+  const NAMES = ['help', 'whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'Get-Certifications', 'Test-Connection', 'Get-CV', 'goto', 'clear', 'hire samuel', 'shutdown'];
+  const hist = []; let hi = 0;
+  const run = raw => {
+    const line = raw.trim(); if (!line) return;
+    Sound.blip();
+    print(`<span class="ps">PS C:\\samuel&gt;</span> ${esc(line)}`);
+    hist.push(line); hi = hist.length;
+    const low = line.toLowerCase();
+    // Commandes destructrices : écran bleu
+    if (/^(rm\s+-rf\s+\/|format\s+c:|del\s+.*system32|remove-item\s+.*system32)/.test(low)) return C.shutdown();
+    const [c0, ...rest] = line.split(/\s+/);
+    let c = c0.toLowerCase(); c = ALIAS[c] || c;
+    if (C[c]) C[c](rest.join(' '));
+    else { Sound.error(); print(fmt(L().term.unknown, { c: esc(c0) }), 'e'); }
+  };
+  $('#term-form').addEventListener('submit', e => { e.preventDefault(); run(cmd.value); cmd.value = ''; });
+  cmd.addEventListener('keydown', e => {
+    e.stopPropagation(); // pas de code Konami pendant la saisie
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) cmd.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ''; }
+    else if (e.key === 'Tab') { e.preventDefault(); const v = cmd.value.toLowerCase(); const m = NAMES.find(n => n.toLowerCase().startsWith(v) && v); if (m) cmd.value = m; }
+    else if (e.key.length === 1) Sound.key();
+  });
+  const resetTerminal = () => { out.innerHTML = ''; print(L().term.hello, 'm'); print(L().term.start); };
+  const renderChips = () => {
+    const chips = $('#chips'); chips.innerHTML = '';
+    L().chips.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', () => run(c)); chips.appendChild(b); });
+  };
+
+  /* =====================================================
+     Ticket
+     ===================================================== */
+  const tid = 'INC-' + String(Date.now()).slice(-6);
+  let ticketState = 'tk.new';
+  const renderTicket = () => {
+    $('#tid').textContent = tid + ' · ' + L()[ticketState];
+    const fill = (sel, arr) => { const s = $(sel), i = Math.max(0, s.selectedIndex); s.innerHTML = arr.map(o => `<option>${o}</option>`).join(''); s.selectedIndex = i; };
+    fill('#cat', L()['tk.cats']); fill('#pri', L()['tk.pris']);
+  };
+  $('#ticket-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, st = $('#form-status');
+    $('#subject').value = `[${tid}] ${f.category.value} · ${f.priority.value}`;
+    st.textContent = L()['tk.sending']; st.style.color = 'var(--muted)';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error();
+      f.reset(); ticketState = 'tk.assigned'; renderTicket(); Sound.ok();
+      st.textContent = fmt(L()['tk.ok'], { id: tid }); st.style.color = 'var(--cyan)';
+    } catch {
+      Sound.error(); st.textContent = L()['tk.err']; st.style.color = 'var(--coral)';
+    }
+  });
+
+  /* =====================================================
+     Changement de langue
+     ===================================================== */
+  const applyLang = (l, first) => {
+    lang = l; localStorage.setItem('portfolio-language', l);
+    root.lang = l; root.dir = l === 'he' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i]').forEach(el => { const v = L()[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+    document.querySelectorAll('[data-ih]').forEach(el => { el.innerHTML = L()[el.dataset.ih]; });
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+    svg.setAttribute('aria-label', L()['topo.aria']);
+    nodes.forEach(n => { n.sub.textContent = L().nodes[n.k][0]; n.g.setAttribute('aria-label', n.t + ' — ' + L().nodes[n.k][1]); });
+    renderServices(); renderJobs(); renderRoles(); renderChips(); renderTicket(); paintSnd();
+    ev.innerHTML = ''; ei = 0; for (let i = 0; i < 4; i++) pushEvt();
+    resetTerminal();
+    document.querySelectorAll('[data-count]').forEach(el => { if (counted.has(el)) el.textContent = (+el.dataset.count).toLocaleString(l === 'he' ? 'he-IL' : l); });
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { Sound.blip(); applyLang(b.dataset.lang); }));
+  applyLang(lang, true);
+
+  // Démarrage après la traduction (pour que l'écran de boot soit dans la bonne langue)
+  if (boot.style.display !== 'none') runBoot();
+
+  /* ---------- Apparition au défilement + menu actif ---------- */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+  const navLinks = document.querySelectorAll('nav a');
+  const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main > section').forEach(s => nio.observe(s));
+})();
+</script>
 </body>
 </html>

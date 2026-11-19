@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Portfolio de Samuel Bentouza, administrateur système spécialisé en infrastructure Windows, Microsoft 365, automatisation et cybersécurité.">
+    <link rel="canonical" href="https://myportfolio-147.pages.dev/classique">
+    <meta property="og:title" content="Samuel Bentouza | Administrateur Système">
+    <meta property="og:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://myportfolio-147.pages.dev/classique">
+    <meta property="og:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Samuel Bentouza | Administrateur Système">
+    <meta name="twitter:description" content="Infrastructure Windows, Microsoft 365, cybersécurité, automatisation et projets web.">
+    <meta name="twitter:image" content="https://myportfolio-147.pages.dev/assets/og-image.png">
+    <title>Samuel Bentouza | Administrateur Système</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css?v=20261011-1">
+</head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="ui.skip">Aller au contenu</a>
+
+    <header id="header">
+        <nav class="navbar container" aria-label="Navigation principale" data-i18n-aria-label="ui.mainNav">
+            <a href="#hero" class="logo" aria-label="Accueil" data-i18n-aria-label="ui.home"><span data-i18n="brand.name" style="color: inherit;">Samuel Bentouza</span><span>.</span></a>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false" data-i18n-aria-label="ui.openMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">À propos</a></li>
+                <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Expérience</a></li>
+                <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a></li>
+                <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#contact" class="nav-link nav-cta" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+
+            <div class="controls-wrapper">
+                <div class="lang-switcher" aria-label="Choix de la langue" data-i18n-aria-label="ui.languageChoice">
+                    <button class="lang-btn active" data-lang="fr">FR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="he">עב</button>
+                </div>
+                <div class="lang-dropdown">
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Choisir la langue" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="ui.chooseLanguage">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                    </button>
+                    <div class="lang-menu" id="lang-menu">
+                        <button class="lang-btn active" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="he">עב</button>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème" data-i18n-aria-label="ui.changeTheme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="hero" class="hero section">
+            <canvas class="fx-particles" aria-hidden="true"></canvas>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="eyebrow" data-i18n="hero.subtitle">Bonjour, je suis Samuel Bentouza</p>
+                    <h1 data-i18n="hero.title">Administrateur Système</h1>
+                    <p class="hero-role" data-i18n="hero.role">Infrastructure • Windows • Microsoft 365 • Sécurité</p>
+                    <p class="hero-bio" data-i18n="hero.bio">J'administre, sécurise et améliore des environnements informatiques de production, avec une approche orientée stabilité, disponibilité et automatisation.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">Voir mes projets</a>
+                        <div class="cv-dropdown">
+                            <button type="button" class="btn btn-secondary cv-toggle" id="cv-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="cv-menu" data-i18n="hero.cv">Télécharger mon CV</button>
+                            <div class="cv-menu" id="cv-menu" role="menu" hidden>
+                                <a href="assets/shmuelbentouza.pdf" download role="menuitem"><i class="fas fa-file-pdf"></i> <span data-i18n="hero.cvPdf">CV en PDF</span></a>
+                                <a href="assets/shmuelbentouza.docx" download role="menuitem"><i class="fas fa-file-word"></i> <span data-i18n="hero.cvWord">CV en Word</span></a>
+                            </div>
+                        </div>
+                        <a href="https://skytrace-83z.pages.dev/" class="text-link skytrace-hero-link" target="_blank" rel="noopener noreferrer" data-i18n="hero.skytraceLive">Voir SkyTrace en direct</a>
+                        <a href="#contact" class="text-link" data-i18n="hero.contact">Me contacter <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <ul class="hero-highlights" aria-label="Points clés" data-i18n-aria-label="ui.keyPoints">
+                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point1">Support et administration N2/N3</span></li>
+                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point2">Environnements multi-sites</span></li>
+                        <li><i class="fas fa-circle-check"></i><span data-i18n="hero.point3">Automatisation PowerShell et Bash</span></li>
+                    </ul>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="terminal-card">
+                        <div class="terminal-top"><span></span><span></span><span></span></div>
+                        <div class="terminal-body">
+                            <p><span class="prompt">PS&gt;</span> Get-ITProfile</p>
+                            <p class="output">Role        : System Administrator</p>
+                            <p class="output">Focus       : Infrastructure & Security</p>
+                            <p class="output">Automation  : PowerShell / Bash</p>
+                            <p class="output">Cloud       : Microsoft 365 / Azure</p>
+                            <p><span class="prompt">PS&gt;</span> <span class="cursor">_</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section section-alt">
+            <div class="container narrow">
+                <p class="section-kicker" data-i18n="about.kicker">Profil</p>
+                <h2 class="section-title" data-i18n="about.title">À propos</h2>
+                <div class="about-grid">
+                    <div>
+                        <p class="lead" data-i18n="about.lead">Administrateur système expérimenté, spécialisé dans les infrastructures Windows, Microsoft 365 et les environnements de production.</p>
+                        <p data-i18n="about.p1">Je travaille sur l'administration de Windows Server, Active Directory, GPO, DNS, la virtualisation, la sauvegarde, la supervision et la résolution d'incidents.</p>
+                        <p data-i18n="about.p2">Mon objectif est de rendre les systèmes plus fiables, plus sûrs et plus simples à exploiter grâce aux bonnes pratiques et à l'automatisation.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3 data-i18n="about.valueTitle">Ce que j'apporte</h3>
+                        <ul>
+                            <li><i class="fas fa-shield-halved"></i><span data-i18n="about.value1">Stabilité et sécurité des services</span></li>
+                            <li><i class="fas fa-screwdriver-wrench"></i><span data-i18n="about.value2">Diagnostic méthodique et résolution d'incidents</span></li>
+                            <li><i class="fas fa-gears"></i><span data-i18n="about.value3">Automatisation des tâches récurrentes</span></li>
+                            <li><i class="fas fa-people-group"></i><span data-i18n="about.value4">Collaboration avec les équipes réseau, sécurité et support</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-row" aria-label="Chiffres clés" data-i18n-aria-label="stats.label">
+                    <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="stats.years">Années d'expérience</span></div>
+                    <div class="stat"><strong data-count="3000" data-suffix="+">3 000+</strong><span data-i18n="stats.workstations">Postes remplacés</span></div>
+                    <div class="stat"><strong data-count="500" data-suffix="+">500+</strong><span data-i18n="stats.users">Utilisateurs d'un site déployé</span></div>
+                </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="container">
+                <p class="section-kicker" data-i18n="experience.kicker">Parcours</p>
+                <h2 class="section-title" data-i18n="experience.title">Expérience professionnelle</h2>
+                <div class="timeline anim-timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div><h3 data-i18n="experience.one.title">Administrateur Système | Infrastructure & Sécurité</h3><p data-i18n="experience.one.company">ONE Technologies · pour Alon Blue Square · Israël</p></div>
+                                <span data-i18n="experience.one.date">Avril 2025 — Présent</span>
+                            </div>
+                            <ul>
+                                <li data-i18n="experience.one.p1">Administration de Windows Server, Active Directory, DNS et GPO pour des infrastructures clients multi-sites.</li>
+                                <li data-i18n="experience.one.p2">Gestion Microsoft 365, Exchange Online, utilisateurs, permissions et sécurité.</li>
+                                <li data-i18n="experience.one.p3">Support N2/N3, sauvegarde, virtualisation, supervision et participation aux projets d'infrastructure.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div><h3 data-i18n="experience.ness.title">Ingénieur Système</h3><p data-i18n="experience.ness.company">Ness Technologies · pour l’Israel Airports Authority (aéroport Ben Gourion)</p></div>
+                                <span>2022 — 2024</span>
+                            </div>
+                            <ul>
+                                <li data-i18n="experience.ness.p1">Gestion et migration de postes Windows via SCCM dans un environnement à grande échelle.</li>
+                                <li data-i18n="experience.ness.p2">Support N2/N3, Active Directory, DNS, GPO et VMware Horizon/VDI.</li>
+                                <li data-i18n="experience.ness.p3">Création de scripts PowerShell et Bash pour automatiser les opérations.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div><h3 data-i18n="experience.mamram.title">Technicien Réseau & Gestionnaire Réseau</h3><p data-i18n="experience.mamram.company">Unité MAMRAM · Armée de Défense d'Israël</p></div>
+                                <span>2015 — 2021</span>
+                            </div>
+                            <ul>
+                                <li data-i18n="experience.mamram.p1">Administration des utilisateurs, postes, serveurs et équipements réseau.</li>
+                                <li data-i18n="experience.mamram.p2">Maintenance d'environnements sensibles selon des procédures de sécurité strictes.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <p class="section-kicker" data-i18n="skills.kicker">Expertise</p>
+                <h2 class="section-title" data-i18n="skills.title">Compétences techniques</h2>
+                <div class="skills-grid">
+                    <article class="skill-card anim-card"><i class="fas fa-server"></i><h3 data-i18n="skills.systems">Systèmes</h3><div class="tags"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>DNS / DHCP</span><span>Linux</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-cloud"></i><h3 data-i18n="skills.cloud">Cloud & Microsoft 365</h3><div class="tags"><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Azure</span><span>Intune</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-shield-halved"></i><h3 data-i18n="skills.security">Sécurité</h3><div class="tags"><span>FortiGate</span><span>VPN / IPsec</span><span>Hardening</span><span>Segmentation</span><span>Sophos</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-layer-group"></i><h3 data-i18n="skills.virtualization">Virtualisation & sauvegarde</h3><div class="tags"><span>VMware</span><span>Hyper-V</span><span>Horizon VDI</span><span>Veeam</span><span>Acronis</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-code"></i><h3 data-i18n="skills.automation">Automatisation</h3><div class="tags"><span>PowerShell</span><span>Bash</span><span>Python</span><span>Git / GitHub</span><span>APIs</span></div></article>
+                    <article class="skill-card anim-card"><i class="fas fa-infinity"></i><h3 data-i18n="skills.devops">DevOps & Web</h3><div class="tags"><span>Docker</span><span>CI/CD</span><span>HTML / CSS / JS</span><span>React</span><span>Cloudflare Pages</span></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <p class="section-kicker" data-i18n="projects.kicker">Réalisations</p>
+                <h2 class="section-title" data-i18n="projects.title">Projets & applications</h2>
+                <p class="section-intro" data-i18n="projects.intro">Une sélection de projets fonctionnels mêlant cybersécurité, administration système et développement web.</p>
+
+                <div class="project-filters" role="group" aria-label="Filtrer les projets" data-i18n-aria-label="ui.filterProjects">
+                    <button class="filter-btn active" data-filter="all" data-i18n="projects.filters.all">Tous</button>
+                    <button class="filter-btn" data-filter="security" data-i18n="projects.filters.security">Cybersécurité</button>
+                    <button class="filter-btn" data-filter="web" data-i18n="projects.filters.web">Applications web</button>
+                    <button class="filter-btn" data-filter="system" data-i18n="projects.filters.system">Système</button>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card anim-card" data-category="system">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/powershell-automation.webp?v=20261008-5" alt="Illustration du projet Automatisation PowerShell" width="558" height="320" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Automation</span></div>
+                    <h3 data-i18n="projects.powershell.title">Automatisation PowerShell</h3>
+                    <p data-i18n="projects.powershell.desc">Scripts d'automatisation pour la gestion des utilisateurs, les rapports, la maintenance et les opérations Microsoft 365.</p>
+                    <div class="project-tags"><span>PowerShell</span><span>Active Directory</span><span>Microsoft 365</span></div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="system security">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/infrastructure-lab.webp?v=20261008-5" alt="Illustration du laboratoire Infrastructure IT" width="554" height="326" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Lab</span></div>
+                    <h3 data-i18n="projects.lab.title">Laboratoire Infrastructure IT</h3>
+                    <p data-i18n="projects.lab.desc">Environnement d'entreprise simulé avec Active Directory, DNS, DHCP, serveurs de fichiers, GPO et scénarios de sécurisation.</p>
+                    <div class="project-tags"><span>Windows Server</span><span>AD</span><span>DNS / DHCP</span><span>GPO</span></div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card featured" data-category="security web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/it-security-assistant.webp?v=20261008-5" alt="Illustration de IT Security Assistant" width="551" height="333" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.security.category">Cybersécurité</span><span>React · TypeScript</span></div>
+                    <h3>IT Security Assistant</h3>
+                    <p data-i18n="projects.security.desc">Suite d'outils pour analyser des URL, e-mails, domaines, adresses IP, certificats SSL, en-têtes HTTP, hash, mots de passe et QR codes.</p>
+                    <div class="project-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Supabase</span></div>
+                    <div class="project-links">
+                    <a href="https://it-security-assistant-v2.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="system web">
+                      <div class="project-visual project-image-visual"><img src="assets/projects/agent.webp?v=20261018" alt="Capture de l’interface Agent Dashboard" width="1536" height="1024" loading="lazy" decoding="async"></div>
+                      <div class="project-info">
+                        <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>Electron · Git</span></div>
+                        <h3>Agent Dashboard</h3>
+                        <p data-i18n="projects.agentdashboard.desc">Tableau de bord local pour suivre et piloter des agents de développement, avec isolation des exécutions et validations de sécurité en cours.</p>
+                        <div class="project-tags"><span>Electron</span><span>Windows</span><span>Git</span><span>Tests</span></div>
+                        <div class="project-links"><a href="https://github.com/shimon3/agent-dashboard" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.source">Code source</span></a></div>
+                      </div>
+                    </article>
+                    <article class="project-card anim-card" data-category="system security web">
+                      <div class="project-visual project-image-visual"><img src="assets/projects/service.webp?v=20261018" alt="Illustration du projet ServicePulse" width="1672" height="941" loading="lazy" decoding="async"></div>
+                      <div class="project-info">
+                        <div class="project-meta"><span data-i18n="projects.system">Administration système</span><span>GitHub · Vercel</span></div>
+                        <h3>ServicePulse</h3>
+                        <p data-i18n="projects.servicepulse.desc">Projet en développement : inventaire privé des dépôts, domaines et déploiements, avec accès administrateur unique.</p>
+                        <div class="project-tags"><span>GitHub API</span><span>Vercel</span><span>Monitoring</span></div>
+                        <div class="project-links"><a href="https://github.com/shimon3/servicepulse" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.source">Code source</span></a></div>
+                      </div>
+                    </article>
+
+                </div>
+
+                <section class="skytrace-showcase" aria-labelledby="skytrace-showcase-title">
+                    <h3 class="section-kicker" id="skytrace-showcase-title" data-i18n="projects.skytrace.heading">SkyTrace - démo interactive</h3>
+                    <div class="skytrace-featured-grid">
+<article class="project-card anim-card skytrace-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/skytrace.webp?v=20261008-6" alt="Illustration de SkyTrace" width="554" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    <span class="skytrace-illustration" data-i18n="projects.skytrace.illustration">Illustration</span>
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
+                    <h3>SkyTrace</h3>
+                    <p data-i18n="projects.skytrace.desc">Suivi des vols en temps réel au-dessus d\'Israël et de la région, sur données ADS-B ouvertes. Carte interactive, recherche par vol, indicatif ou aéroport, filtres.</p>
+                    <p class="skytrace-value" data-i18n="projects.skytrace.value">Ce projet montre ma capacité à relier des données externes à une interface interactive, multilingue et utilisable sur mobile.</p>
+                    <p class="skytrace-guide" data-i18n="projects.skytrace.guide">Cherchez TLV, ajustez l'altitude, ouvrez la fiche d'un avion.</p>
+                    <div class="project-tags skytrace-features">
+                        <span data-i18n="projects.skytrace.adsb">Données ADS-B en direct</span>
+                        <span data-i18n="projects.skytrace.map">Carte interactive</span>
+                        <span data-i18n="projects.skytrace.languages">FR / EN / HE avec RTL</span>
+                        <span data-i18n="projects.skytrace.mobile">Affichage mobile</span>
+                        <span data-i18n="projects.skytrace.filters">Filtres</span>
+                    </div>
+                    <p class="skytrace-tech">Leaflet · Cloudflare Pages</p>
+                    <div class="project-links"><a href="https://skytrace-83z.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.skytrace.open">Ouvrir la démo en direct</span></a></div>
+                    </div>
+                    </article>
+                    </div>
+                </section>
+
+                <h3 class="section-kicker" id="personal-projects-title" data-i18n="projects.personalTitle">Projets personnels</h3>
+                <div class="projects-grid" id="personal-projects-grid">
+                    <article class="project-card anim-card" data-category="web">
+                      <div class="project-visual project-image-visual"><img src="assets/projects/shkhenim.webp?v=20261109" alt="Capture de la page d’accueil de Shkhenim" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
+                      <div class="project-info">
+                        <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages · D1</span></div>
+                        <h3>Shkhenim — שכנים</h3>
+                        <p data-i18n="projects.shkhenim.desc">Plateforme de quartier reliant habitants et prestataires locaux, avec annonces, messagerie privée et notifications.</p>
+                        <div class="project-tags"><span>Cloudflare Pages</span><span>D1</span><span>FR / HE / EN</span></div>
+                        <div class="project-links"><a href="https://shkhenim.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a><a href="https://github.com/shimon3/shkhenim" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>
+                      </div>
+                    </article>
+                    <article class="project-card anim-card" data-category="web">
+                      <div class="project-visual project-image-visual"><img src="assets/projects/yom-beyomo.webp?v=20261109" alt="Capture de la page d’accueil de Yom Beyomo" width="728" height="410" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'"></div>
+                      <div class="project-info">
+                        <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Cloudflare Pages</span></div>
+                        <h3>Yom Beyomo — יום ביומו</h3>
+                        <p data-i18n="projects.yombeyomo.desc">Site de consultation de contenus d'étude quotidienne, notamment Hayom Yom, en cours d'amélioration.</p>
+                        <div class="project-tags"><span>Web</span><span>Cloudflare Pages</span><span>Hayom Yom</span></div>
+                        <div class="project-links"><a href="https://yom-beyomo.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a><a href="https://github.com/shimon3/yom-beyomo" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a></div>
+                      </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="system web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/rapido.webp?v=20261012-1" alt="Aperçu de Rapido, gestionnaire de téléchargement" data-i18n-alt="projects.rapido.alt" width="1116" height="640" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.rapido.category">Outil Windows</span><span>Python</span></div>
+                    <h3>Rapido</h3>
+                    <p data-i18n="projects.rapido.desc">Gestionnaire de téléchargement auto-hébergé : téléchargement multi-connexions avec reprise après coupure ou redémarrage, capture des vidéos, planificateur et extension Chrome qui intercepte les téléchargements.</p>
+                    <div class="project-tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>yt-dlp</span><span>Chrome Extension</span></div>
+                    <div class="project-links">
+                    <a href="https://github.com/shimon3/rapido" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i><span data-i18n="projects.rapido.download">Suivre le développement</span></a>
+                    <a href="https://github.com/shimon3/rapido" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i><span data-i18n="projects.source">Code source</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/kids-play-v2.webp?v=20261008-5" alt="Illustration de Kids Play V2" width="558" height="314" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.kids.category">Jeux pour enfants</span></div>
+                    <h3>Kids Play V2</h3>
+                    <p data-i18n="projects.kids.desc">Plateforme de jeux éducatifs et ludiques pour enfants, conçue pour une utilisation simple sur ordinateur, tablette et mobile.</p>
+                    <div class="project-tags"><span>Web App</span><span>Responsive</span><span>Cloudflare Pages</span><span>Kids</span></div>
+                    <div class="project-links">
+                    <a href="https://kidsplayv2.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/carnet-paroles.webp?v=20261008-5" alt="Illustration de Carnet de Paroles" width="1024" height="684" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>Supabase</span></div>
+                    <h3>Carnet de Paroles</h3>
+                    <p data-i18n="projects.lyrics.desc">Application multilingue pour enregistrer, rechercher, classer et consulter des paroles, avec favoris, prise en charge RTL et mode karaoké.</p>
+                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>RTL</span></div>
+                    <div class="project-links">
+                    <a href="https://carnet-paroles.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/price-comparator.webp?v=20261008-5" alt="Illustration de Price Comparator" width="548" height="306" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.price.category">Comparaison internationale</span></div>
+                    <h3>Price Comparator</h3>
+                    <p data-i18n="projects.price.desc">Comparateur international de prix de mode permettant de choisir une marque et plusieurs pays, puis d'accéder rapidement aux boutiques locales correspondantes.</p>
+                    <div class="project-tags"><span>Web App</span><span>Cloudflare Workers</span><span>Responsive</span><span>i18n</span></div>
+                    <div class="project-links">
+                    <a href="https://pricecomparator.shmouel6.workers.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    <article class="project-card anim-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/market-news.webp?v=20261008-5" alt="Illustration de Market & News" width="554" height="332" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span data-i18n="projects.market.category">Actualité & marchés</span></div>
+                    <h3>Market & News</h3>
+                    <p data-i18n="projects.market.desc">Application combinant des flux RSS publics et des indicateurs de marché, avec des synthèses d'actualité et des analyses consacrées à Israël, à l'international et aux marchés financiers.</p>
+                    <div class="project-tags"><span>RSS</span><span>Market Data</span><span>Cloudflare Pages</span><span>Responsive</span></div>
+                    <div class="project-links">
+                    <a href="https://market-news-7q6.pages.dev/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i><span data-i18n="projects.live">Voir le site</span></a>
+                    </div>
+                    </div>
+                    </article>
+
+                    
+
+                    <article class="project-card anim-card" data-category="web">
+                    <div class="project-visual project-image-visual">
+                    <img src="assets/projects/portfolio.webp?v=20261008-5" alt="Illustration du portfolio personnel" width="562" height="334" loading="lazy" decoding="async" onerror="this.closest('.project-image-visual').style.display='none'">
+                    </div>
+                    <div class="project-info">
+                    <div class="project-meta"><span data-i18n="projects.webapp">Application web</span><span>FR · EN · HE</span></div>
+                    <h3 data-i18n="projects.portfolio.title">Portfolio personnel</h3>
+                    <p data-i18n="projects.portfolio.desc">Portfolio responsive et trilingue présentant mon parcours, mes compétences et mes projets techniques.</p>
+                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>i18n</span></div>
+                    </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section section-alt">
+            <div class="container contact-grid">
+                <div>
+                    <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
+                    <h2 class="section-title left" data-i18n="contact.title">Contact</h2>
+                    <p class="contact-copy" data-i18n="contact.copy">Disponible pour des opportunités en administration système, infrastructure, sécurité et automatisation.</p>
+                    <div class="contact-links">
+                        <a href="mailto:shmouel6@gmail.com"><i class="fas fa-envelope"></i>shmouel6@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/samuel-bentouza" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i>LinkedIn</a>
+                        <a href="https://github.com/shimon3" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/myegjjlg" method="POST">
+                    <label><span data-i18n="contact.name">Nom</span><input type="text" name="name" required autocomplete="name"></label>
+                    <label><span data-i18n="contact.email">E-mail</span><input type="email" name="email" required autocomplete="email"></label>
+                    <label><span data-i18n="contact.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+                    <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+                    <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Envoyer le message</button>
+                    <p class="form-note" id="form-note" data-i18n="contact.note" role="status" aria-live="polite">Je réponds généralement sous 48 heures.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> <span data-i18n="brand.name">Samuel Bentouza</span>. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+            <a href="#hero" data-i18n="footer.top">Retour en haut <i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <div class="fx-cursor-halo" aria-hidden="true"></div>
+    <div class="fx-cursor-dot" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
