@@ -252,7 +252,8 @@ html.asm-on :is(
     .contact-form > label, .contact-form > .btn, .footer-inner > *
 ):not(.asm-done) { opacity: 0 !important; }
 
-html.asm-on .asm-done { animation: asmIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+/* fill-mode backwards : aucun clip-path ne reste après l'animation (sinon les menus déroulants sont coupés) */
+html.asm-on .asm-done { animation: asmIn .45s cubic-bezier(.2, .8, .2, 1) backwards; }
 @keyframes asmIn {
     from { opacity: 0; filter: blur(6px); clip-path: inset(0 100% 0 0); }
     to   { opacity: 1; filter: none; clip-path: inset(0 0 0 0); }
@@ -371,7 +372,8 @@ html.asm-on .asm-done { animation: asmIn .45s cubic-bezier(.2, .8, .2, 1) both; 
 }
 #asm-bar button:hover { border-color: #ffb547; }
 #asm-bar button.main { background: #ffb547; color: #120f0a; border-color: #ffb547; }
-#asm-bar.mini .dots, #asm-bar.mini .track, #asm-bar.mini .count, #asm-bar.mini [data-act="speed"], #asm-bar.mini [data-act="skip"], #asm-bar.mini .main { display: none; }
+#asm-bar button[data-act="auto"].on { border-color: #ffb547; color: #ffb547; background: rgba(255, 181, 71, .1); }
+#asm-bar.mini .dots, #asm-bar.mini .track, #asm-bar.mini .count, #asm-bar.mini [data-act="speed"], #asm-bar.mini [data-act="skip"], #asm-bar.mini .main, #asm-bar.mini [data-act="auto"] { display: none; }
 
 @media (max-width: 700px) {
     #asm-bar { gap: 8px; padding: 7px 8px 7px 12px; bottom: 10px; font-size: .78rem; }

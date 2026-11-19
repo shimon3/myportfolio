@@ -28,13 +28,13 @@
 
   const T = {
     fr: { press: 'Appuyez sur <kbd>Espace</kbd> ou touchez l’écran — {n} agents déploient cette page',
-          agents: 'agents', layers: 'couches', ready: 'Prêt', build: 'Déploiement', pause: 'En pause', done: 'En ligne ✓',
+          agents: 'agents', layers: 'couches', ready: 'Prêt', build: 'Déploiement', tour: 'Visite', pause: 'En pause', done: 'En ligne ✓',
           skip: 'Tout afficher', replay: 'Rejouer', touch: 'Touchez l’écran — {n} agents déploient cette page' },
     en: { press: 'Press <kbd>Space</kbd> or tap — {n} agents will deploy this page',
-          agents: 'agents', layers: 'layers', ready: 'Ready', build: 'Deploying', pause: 'Paused', done: 'Online ✓',
+          agents: 'agents', layers: 'layers', ready: 'Ready', build: 'Deploying', tour: 'Touring', pause: 'Paused', done: 'Online ✓',
           skip: 'Show all', replay: 'Replay', touch: 'Tap the screen — {n} agents will deploy this page' },
     he: { press: 'לחצו <kbd>רווח</kbd> או געו במסך — {n} סוכנים יבנו את הדף',
-          agents: 'סוכנים', layers: 'שכבות', ready: 'מוכן', build: 'בפריסה', pause: 'מושהה', done: 'באוויר ✓',
+          agents: 'סוכנים', layers: 'שכבות', ready: 'מוכן', build: 'בפריסה', tour: 'סיור', pause: 'מושהה', done: 'באוויר ✓',
           skip: 'הצג הכל', replay: 'הפעל שוב', touch: 'געו במסך — {n} סוכנים יבנו את הדף' }
   };
   const tr = k => (T[root.lang] || T.fr)[k];
@@ -61,6 +61,10 @@
 
   let state = 'ready';        // ready | build | pause | done
   let speed = 1;
+  let auto = true;            // défilement automatique vers le bas
+  let touring = false;
+  let settledSince = 0;
+  let userHoldUntil = 0;      // pause du défilement auto après une action de l'utilisateur
 
   // ---------- Agents ----------
   const makeAgent = (a, parent, withTag) => {
@@ -140,6 +144,8 @@
       if (!pending.has(el)) continue;
       work(ag, el);
     }
+    // Défilement automatique : quand l'écran courant est construit, on descend
+    tour(now);
     // Agents libres : flânent dans l'écran
     if (!queue.length) {
       agents.forEach(ag => {
@@ -148,7 +154,34 @@
       });
     }
   };
+  const pendingInView = () => {
+    for (const el of pending) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 && r.height < 2) continue;
+      if (r.bottom > 60 && r.top < innerHeight - 70) return true;
+    }
+    return false;
+  };
+  function tour(now) {
+    const busy = agents.some(a => a.busy);
+    const wasTouring = touring;
+    touring = false;
+    if (!auto || now < userHoldUntil || busy || queue.length || pendingInView()) { settledSince = 0; if (wasTouring) render(); return; }
+    if (!settledSince) { settledSince = now; return; }
+    if (now - settledSince < 650 / speed) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (scrollY >= max - 4) return;
+    settledSince = 0;
+    touring = true;
+    window.scrollTo({ top: Math.min(max, scrollY + innerHeight * 0.7), behavior: 'smooth' });
+    render();
+  }
   setInterval(dispatch, 60);
+
+  // L'utilisateur fait défiler lui-même : on lui laisse la main quelques secondes
+  const hold = () => { userHoldUntil = performance.now() + 4000; };
+  ['wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, hold, { passive: true }));
+  window.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) hold(); });
 
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -181,6 +214,7 @@
     <span class="track"><b></b></span>
     <span class="status" aria-live="polite"></span>
     <button type="button" class="main" data-act="play" aria-label="Play / pause">▶</button>
+    <button type="button" data-act="auto" aria-pressed="true">Auto</button>
     <button type="button" data-act="speed" aria-label="Vitesse">1x</button>
     <button type="button" data-act="skip"></button>
     <button type="button" data-act="replay" aria-label="Rejouer">↻</button>`;
@@ -191,7 +225,9 @@
     $('[data-k="agents"]').textContent = `${agentCount} ${tr('agents')}`;
     $('[data-k="layers"]').textContent = `${doneCount} / ${total} ${tr('layers')}`;
     $('.track b').style.width = (doneCount / total * 100) + '%';
-    $('.status').textContent = tr(state);
+    $('.status').textContent = tr(state === 'build' && touring ? 'tour' : state);
+    $('[data-act="auto"]').classList.toggle('on', auto);
+    $('[data-act="auto"]').setAttribute('aria-pressed', String(auto));
     $('[data-act="play"]').textContent = state === 'build' ? '❚❚' : '▶';
     $('[data-act="speed"]').textContent = speed + 'x';
     $('[data-act="skip"]').textContent = mobile ? '⏭' : tr('skip');
@@ -272,6 +308,8 @@
       else if (state === 'build') state = 'pause';
       else if (state === 'pause') state = 'build';
       else if (state === 'done') replay();
+    } else if (act === 'auto') {
+      auto = !auto; userHoldUntil = 0;
     } else if (act === 'speed') {
       speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
     } else if (act === 'skip') skipAll();
