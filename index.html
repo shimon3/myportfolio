@@ -218,7 +218,7 @@ nav a:hover, nav a.on { color: var(--text); background: var(--panel); }
 .feat.done .cb::after { content: '✓'; font-weight: 700; }
 .feat.done .pg b { width: 100%; }
 .feat.perso { color: var(--muted); }
-.certs { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.certs { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 .cert { border: 1px dashed #33415a; border-radius: 6px; padding: 12px 14px; font: 400 .82rem var(--mono); }
 .cert b { display: block; font: 700 .95rem var(--sans); margin-bottom: 2px; }
 .cert.prep { border-color: var(--amber); color: var(--amber); }
@@ -259,6 +259,68 @@ form input:focus, form textarea:focus, form select:focus { border-color: var(--a
 
 footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 26px 0 40px; font: 400 .78rem var(--mono); color: var(--muted); position: relative; z-index: 1; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Animations de mise en service ----------
+   .wait : en attente d'apparition · .play : joue une seule fois, puis retiré */
+:root { --out: cubic-bezier(.23, 1, .32, 1); --dir: 1; }
+[dir="rtl"] { --dir: -1; }
+.btn { transition: background-color .2s, border-color .2s, color .2s, transform .16s var(--out); }
+.btn:active, .chips button:active { transform: scale(.97); }
+.wait.title, .wait > .unit, .wait > .cert, .wait > .inc, .wait.trace > div, .wait .pipe li { opacity: 0; }
+
+/* Fil de liaison : progression dans la page */
+@supports (animation-timeline: scroll()) {
+  body > header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left; animation: link-up linear; animation-timeline: scroll(root); }
+  [dir="rtl"] body > header::after { transform-origin: right; }
+}
+@keyframes link-up { to { transform: scaleX(1); } }
+
+/* Titres */
+.title.play { animation: title-in .6s var(--out) backwards; }
+@keyframes title-in { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+[dir="rtl"] .title.play { animation-name: title-in-r; }
+@keyframes title-in-r { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% 0 -10% 0); } }
+
+/* Baie : les serveurs se glissent dans le rack, de bas en haut */
+.rack.play > .unit { animation: rack-in .55s var(--out) backwards; animation-delay: calc((8 - var(--n)) * 80ms); }
+@keyframes rack-in { from { opacity: 0; transform: translateZ(70px) translateX(60px); } }
+.unit.on .grill { animation: disk .5s steps(3) infinite; }
+@keyframes disk { to { background-position: 7px 0; } }
+@media (max-width: 900px) {
+  .job { position: relative; }
+  .job.on::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 22px; background: linear-gradient(90deg, transparent, rgba(76, 201, 240, .45), transparent); transform: translateX(-100%); animation: sweep 1s var(--out); }
+}
+@keyframes sweep { to { transform: translateX(240%); } }
+
+/* Incidents : le ticket reçoit son tampon « clôturé » */
+.inc header { position: static; background: none; border: 0; backdrop-filter: none; }
+.incidents.play > .inc { animation: rise .5s var(--out) backwards; animation-delay: calc(var(--n) * 90ms); }
+.incidents.play .closed { animation: stamp .35s var(--out) backwards; animation-delay: calc(500ms + var(--n) * 220ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-10deg) scale(1.7); } }
+
+/* Certifications : contrôle, puis validation */
+.cert { position: relative; overflow: hidden; padding-inline-end: 46px; }
+.cert .seal { position: absolute; top: 12px; inset-inline-end: 12px; width: 24px; height: 24px; fill: none; stroke: var(--cyan); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cert .seal * { stroke-dasharray: 1; }
+.certs.play > .cert { animation: rise .45s var(--out) backwards; animation-delay: calc(var(--n) * 80ms); }
+.certs.play > .cert::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(76, 201, 240, .16)); border-right: 1px solid var(--cyan); transform: translateX(-101%); animation: sweep .8s cubic-bezier(.77, 0, .175, 1); animation-delay: calc(250ms + var(--n) * 140ms); }
+.certs.play .seal circle { animation: draw .45s var(--out) backwards; animation-delay: calc(800ms + var(--n) * 140ms); }
+.certs.play .seal path { animation: draw .3s var(--out) backwards; animation-delay: calc(1050ms + var(--n) * 140ms); }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+.cert.prep::after { content: ''; position: absolute; left: 0; bottom: 0; width: 35%; height: 2px; background: var(--amber); animation: study 2.6s cubic-bezier(.77, 0, .175, 1) infinite alternate; }
+@keyframes study { to { transform: translateX(186%); } }
+
+/* Tracert et déploiement : étape par étape */
+.trace.play > div { animation: hop .25s var(--out) backwards; animation-delay: calc(var(--n) * 260ms); }
+@keyframes hop { from { opacity: 0; } }
+.pipe li { position: relative; }
+.pipe li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 11px; top: 100%; width: 2px; height: 8px; background: rgba(255, 181, 71, .35); transform-origin: top; }
+.play .pipe li { animation: hop .3s var(--out) backwards; animation-delay: calc(var(--n) * 320ms); }
+.play .pipe li::before { animation: step-on .7s ease backwards; animation-delay: calc(var(--n) * 320ms); }
+.play .pipe li::after { animation: wire .25s var(--out) backwards; animation-delay: calc(200ms + var(--n) * 320ms); }
+@keyframes step-on { from { background: var(--amber); color: var(--ink); transform: scale(1.15); } }
+@keyframes wire { from { transform: scaleY(0); } }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -766,10 +828,10 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
         { id: 'j-ness', u: 'U38 · 02/2022 → 08/2024', t: 'Chef de projet · division IT', o: 'Ness Technologies · client : Autorité des aéroports d\'Israël', s: ['Équipe de 2', '3 000+ postes', '0 interruption'], li: ['Remplacement de plus de 3 000 postes à l\'aéroport Ben Gourion, sans arrêt des systèmes opérationnels.', 'Automatisation SCCM et PowerShell : environ 30 % de travail manuel en moins.', 'Escalades Active Directory, DNS, GPO, Exchange/OWA et VMware Horizon/VDI.'] },
         { id: 'j-mamram', u: 'U34 · 2017 → 2022', t: 'Technicien réseaux', o: 'Unité Mamram · Tsahal (militaire de carrière)', s: ['Réseaux classifiés', 'Habilitation très secret'], li: ['Maintenance de réseaux classifiés.', 'Mise en place d\'une infrastructure IT complète pour un nouveau site de plus de 500 utilisateurs.'] },
         { id: 'j-mamram2', u: 'U30 · 2015 → 2017', t: 'Administrateur réseau', o: 'Unité Mamram · Tsahal (service obligatoire)', s: ['1 000+ comptes'], li: ['Gestion de plus de 1 000 comptes et postes dans Active Directory.'] },
-        { id: 'j-certs', u: 'U24 · Certifications', t: 'Formation continue', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Sécurité Microsoft Azure — en préparation (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'Cours MCSA : Windows Server 2012 et MCSE : Productivity (2016–2017) · Michlala LeMinhal, Petah Tikva, pendant le service militaire.', 'CCNA (Tsahal).'] }
+        { id: 'j-certs', u: 'U24 · Certifications', t: 'Formation continue', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Sécurité Microsoft Azure — en préparation (2026).', 'Cours DevOps (2023) · DevOps Experts College : Docker, Kubernetes, AWS, Terraform, Ansible, CI/CD.', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'Certifications MCSA : Windows Server 2012 et MCSE : Productivity (2016–2017), examens réussis · Michlala LeMinhal, Petah Tikva, pendant le service militaire.', 'CCNA (Tsahal).'] }
       ],
       roles: ['Systèmes & identités', 'Virtualisation & sauvegarde', 'Réseau & sécurité', 'Gestion & automatisation', 'Labo personnel', 'Web & outils'],
-      certs: [['Sécurité Microsoft Azure', 'en préparation · 2026', 1], ['MCSE : Productivity', '2017 · Michlala LeMinhal'], ['MCSA : Windows Server 2012', '2016–2017 · Michlala LeMinhal'], ['CCNA', 'Tsahal'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      certs: [['Sécurité Microsoft Azure', 'en préparation · 2026', 1], ['Cours DevOps', '2023 · DevOps Experts College'], ['MCSE : Productivity', '2017 · Michlala LeMinhal'], ['MCSA : Windows Server 2012', '2016–2017 · Michlala LeMinhal'], ['CCNA', 'Tsahal'], ['PowerShell Administration', '2022 · DevOps Expert']],
       langs: [['Français', 'langue maternelle'], ['Hébreu', 'courant'], ['Anglais', 'intermédiaire']],
       chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
       term: {
@@ -829,10 +891,10 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
         { id: 'j-ness', u: 'U38 · 02/2022 → 08/2024', t: 'Project Manager · IT Division', o: 'Ness Technologies · client: Israel Airports Authority', s: ['Team of 2', '3,000+ workstations', 'Zero downtime'], li: ['Replaced 3,000+ workstations at Ben Gurion Airport without stopping operational systems.', 'SCCM and PowerShell automation: about 30% less manual work.', 'Escalations on Active Directory, DNS, GPO, Exchange/OWA and VMware Horizon/VDI.'] },
         { id: 'j-mamram', u: 'U34 · 2017 → 2022', t: 'Network Technician', o: 'Mamram unit · IDF (career service)', s: ['Classified networks', 'Top Secret clearance'], li: ['Maintenance of classified networks.', 'Built a complete IT infrastructure for a new site of 500+ users.'] },
         { id: 'j-mamram2', u: 'U30 · 2015 → 2017', t: 'Network Administrator', o: 'Mamram unit · IDF (regular service)', s: ['1,000+ accounts'], li: ['Managed 1,000+ accounts and workstations in Active Directory.'] },
-        { id: 'j-certs', u: 'U24 · Certifications', t: 'Continuous learning', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — in preparation (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'MCSA: Windows Server 2012 and MCSE: Productivity courses (2016–2017) · Michlala LeMinhal, Petah Tikva, during military service.', 'CCNA (IDF).'] }
+        { id: 'j-certs', u: 'U24 · Certifications', t: 'Continuous learning', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — in preparation (2026).', 'DevOps course (2023) · DevOps Experts College: Docker, Kubernetes, AWS, Terraform, Ansible, CI/CD.', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'MCSA: Windows Server 2012 and MCSE: Productivity certifications (2016–2017), exams passed · Michlala LeMinhal, Petah Tikva, during military service.', 'CCNA (IDF).'] }
       ],
       roles: ['Systems & identity', 'Virtualization & backup', 'Network & security', 'Management & automation', 'Personal lab', 'Web & tools'],
-      certs: [['Microsoft Azure Security', 'in preparation · 2026', 1], ['MCSE: Productivity', '2017 · Michlala LeMinhal'], ['MCSA: Windows Server 2012', '2016–2017 · Michlala LeMinhal'], ['CCNA', 'IDF'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      certs: [['Microsoft Azure Security', 'in preparation · 2026', 1], ['DevOps Course', '2023 · DevOps Experts College'], ['MCSE: Productivity', '2017 · Michlala LeMinhal'], ['MCSA: Windows Server 2012', '2016–2017 · Michlala LeMinhal'], ['CCNA', 'IDF'], ['PowerShell Administration', '2022 · DevOps Expert']],
       langs: [['French', 'native'], ['Hebrew', 'fluent'], ['English', 'intermediate']],
       chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
       term: {
@@ -892,10 +954,10 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
         { id: 'j-ness', u: 'U38 · 02/2022 – 08/2024', t: 'מנהל פרויקטים · חטיבת תקשוב', o: 'Ness Technologies · לקוח: רשות שדות התעופה', s: ['צוות של 2', '3,000+ עמדות', 'ללא השבתה'], li: ['הובלת צוות של 2 אנשים בהחלפה של 3,000+ עמדות בנמל התעופה בן גוריון, ללא השבתה של מערכות התפעול.', 'אוטומציה ב-SCCM וב-PowerShell: הפחתה של כ-30% מהעבודה הידנית.', 'טיפול באסקלציות ב-Active Directory,‏ DNS,‏ GPO,‏ Exchange/OWA ו-VMware Horizon/VDI.'] },
         { id: 'j-mamram', u: 'U34 · 2017 – 2022', t: 'טכנאי רשתות', o: 'יחידת ממר"ם · צה"ל (קבע)', s: ['רשתות מסווגות', 'סיווג סודי ביותר'], li: ['תחזוקת רשתות מסווגות.', 'הקמת תשתית IT מלאה לאתר חדש של 500+ משתמשים.'] },
         { id: 'j-mamram2', u: 'U30 · 2015 – 2017', t: 'מנהל רשת', o: 'יחידת ממר"ם · צה"ל (סדיר)', s: ['1,000+ חשבונות'], li: ['ניהול 1,000+ חשבונות ועמדות ב-Active Directory.'] },
-        { id: 'j-certs', u: 'U24 · הסמכות', t: 'למידה מתמשכת', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — בהכנה (2026).', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'קורסי MCSA: Windows Server 2012 ו-MCSE: Productivity (2016–2017) · המכללה למנהל, פתח תקווה, במהלך השירות הצבאי.', 'CCNA (צה"ל).'] }
+        { id: 'j-certs', u: 'U24 · הסמכות', t: 'למידה מתמשכת', o: 'Microsoft · Cisco · PowerShell', s: [], li: ['Microsoft Azure Security — בהכנה (2026).', 'קורס DevOps (2023) · DevOps Experts College: Docker, Kubernetes, AWS, Terraform, Ansible, CI/CD.', 'PowerShell Administration & Scripting (2022) · DevOps Expert.', 'הסמכות MCSA: Windows Server 2012 ו-MCSE: Productivity (2016–2017), הבחינות עברו בהצלחה · המכללה למנהל, פתח תקווה, במהלך השירות הצבאי.', 'CCNA (צה"ל).'] }
       ],
       roles: ['מערכות וזהויות', 'וירטואליזציה וגיבוי', 'רשתות ואבטחה', 'ניהול ואוטומציה', 'מעבדה אישית', 'ווב וכלים'],
-      certs: [['Microsoft Azure Security', 'בהכנה · 2026', 1], ['MCSE: Productivity', '2017 · המכללה למנהל'], ['MCSA: Windows Server 2012', '2016–2017 · המכללה למנהל'], ['CCNA', 'צה"ל'], ['PowerShell Administration', '2022 · DevOps Expert']],
+      certs: [['Microsoft Azure Security', 'בהכנה · 2026', 1], ['קורס DevOps', '2023 · DevOps Experts College'], ['MCSE: Productivity', '2017 · המכללה למנהל'], ['MCSA: Windows Server 2012', '<bdi dir="ltr">2016–2017</bdi> · המכללה למנהל'], ['CCNA', 'צה"ל'], ['PowerShell Administration', '2022 · DevOps Expert']],
       langs: [['צרפתית', 'שפת אם'], ['עברית', 'שוטפת'], ['אנגלית', 'בינונית']],
       chips: ['whoami', 'Get-Experience', 'Get-Skills', 'Get-Projects', 'ping', 'hire samuel', 'shutdown'],
       term: {
@@ -1160,6 +1222,7 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
     ['LX', ['Linux', 'Azure', 'Docker', 'Cloudflare Pages'], true],
     ['WB', ['Git / GitHub', 'HTML / CSS / JS', 'React / TypeScript', 'APIs'], true]
   ];
+  const SEAL = '<svg class="seal" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7.5 12.5l3 3 6-6.5" pathLength="1"/></svg>';
   const rg = $('#roles-grid'); let rolesInstalled = false;
   const renderRoles = () => {
     rg.innerHTML = '';
@@ -1168,7 +1231,7 @@ footer .chip { font-size: .72rem; padding: 5px 10px; }
       box.innerHTML = `<h3><span class="ico">${ico}</span>${L().roles[i]}</h3>` + feats.map(f => `<div class="feat${perso ? ' perso' : ''}${rolesInstalled ? ' done' : ''}"><span class="cb"></span><span>${f}</span><span class="pg"><b></b></span></div>`).join('');
       rg.appendChild(box);
     });
-    $('#certs').innerHTML = L().certs.map(([n, s, p]) => `<div class="cert${p ? ' prep' : ''}"><b>${n}</b>${s}</div>`).join('');
+    $('#certs').innerHTML = L().certs.map(([n, s, p]) => `<div class="cert${p ? ' prep' : ''}"><b>${n}</b>${s}${p ? '' : SEAL}</div>`).join('');
     $('#langs').innerHTML = L().langs.map(([n, s]) => `<span><b>${n}</b> ${s}</span>`).join('');
   };
   const rio2 = new IntersectionObserver(es => es.forEach(e => {
@@ -1229,6 +1292,7 @@ PowerShell / Bash / Python   Installed
 Linux / Azure                <span class="ps">${L().term.lab}</span>`),
     'get-projects': () => print(services.map(([n, url, st]) => `${st === 'up' ? '<span class="c">[' + L()['svc.up'] + ']</span>' : '<span class="ps">[' + L()['svc.dev'] + ']</span>'} <a href="${url}" target="_blank" rel="noopener">${n}</a>`).join('\n')),
     'get-certifications': () => print(`Microsoft Azure Security ........ <span class="ps">${L().term.prep}</span>
+DevOps Course ................... 2023
 PowerShell Administration ....... 2022
 MCSE: Productivity .............. 2017
 MCSA: Windows Server 2012 ....... 2016–2017
@@ -1855,6 +1919,39 @@ CCNA ............................ ${lang === 'he' ? 'צה"ל' : lang === 'en' ? 
   /* ---------- Apparition au défilement + menu actif ---------- */
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+  /* ---------- Mise en service : chaque bloc joue une fois, à sa première apparition ---------- */
+  if (!reduce) {
+    const stage = [['.title', 700], ['#rack', 1400], ['#inc-list', 1600], ['#certs', 2600], ['#trace', 1900], ['#pipe', 2300]];
+    const time = new Map();
+    const pio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; pio.unobserve(el);
+      const sub = el.id === 'pipe' ? el.querySelector('.pipe') : el;
+      if (!el.classList.contains('title')) [...sub.children].forEach((c, i) => c.style.setProperty('--n', i));
+      el.classList.replace('wait', 'play');
+      setTimeout(() => el.classList.remove('play'), time.get(el));
+    }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+    stage.forEach(([sel, ms]) => document.querySelectorAll(sel).forEach(el => { time.set(el, ms); el.classList.add('wait'); pio.observe(el); }));
+
+    // Le terminal tape une première commande, sauf si le visiteur s'en sert déjà
+    const demo = 'Get-Certifications';
+    const dio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; dio.disconnect();
+      const free = n => document.activeElement !== cmd && !hist.length && cmd.value === demo.slice(0, n);
+      let n = 0;
+      const type = () => {
+        if (!free(n)) { if (cmd.value === demo.slice(0, n)) cmd.value = ''; return; }
+        if (n < demo.length) { cmd.value = demo.slice(0, ++n); setTimeout(type, 45 + Math.random() * 60); return; }
+        setTimeout(() => {
+          if (!free(n)) return;
+          cmd.value = ''; print(`<span class="ps">PS ${esc(promptPath())}&gt;</span> ${demo}`); C['get-certifications']();
+        }, 350);
+      };
+      setTimeout(type, 500);
+    }), { threshold: .6 });
+    dio.observe(out);
+  }
+
   const navLinks = document.querySelectorAll('nav a');
   const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main > section').forEach(s => nio.observe(s));
